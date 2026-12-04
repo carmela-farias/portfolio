@@ -1208,6 +1208,24 @@ function tzOff(tz,d){            // desplazamiento del huso, en minutos
   });
   setTimeout(tick,20000);
 })();
+/* ── readme centrado al abrir ───────────────────────── */
+(function(){
+  var w = document.getElementById('w5');
+  if(!w) return;
+  w.addEventListener('pointerdown', function(){ w.dataset.moved='1'; });
+  function centrar(){
+    if (window.innerWidth <= 900) return;        // en angosto se apila
+    if (w.dataset.moved) return;                 // ya la tocó, no la movemos
+    if (w.classList.contains('max')) return;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var ww = w.offsetWidth, wh = w.offsetHeight;
+    var top = Math.round((vh - 28 - wh) / 2) - 24;   // 28 = barra de tareas
+    w.style.left = Math.max(16, Math.round((vw - ww) / 2)) + 'px';
+    w.style.top  = Math.max(104, Math.min(top, vh - 28 - 120)) + 'px';
+  }
+  centrar();
+  addEventListener('resize', centrar);
+})();
 /* ── escritorio arrastrable ──────────────────────────────────────── */
 (function(){
   if (window.innerWidth <= 900) return;          // en angosto se apila, no se arrastra
