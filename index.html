@@ -845,10 +845,9 @@ table.spec.bin td:first-child{
       <p>I was an end user of my own tool, and for me it fit. So when orders kept arriving as
         messages instead of rows, the easy reading was that the sheet wasn&rsquo;t being used. The
         accurate one was that it had been designed for one of its two users, and I was her.</p>
-      <p>The photos make the same point. In a business where a customer sends a picture of what
-        she wants and gets pictures back as the piece takes shape, having nowhere to put an image
-        isn&rsquo;t a missing feature. It means the real conversation lives somewhere else, and
-        the system only ever holds the leftovers.</p>
+      <p>The photos make the same point. A customer sends a picture of what she wants, and the
+        spreadsheet had nowhere to put it. So the picture stayed in WhatsApp, and the order it
+        belonged to stayed there with it. The system only ever held the leftovers.</p>
 
       <blockquote>A tool that fits its author is not evidence that it works. It&rsquo;s the condition
         that makes the failure hard to see.</blockquote>
@@ -956,17 +955,33 @@ table.spec.bin td:first-child{
   dije: <s>''</s>, nota: <s>''</s>, <b>fotos</b>: [], <b>hecho</b>: <i>false</i> }</pre></div>
         <figcaption>The field that fixes the original problem is <code>fotos</code>. The reference
           photo now lives on the ticket instead of in a chat thread, which is where the work was
-          actually being decided.</figcaption>
+          actually being decided. Pieces we already make carry a catalogue photo of their own, so
+          a ticket still shows something when nobody sent anything.</figcaption>
       </figure>
 
       <p>Small things that only exist because I watched: who took the order pre-fills to whoever is
         holding the phone, the delivery date defaults to a week out, and an order with no price or
-        no date says so on its own card rather than waiting to be found.</p>
+        no date says so on its own card rather than waiting to be found. When a new name matches a
+        customer we already have, it asks whether this is her or someone else with the same name,
+        instead of quietly picking one.</p>
 
       <h2>Shipping it fast was the constraint</h2>
       <p>This had to exist in days, not months. Nobody is paid to build it and the business
         doesn&rsquo;t pause while it gets made. That ruled a lot out, and it clarified more: the
         first version only had to beat a spreadsheet nobody could use from a workbench.</p>
+
+      <h2>Once it existed, things started moving into it</h2>
+      <p>The parts that had been living in WhatsApp came over one at a time. Deposits and
+        balances, so I can see who still owes what without adding anything up. Shipping, with the
+        courier&rsquo;s tracking number on the ticket and the delivery address one tap from a map.
+        A record for each customer: how she found us, what she has ordered before, whether she has
+        come back.</p>
+      <p>The panel came last and is the part I didn&rsquo;t expect to want. Sales by month, the
+        average ticket, which pieces get ordered most, where customers came from over six months.
+        None of it was a feature request. It is the question I used to answer by scrolling.</p>
+      <p>And the loop closes: there is a <em>Descargar Excel</em> button. The spreadsheet still
+        exists. It just stopped being where the work lives and became something the tool can
+        produce.</p>
 
       <h2>What is still wrong</h2>
       <p>It is early. It has been running a short time over a small number of orders, and the honest
