@@ -2,214 +2,1536 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Carmela Farias — Product Designer &amp; front-end</title>
-<meta name="description" content="Product Designer and front-end developer. I own the design end to end and write the CSS that puts it in production.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Carmela Farias</title>
+<style>
+:root{
+  /* XP Luna — Olive Green, warmed toward her palette */
+  --oliv1:#9AA86E; --oliv2:#73823F; --oliv3:#5B6830; --olivlt:#C9D2A8;
+  --face:#EDEADF; --frame:#7E8C4F; --hi:#FFFFFF; --sh:#9E9A8C; --dk:#5E5A4E;
+  --ink:#1D1A14; --muted:#6B6558;
+  --ochre:#B8761B; --clay:#A8472B; --moss:#55683C; --lunar:#585675;
+  --field:#FFFDF8; --line:#E0D8C4;
+  --ui:Tahoma,Verdana,Geneva,sans-serif;
+  --doc:Georgia,"Times New Roman",serif;
+  --mono:"Lucida Console","DejaVu Sans Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;font-family:var(--ui);font-size:11px;color:var(--ink);
+  overflow:hidden;user-select:none;image-rendering:pixelated;
+  background:url("assets/wallpaper.png?v=2") center/cover no-repeat fixed,
+    linear-gradient(#9FBBD2 0%, #C2D3DF 42%, #DFE4D8 74%, #E9E7D6 100%);
+}
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap">
+/* ── XP window chrome ─────────────────────────────────────────────── */
+.win{
+  position:absolute;display:none;min-width:280px;
+  background:var(--frame);border-radius:8px 8px 3px 3px;
+  padding:0 3px 3px;box-shadow:3px 4px 14px rgb(0 0 0/.35);
+}
+.win.open{display:block}
+.tb{
+  display:flex;align-items:center;gap:7px;height:28px;padding:0 4px 0 8px;
+  border-radius:6px 6px 0 0;color:#fff;cursor:move;
+  background:linear-gradient(180deg,var(--oliv1) 0,var(--oliv2) 48%,var(--oliv3) 100%);
+  box-shadow:inset 0 1px 0 rgb(255 255 255/.5);
+}
+.win.blur .tb{background:linear-gradient(180deg,#B9B6A6,#9C9887 52%,#8B8776)}
+.tb b{flex:1;font-size:12px;text-shadow:1px 1px 1px rgb(0 0 0/.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb button{
+  width:21px;height:19px;border:1px solid rgb(255 255 255/.7);border-radius:3px;
+  color:#fff;font:bold 11px/1 var(--ui);cursor:pointer;
+  background:linear-gradient(180deg,rgb(255 255 255/.45),rgb(255 255 255/.05));
+}
+.tb button.x{background:linear-gradient(180deg,#E08A63,#C04A26 55%,#A33C1C)}
+.tb button:active{filter:brightness(.85)}
+.menu{display:flex;gap:15px;padding:4px 10px;background:var(--face);font-size:11px;border-bottom:1px solid var(--line)}
+.menu u{text-decoration:underline}
+.body{background:var(--face);padding:4px}
 
-<!-- cascade order, declared once -->
-<style>@layer reset, tokens, type, layout, color, motion;</style>
+/* ── the document inside: this is the part that must read well ─────── */
+.doc{
+  background:var(--field);border:1px solid var(--sh);
+  padding:26px 30px;overflow:auto;max-height:62vh;
+  font-family:var(--doc);font-size:15px;line-height:1.62;color:#2A2520;
+  user-select:text;
+}
+.win.max .doc{
+  max-height:calc(100vh - 150px);
+  padding-top:40px;
+  padding-left:max(30px,calc(50% - 36ch));
+  padding-right:max(30px,calc(50% - 36ch));
+}
+.win.max .doc>*{max-width:72ch}
+.doc>*{max-width:62ch}
+.doc .eyebrow{
+  font-family:var(--ui);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--clay);margin:0 0 10px;
+}
+.doc h1{font-size:27px;line-height:1.16;margin:0 0 14px;font-weight:normal;letter-spacing:-.01em}
+.doc h2{font-size:18px;line-height:1.25;margin:30px 0 9px;font-weight:bold}
+.doc p{margin:0 0 13px}
+.doc em{color:var(--clay);font-style:italic}
+.doc code{font-family:var(--mono);font-size:13px;background:#F2EEE2;padding:1px 4px}
+.doc blockquote{
+  margin:20px 0;padding:0 0 0 18px;border-left:3px solid var(--ochre);
+  font-size:17px;line-height:1.38;color:#443D33;
+}
+.doc figure{margin:20px 0;max-width:100%}
+.doc figure img{display:block;width:100%;border:1px solid var(--sh);image-rendering:auto}
+.doc figcaption{
+  font-family:var(--ui);font-size:10.5px;color:var(--muted);margin-top:7px;line-height:1.45;
+}
+.doc .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.doc .facts{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);margin:20px 0;max-width:100%;
+}
+.doc .facts div{background:var(--field);padding:11px 12px}
+.doc .facts b{display:block;font-family:var(--ui);font-size:20px;color:var(--ochre)}
+.doc .facts span{font-family:var(--ui);font-size:10px;color:var(--muted);line-height:1.35;display:block;margin-top:3px}
 
-<!-- one stylesheet per layer, in order. js/system.js toggles these. -->
-<link rel="stylesheet" href="css/reset.css"  data-layer="reset">
-<link rel="stylesheet" href="css/tokens.css" data-layer="tokens">
-<link rel="stylesheet" href="css/type.css"   data-layer="type">
-<link rel="stylesheet" href="css/layout.css" data-layer="layout">
-<link rel="stylesheet" href="css/color.css"  data-layer="color">
-<link rel="stylesheet" href="css/motion.css" data-layer="motion">
+table.spec{width:100%;border-collapse:collapse;max-width:none}
+table.spec th{
+  text-align:left;padding:14px 10px 5px;font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--clay);border-bottom:1px solid var(--clay);
+}
+table.spec tr:first-child th{padding-top:0}
+table.spec td{padding:7px 10px;border-bottom:1px dotted var(--line);vertical-align:top}
+table.spec td:first-child{width:9.5rem;color:var(--muted);white-space:nowrap}
+table.spec b{font-weight:bold}
+table.spec.sm td{width:auto;color:var(--ink);white-space:normal;padding:6px 0;font-size:13px}
+.facts-tbl{font-family:var(--ui);font-size:12px;line-height:1.55;margin-top:6px}
+table.spec.idx td:first-child{white-space:nowrap;width:1%;padding-right:16px}
+table.spec s{display:block;text-decoration:none;color:var(--muted);margin-top:3px;line-height:1.5}
+
+.doc .ev{margin:22px 0;max-width:none}
+.doc .ev>figcaption{margin-top:9px}
+.doc .greys{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--sh)}
+.doc .greys div{padding:46px 8px 9px;text-align:center}
+.doc .greys code{background:rgb(255 255 255/.9);font-size:11px;padding:2px 5px}
+.doc pre.cs{
+  margin:0;padding:13px 15px;background:#241F1A;color:#D9D2C4;overflow:auto;
+  font-family:var(--mono);font-size:12px;line-height:1.7;
+}
+.doc pre.cs b{color:#E0A033;font-weight:normal}
+.doc pre.cs s{color:#C4705A;text-decoration:none}
+.doc pre.cs i{color:#7E8C6A;font-style:normal}
+.doc .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.doc .cols h4{margin:0 0 6px;font:bold 10px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.doc .figma{
+  width:270px;background:#2C2C2C;color:#CFCFCF;border:1px solid #1A1A1A;
+  font-family:var(--ui);font-size:11.5px;user-select:none;
+}
+.doc .figma .fh{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:9px 11px 7px;color:#E8E8E8;font-size:12px;
+}
+.doc .figma .fh em{font-style:normal;color:#8C8C8C;font-size:13px;letter-spacing:.18em}
+.doc .figma ul{list-style:none;margin:0;padding:0 5px 8px}
+.doc .figma li{
+  display:flex;align-items:center;gap:7px;padding:5px 7px;border-radius:4px;
+  white-space:nowrap;overflow:hidden;
+}
+.doc .figma li.on{background:#3A3A3A;color:#fff}
+.doc .figma li b{flex:1;font-weight:normal;overflow:hidden;text-overflow:ellipsis}
+.doc .figma li u{text-decoration:none;color:#5FBF7F;font-family:var(--mono);font-size:10.5px}
+.doc .figma li.hd{color:#8C8C8C;font-size:10.5px;padding-top:12px}
+.doc .figma hr{border:0;border-top:1px solid #3D3D3D;margin:7px 7px}
+
+a.xbtn{display:inline-block;text-decoration:none;line-height:24px}
+.xbtn{
+  font:11px/1 var(--ui);color:var(--ink);cursor:pointer;padding:7px 14px;margin:0 6px 6px 0;
+  border:1px solid var(--sh);border-radius:3px;
+  background:linear-gradient(180deg,#FFFFFF,#EDEADF 48%,#DCD7C6);
+  box-shadow:inset 0 1px 0 #fff;
+}
+.xbtn:hover{border-color:var(--oliv2)}
+.xbtn:active{background:linear-gradient(180deg,#DCD7C6,#EDEADF);box-shadow:none}
+
+.win.min{display:none}
+#tasks .t.off{background:linear-gradient(180deg,#8E9C66,#6E7C40);opacity:.85}
+
+.status{display:flex;gap:3px;margin-top:4px}
+.status span{
+  flex:1;padding:3px 8px;font-size:10.5px;color:var(--muted);
+  background:var(--face);border:1px solid var(--sh);border-top-color:#fff;
+}
+.status span:last-child{flex:0 0 auto}
+
+/* ── desktop ──────────────────────────────────────────────────────── */
+#desk{position:absolute;inset:0 0 38px 0;padding:16px}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,90px);gap:4px;align-content:start}
+.ic{width:90px;padding:7px 4px;display:grid;gap:6px;justify-items:center;cursor:pointer;background:none;border:1px dotted transparent}
+.ic:hover{background:rgb(255 255 255/.14);border-color:rgb(255 255 255/.5)}
+.ic.on{background:rgb(91 104 48/.5);border-color:rgb(255 255 255/.75)}
+.ic svg{width:38px;height:38px;filter:drop-shadow(1px 2px 2px rgb(0 0 0/.4))}
+.ic span{color:#fff;font-size:11px;line-height:1.28;text-shadow:0 1px 3px rgb(0 0 0/.85);word-break:break-word}
+
+/* ── reloj mundial ────────────────────────────────────────────────── */
+#clocks{
+  position:absolute;right:16px;top:16px;width:186px;
+  background:var(--frame);border-radius:6px 6px 3px 3px;padding:0 3px 3px;
+  box-shadow:2px 3px 10px rgb(0 0 0/.3);
+}
+#clocks .ch{cursor:move;
+  height:21px;display:flex;align-items:center;padding:0 7px;
+  font:bold 10px/1 var(--ui);letter-spacing:.11em;text-transform:uppercase;
+  color:#fff;text-shadow:1px 1px 1px rgb(0 0 0/.45);
+}
+#clocks ul{
+  list-style:none;margin:0;padding:5px 9px;
+  background:var(--field);border:1px solid var(--sh);
+  box-shadow:inset 1px 1px 0 rgb(0 0 0/.08);
+}
+#clocks li{display:flex;align-items:baseline;gap:7px;padding:4px 0;font-size:11px;color:var(--ink)}
+#clocks li+li{border-top:1px dotted #DED6C2}
+#clocks b{flex:1;font-weight:normal;white-space:nowrap}
+#clocks time{font-variant-numeric:tabular-nums;font-weight:bold}
+#clocks s{text-decoration:none;color:var(--muted);font-size:10px;width:24px;text-align:right}
+#clocks li.me b{font-weight:bold}
+#clocks li.me time{color:var(--clay)}
+@media (max-width:900px){
+  #clocks{position:static;width:auto;max-width:248px;margin:16px 0 0;box-shadow:none}
+}
+/* ── barra de tareas siempre por encima de las ventanas ───────────── */
+#me{
+  position:fixed;inset:0;pointer-events:none;
+  background:url("assets/me-idle.png") center/cover no-repeat;
+  image-rendering:pixelated;
+}
+#mehit{
+  position:fixed;border:0;padding:0;background:none;cursor:pointer;
+  border-radius:4px;z-index:1;        /* sobre #desk, bajo las ventanas (z≥10) */
+}
+#mehit:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#bar{z-index:9000}
+
+/* ── menú inicio ──────────────────────────────────────────────────── */
+#smenu{
+  position:absolute;left:0;bottom:38px;width:250px;z-index:9100;display:none;
+  background:var(--face);border:1px solid var(--dk);border-bottom:0;
+  border-radius:7px 7px 0 0;box-shadow:3px -3px 14px rgb(0 0 0/.38);overflow:hidden;
+}
+#smenu.on{display:block}
+#smenu .hd{
+  padding:10px 13px;color:#fff;
+  background:linear-gradient(180deg,#9AA86E 0,#73823F 58%,#67753A 100%);
+  text-shadow:1px 1px 1px rgb(0 0 0/.4);
+  box-shadow:inset 0 1px 0 rgb(255 255 255/.4);
+}
+#smenu .hd b{display:block;font-size:13px;letter-spacing:.01em}
+#smenu .hd span{font-size:10px;opacity:.88}
+#smenu ul{list-style:none;margin:0;padding:5px 0;background:var(--field)}
+#smenu button{
+  display:block;width:100%;text-align:left;border:0;background:none;cursor:pointer;
+  font:11px/1.35 var(--ui);color:var(--ink);padding:7px 13px;
+}
+#smenu button:hover{background:var(--oliv3);color:#fff}
+#smenu button em{display:block;font-style:normal;color:var(--muted);font-size:10px;margin-top:1px}
+#smenu button:hover em{color:#E8ECD8}
+#smenu hr{border:0;border-top:1px solid var(--line);margin:4px 11px}
+#start.on{filter:brightness(.88)}
+
+/* ── Sediment ─────────────────────────────────────────────────────── */
+.sdrop{
+  border:2px dashed var(--sh);background:rgb(255 255 255/.55);
+  padding:22px 18px;text-align:center;font-family:var(--ui);
+}
+.sdrop.over{border-color:var(--oliv2);background:#F3F6E6}
+.sdrop p{margin:0 0 10px}
+.sdrop .sm{font-size:10px;line-height:1.55;color:var(--muted)}
+.starea{
+  width:100%;height:150px;margin-top:12px;box-sizing:border-box;
+  font:12px/1.55 var(--mono);color:var(--ink);
+  background:var(--field);border:1px solid var(--sh);padding:9px 10px;resize:vertical;
+}
+.sh{
+  font:bold 10px/1 var(--ui);letter-spacing:.13em;text-transform:uppercase;
+  color:var(--clay);margin:22px 0 8px;
+}
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line)}
+.sgrid div{background:var(--field);padding:10px 12px}
+.sgrid b{display:block;font:bold 19px/1 var(--ui);color:var(--ochre)}
+.sgrid span{display:block;margin-top:4px;font:10px/1.35 var(--ui);color:var(--muted)}
+.scap{font:10px/1.65 var(--ui);color:var(--muted);margin:9px 0 0;max-width:none}
+.scap code{font-size:10px;background:#F2EEE2;padding:1px 3px}
+.spairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
+.spair{display:flex;align-items:center;border:1px solid var(--sh);background:var(--field);overflow:hidden}
+.spair>span{width:28px;height:28px;flex:none}
+.spair code{flex:1;min-width:0;font:10.5px/1 var(--mono);padding-left:8px;background:none}
+.spair i{font:10px/1 var(--ui);font-style:normal;color:var(--muted);padding:0 8px;white-space:nowrap}
+.sline{font:10px/1.6 var(--ui);color:var(--muted);margin:0 0 4px}
+.sact{margin:10px 0 0}
+.ssrc{border:1px solid var(--sh);background:var(--field);margin-top:4px}
+.ssrc-h{
+  display:flex;align-items:center;gap:12px;flex-wrap:nowrap;
+  padding:10px 12px;background:#F1EFE5;font-family:var(--ui);
+}
+.ssrc-t{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px}
+.ssrc-t b{
+  font-size:12px;color:var(--ink);
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.ssrc-t span{flex:none;font-size:10px;color:var(--muted);white-space:nowrap}
+.ssrc-b{flex:none;display:flex;gap:7px;white-space:nowrap}
+.sskip{margin:0;padding:8px 12px;font:10px/1.55 var(--ui);color:var(--muted);
+  border-top:1px solid var(--line)}
+.sfl{border-top:1px solid var(--line)}
+.sskip code{font-size:10px;background:#F2EEE2;padding:1px 3px}
+.sfl{list-style:none;margin:0;padding:4px 0;max-height:190px;overflow:auto}
+.sfl li{display:flex;gap:10px;padding:3px 12px;align-items:baseline}
+.sfl li:nth-child(odd){background:#FAF8F1}
+.sfl code{flex:1;min-width:0;font:10.5px/1.5 var(--mono);background:none;
+  word-break:break-all;color:var(--ink)}
+.sfl i{font:10px/1.5 var(--ui);font-style:normal;color:var(--muted);white-space:nowrap}
+
+/* ── papelera ─────────────────────────────────────────────────────── */
+table.spec.bin td:first-child{
+  width:15rem;font-family:var(--mono);font-size:11.5px;color:var(--ink);
+}
+
+/* ── menús desplegables ───────────────────────────────────────────── */
+.menu span{cursor:default;position:relative}
+.menu span.op{background:var(--oliv3);color:#fff}
+.drop{
+  position:absolute;min-width:168px;z-index:9999;
+  background:var(--face);border:1px solid var(--dk);
+  box-shadow:2px 2px 0 rgb(0 0 0/.22);padding:2px;
+  font:11px/1 var(--ui);color:var(--ink);
+}
+.drop button{
+  display:block;width:100%;text-align:left;border:0;background:none;
+  font:11px/1 var(--ui);color:inherit;padding:5px 9px;cursor:pointer;
+}
+.drop button:hover{background:var(--oliv3);color:#fff}
+.drop button[disabled]{color:var(--sh);cursor:default}
+.drop button[disabled]:hover{background:none;color:var(--sh)}
+.drop hr{border:0;border-top:1px solid var(--line);margin:3px 2px}
+
+/* ── impresión / guardar como PDF ─────────────────────────────────── */
+@page{margin:16mm 18mm}
+@media print{
+  html,body{background:#fff !important;height:auto !important;overflow:visible !important}
+  body{image-rendering:auto}
+  #bar,.drop,#me,#mehit{display:none !important}
+  #desk{position:static !important;inset:auto !important;padding:0 !important}
+  .icons,#clocks{display:none !important}
+  .win{display:none !important}
+  .win.printing{
+    display:block !important;position:static !important;
+    width:auto !important;max-width:none !important;
+    background:none !important;border:0 !important;border-radius:0 !important;
+    box-shadow:none !important;padding:0 !important;
+  }
+  .win.printing .tb,.win.printing .menu,.win.printing .status{display:none !important}
+  .win.printing .body{padding:0 !important}
+  .win.printing .doc{
+    max-height:none !important;overflow:visible !important;
+    border:0 !important;background:#fff !important;padding:0 !important;
+    font-size:11.5pt;line-height:1.55;
+  }
+  .win.printing .doc>*{max-width:none !important}
+  .win.printing .doc p,.win.printing .doc blockquote,
+  .win.printing .doc h1,.win.printing .doc h2{max-width:34em}
+  .win.printing .doc figcaption{max-width:40em}
+  .win.printing .doc h2{break-after:avoid}
+  .win.printing .doc figure,.win.printing .doc blockquote{break-inside:avoid}
+}
+
+/* ── taskbar ──────────────────────────────────────────────────────── */
+#bar{
+  position:absolute;left:0;right:0;bottom:0;height:38px;display:flex;align-items:center;gap:7px;
+  padding:0 7px 0 0;
+  background:linear-gradient(180deg,#9AA86E 0,#73823F 9%,#6B7A3A 88%,#8D9C60 100%);
+  box-shadow:inset 0 1px 0 rgb(255 255 255/.45);
+}
+#start{
+  display:flex;align-items:center;gap:7px;height:32px;padding:0 20px 0 11px;margin:3px 0 3px 0;
+  border:0;border-radius:0 11px 11px 0;cursor:pointer;
+  font:italic bold 14px/1 var(--ui);color:#fff;text-shadow:1px 1px 2px rgb(0 0 0/.5);
+  background:linear-gradient(180deg,#8FB14F 0,#5E8A2B 46%,#4C7322 100%);
+  box-shadow:inset 0 1px 0 rgb(255 255 255/.45);
+}
+#start i{width:17px;height:17px;border-radius:3px;font-style:normal;background:conic-gradient(var(--ochre) 0 25%,var(--moss) 0 50%,var(--clay) 0 75%,#4E93D6 0)}
+#tasks{flex:1;display:flex;gap:4px;overflow:hidden}
+#tasks .t{
+  max-width:180px;height:26px;padding:0 11px;border:0;border-radius:3px;cursor:pointer;
+  font:11px/1 var(--ui);color:#fff;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  background:linear-gradient(180deg,#A3B07A,#7E8D4C);box-shadow:inset 0 1px 0 rgb(255 255 255/.35);
+}
+#clock{padding:0 12px;font-size:11px;color:#fff;font-variant-numeric:tabular-nums;text-shadow:1px 1px 1px rgb(0 0 0/.4)}
+
+@media (max-width:900px){
+  body{overflow:auto;height:auto}
+  #desk{position:static;inset:auto;padding:12px 12px 48px}
+  .win{position:static!important;display:block!important;width:auto!important;margin:0 0 12px}
+  .doc{max-height:none;padding:18px 16px;font-size:16px}
+  .doc .pair,.doc .cols,.sgrid,.spairs{grid-template-columns:1fr}
+  .doc pre.cs{overflow-x:auto}
+  .ssrc-h{flex-wrap:wrap}
+  .ssrc-b{width:100%}
+}
+</style>
 </head>
-
 <body>
-<main>
 
-<div class="split">
+<div id="me"></div>
+<button id="mehit" aria-label="Carmela" title="¡Hola!"></button>
 
-  <!-- ===================== the rendered page ===================== -->
-  <section class="stage">
+<div id="desk">
+  <div id="clocks">
+    <div class="ch">World clock</div>
+    <ul>
+      <li class="me"><b>Buenos Aires</b><time data-tz="America/Argentina/Buenos_Aires">--:--</time><s></s></li>
+      <li><b>Madrid</b><time data-tz="Europe/Madrid">--:--</time><s></s></li>
+      <li><b>London</b><time data-tz="Europe/London">--:--</time><s></s></li>
+      <li><b>San Francisco</b><time data-tz="America/Los_Angeles">--:--</time><s></s></li>
+    </ul>
+  </div>
+  <div class="icons">
+    <button class="ic" data-win="w1">
+      <svg viewBox="0 0 40 40"><path d="M2 9h13l4 4h19v22H2z" fill="#C9962F" stroke="#7A5A14" stroke-width="1.3"/><path d="M2 15h36v20H2z" fill="url(#g1)" stroke="#7A5A14" stroke-width="1.3"/><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2D684"/><stop offset="1" stop-color="#D9AB3C"/></linearGradient></defs></svg>
+      <span>01 Orca Scan plugins</span></button>
+    <button class="ic" data-win="w2">
+      <svg viewBox="0 0 40 40"><path d="M2 9h13l4 4h19v22H2z" fill="#C9962F" stroke="#7A5A14" stroke-width="1.3"/><path d="M2 15h36v20H2z" fill="#E6C669" stroke="#7A5A14" stroke-width="1.3"/></svg>
+      <span>02 Design system</span></button>
+    <button class="ic" data-win="w3">
+      <svg viewBox="0 0 40 40"><path d="M2 9h13l4 4h19v22H2z" fill="#C9962F" stroke="#7A5A14" stroke-width="1.3"/><path d="M2 15h36v20H2z" fill="#E6C669" stroke="#7A5A14" stroke-width="1.3"/></svg>
+      <span>03 Jewellery orders</span></button>
+    <button class="ic" data-win="w4">
+      <svg viewBox="0 0 40 40"><rect x="5" y="3" width="30" height="34" rx="2" fill="#FFFDF8" stroke="#3A3631" stroke-width="1.3"/><rect x="10" y="9" width="9" height="9" fill="#B8761B"/><rect x="21" y="9" width="9" height="9" fill="#A8472B"/><rect x="10" y="20" width="9" height="9" fill="#55683C"/><rect x="21" y="20" width="9" height="9" fill="#585675"/></svg>
+      <span>Sediment</span></button>
+    <button class="ic" data-win="w5">
+      <svg viewBox="0 0 40 40"><path d="M8 2h16l8 8v28H8z" fill="#FFFDF8" stroke="#3A3631" stroke-width="1.3"/><path d="M24 2v8h8" fill="none" stroke="#3A3631" stroke-width="1.3"/><path d="M13 16h14M13 21h14M13 26h9" stroke="#9E9A8C" stroke-width="1.3"/></svg>
+      <span>readme.txt</span></button>
+    <button class="ic" data-win="w7">
+      <svg viewBox="0 0 40 40">
+        <rect x="4" y="6" width="32" height="21" rx="2" fill="#D8D4C6" stroke="#3A3631" stroke-width="1.3"/>
+        <rect x="7" y="9" width="26" height="15" fill="#55683C"/>
+        <path d="M14 27h12l2 6H12z" fill="#C2BEB0" stroke="#3A3631" stroke-width="1.3"/>
+        <rect x="8" y="33" width="24" height="3" rx="1" fill="#D8D4C6" stroke="#3A3631" stroke-width="1.1"/>
+      </svg>
+      <span>About me</span></button>
+    <button class="ic" data-win="w6">
+      <svg viewBox="0 0 40 40"><path d="M8 2h16l8 8v28H8z" fill="#FFFDF8" stroke="#3A3631" stroke-width="1.3"/><path d="M24 2v8h8" fill="none" stroke="#3A3631" stroke-width="1.3"/><text x="20" y="30" font-size="10" font-family="Tahoma" font-weight="bold" text-anchor="middle" fill="#A8472B">PDF</text></svg>
+      <span>CV.pdf</span></button>
+    <button class="ic" data-win="wr">
+      <svg viewBox="0 0 40 40"><path d="M15 7h10l1.5 4h-13z" fill="#AEB8C2" stroke="#5F6B77" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 11h22l-2.5 24h-17z" fill="#C7D0D9" stroke="#5F6B77" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 11h22l-.6 5H9.6z" fill="#E6ECF2" stroke="#5F6B77" stroke-width="1.3" stroke-linejoin="round"/><path d="M20 19l4.2 7.4h-8.4z" fill="none" stroke="#4E9A4E" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      <span>Recycle Bin</span></button>
+  </div>
 
-    <p class="layers" aria-hidden="true">
-      <span class="layer"><span class="moon">○</span>reset</span>
-      <span class="layer"><span class="moon">◔</span>tokens</span>
-      <span class="layer"><span class="moon">◑</span>type</span>
-      <span class="layer"><span class="moon">◕</span>layout</span>
-      <span class="layer"><span class="moon">●</span>color</span>
-      <span class="layer"><span class="moon">◉</span>motion</span>
-    </p>
+  <!-- ── readme ─────────────────────────────────────────────────── -->
+  <section class="win open" id="w5" style="left:300px;top:46px;width:520px">
+    <div class="tb"><b>readme.txt</b><button>–</button><button class="mx">□</button><button class="x">✕</button></div>
+    <div class="menu"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>H</u>elp</span></div>
+    <div class="body">
+      <div class="doc">
+        <p class="eyebrow">readme.txt</p>
+        <h1>Everything on this desktop opens</h1>
 
-    <p class="sig"><b>Carmela Farias</b> — Product Designer &amp; front-end</p>
+        <p>I&rsquo;m Carmela. I design B2B software and write the front-end that ships it.
+          This portfolio is built the same way &mdash; by hand, no framework, one file.</p>
 
-    <h1>I design the interface.<span class="ship">Then I ship the code.</span></h1>
+        <p><b>Double-click a folder</b> to read a case study. Windows drag, maximise and minimise,
+          the icons stay where you drop them, and <em>File &rsaquo; Save as PDF</em> turns any case
+          study into a document you can keep.</p>
 
-    <p class="lede">
-      Five years on B2B SaaS, now <strong>UX Developer</strong> at Orca Scan —
-      I own the design end to end and write the CSS that puts it in production.
-    </p>
+        <table class="spec sm idx">
+          <tr><td><b>01 &middot; 02 &middot; 03</b></td>
+              <td>Three case studies. Two from Orca Scan, one from the jewellery workshop I run
+                with a friend.</td></tr>
+          <tr><td><b>Sediment</b></td>
+              <td>Not a screenshot &mdash; a working tool. Drop a stylesheet on it and it counts
+                how much disorder has piled up in it. Runs in your browser; nothing is uploaded.</td></tr>
+          <tr><td><b>About me</b></td>
+              <td>The longer version, and the CV.</td></tr>
+          <tr><td><b>Recycle Bin</b></td>
+              <td>Things I built and then deleted, with the reason.</td></tr>
+        </table>
 
-    <div class="ctas">
-      <a class="btn btn-solid" href="#work">View case studies</a>
-      <a class="btn btn-ghost" href="#contact">Work together</a>
-    </div>
-
-    <div class="marks">
-      <div class="mark">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-          <circle cx="8" cy="8" r="6.4"/>
-          <path d="M8 1.6a6.4 6.4 0 0 1 0 12.8z" fill="currentColor" stroke="none"/>
-        </svg>
-        <p><b>A design system in production</b> since 2023 — maintained in the codebase, not just in Figma.</p>
+        <p style="margin-top:18px">
+          <button class="xbtn" data-open="w7">About me</button>
+          <button class="xbtn" data-open="w2">Read a case study</button>
+          <button class="xbtn" data-open="wc">Contact</button>
+        </p>
       </div>
-      <div class="mark">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-          <path d="M8 1.4 14.6 8 8 14.6 1.4 8z"/>
-          <path d="M8 5.2 10.8 8 8 10.8 5.2 8z" fill="currentColor" stroke="none"/>
-        </svg>
-        <p><b>Two plugins, designed and built</b> — on Figma and Canva, reaching an audience the product never had.</p>
-      </div>
-      <div class="mark">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-          <path d="M2 8h12M8 2v12"/><circle cx="8" cy="8" r="3.1"/>
-        </svg>
-        <p><b>Design and implementation in one pair of hands</b> — I write the front-end myself, so design decisions survive the handoff.</p>
-      </div>
+      <div class="status"><span>Ready</span><span>Ln 1, Col 1</span></div>
     </div>
   </section>
 
-  <!-- ===================== the token source ===================== -->
-  <aside class="tokens">
+  <!-- ── case study 01 ──────────────────────────────────────────── -->
+  <section class="win" id="w1" style="left:110px;top:70px;width:720px">
+    <div class="tb"><b>01 Orca Scan plugins — case study</b><button>–</button><button class="mx">□</button><button class="x">✕</button></div>
+    <div class="menu"><span><u>F</u>ile</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
+    <div class="body">
+      <div class="doc">
+        <p class="eyebrow">2025 · Orca Scan · Design and code, end to end</p>
+        <h1>Putting Orca Scan where designers already work</h1>
 
-    <div class="tk-head">
-      <h2 class="tk-title">barranca / tokens</h2>
-      <button class="replay" id="replay" type="button">↻ build</button>
-    </div>
+        <h2>Nobody had decided where we belonged</h2>
+        <p>Orca Scan helps operations teams in manufacturing, healthcare and logistics manage
+          barcode data. The product worked. But the data kept walking out of it — exported,
+          pasted, re-imported somewhere else to finish the job.</p>
+        <p>That isn't a growth problem, it's a boundary problem. Nobody had decided where Orca
+          Scan was supposed to exist, so it existed wherever a customer happened to drag it.</p>
+        <p>In 2025 the company answered it properly: a marketplace of connectors, built for the
+          places the data was already going. Slack, Figma, Canva, and an MCP server. Each team
+          proposed the platforms it knew. <strong>I'm the designer. I proposed Figma and
+          Canva.</strong></p>
 
-    <pre class="code"><span class="c">/* this page is rendered from these values */</span>
-<span class="k">:root</span> {
-  <span class="k">--accent</span>:  <span class="v" id="o-accent">var(--ochre)</span>;
-  <span class="k">--radius</span>:  <span class="v" id="o-radius">10px</span>;
-  <span class="k">--unit</span>:    <span class="v" id="o-unit">8px</span>;
-  <span class="k">--scale</span>:   <span class="v" id="o-scale">1.26</span>;
-}</pre>
+        <h2>Deciding what belongs in a panel</h2>
+        <p>No spec, no ticket, no handoff waiting at the other end. I designed the panel first,
+          then made the decision that shaped everything after it: the plugin would <em>be</em>
+          Orca Scan, not a plugin that resembles it. Built from the product's own components
+          instead of redrawn to match.</p>
+        <p>To reuse those components I had to understand how they are built — how a form
+          renders, what <code>pure-select</code> expects back, which variables the stylesheet
+          reads. The plugin ships its own <code>variables.css</code> because the product has
+          one. A panel this small still earns a token layer.</p>
 
-    <div class="ctl">
-      <div class="ctl-l"><span>--accent</span><output id="n-accent">ochre</output></div>
-      <div class="swatches" role="group" aria-label="Accent colour">
-        <button class="sw sw-ochre" type="button" data-accent="ochre" aria-pressed="true"  title="Ochre"></button>
-        <button class="sw sw-clay"  type="button" data-accent="clay"  aria-pressed="false" title="Clay"></button>
-        <button class="sw sw-lunar" type="button" data-accent="lunar" aria-pressed="false" title="Lunar"></button>
+        <figure>
+          <img src="assets/plugins/figma-insert.png" alt="The Figma plugin panel beside the vector barcode it inserted.">
+          <figcaption>Orca Scan's interface running inside Figma, and the vector node it drops onto the canvas.</figcaption>
+        </figure>
+
+        <h2>The version that wasn't really mine</h2>
+        <p>The first working version ran, which is the trap. I had generated most of it. Figma's
+          tooling assumes TypeScript, I had written plain JavaScript, and it was structured the
+          way AI writes when nobody has told it what the codebase is for: confident, verbose,
+          and owned by no one.</p>
+        <p>A developer spent most of a morning with me. We cleaned it up and worked out how to
+          ship it properly in vanilla JS instead of starting over.</p>
+        <blockquote>Code that runs and code that belongs in a codebase are not the same artifact.</blockquote>
+        <p>That morning cost the team real time. After it, I stopped shipping anything I couldn't
+          explain out loud.</p>
+
+        <h2>Canva: the opposite problem</h2>
+        <p>Canva's platform had already made the decisions I had to make on Figma — a starter
+          kit, an SDK, and a component library that <em>is</em> Canva's interface. There is
+          nothing to design. All the work moves to one question: how should this behave.</p>
+        <p>So the second plugin took weeks where the first took months.</p>
+
+        <figure>
+          <div class="pair">
+            <img src="assets/plugins/figma-panel.png" alt="The panel inside Figma.">
+            <img src="assets/plugins/canva-panel.png" alt="The panel inside Canva.">
+          </div>
+          <figcaption>Two answers to the same question: who should a plugin look like? On Figma I
+            brought Orca Scan's design system in. On Canva the platform's own library is the answer.</figcaption>
+        </figure>
+
+        <h2>Results</h2>
+        <div class="facts">
+          <div><b>8K</b><span>users on Canva</span></div>
+          <div><b>971</b><span>users on Figma</span></div>
+          <div><b>544</b><span>monthly actives</span></div>
+          <div><b>$0</b><span>spent acquiring them</span></div>
+        </div>
+
+        <figure class="ev">
+          <img src="assets/plugins/figma-listing.png" alt="The plugin's page in the Figma Community">
+          <figcaption>Published, not a prototype. Anyone can install it, which is the only version
+            of &ldquo;shipped&rdquo; that counts.</figcaption>
+        </figure>
+
+        <h2>The same decision, three times</h2>
+        <p>Where should the product exist. What belongs in the panel — three features cut. How
+          should the code be structured, so that someone who isn't me can own it.</p>
+        <p>None of those are drawing problems. They're decisions about what goes where — and by
+          the time the second plugin shipped, that was most of what I had actually done.</p>
       </div>
+      <div class="status"><span>Case study · 2025</span><span>8,971 users</span></div>
     </div>
+  </section>
 
-    <div class="ctl">
-      <div class="ctl-l"><label for="r-radius">--radius</label><output id="n-radius">10px</output></div>
-      <input type="range" id="r-radius" min="0" max="22" step="1" value="10">
-    </div>
-
-    <div class="ctl">
-      <div class="ctl-l"><label for="r-scale">--scale</label><output id="n-scale">1.26</output></div>
-      <input type="range" id="r-scale" min="1.10" max="1.44" step="0.02" value="1.26">
-    </div>
-
-    <div class="ctl">
-      <div class="ctl-l"><span>--unit</span><output id="n-unit">8px</output></div>
-      <div class="seg" role="group" aria-label="Spacing unit">
-        <button type="button" data-unit="4" aria-pressed="false">4px</button>
-        <button type="button" data-unit="6" aria-pressed="false">6px</button>
-        <button type="button" data-unit="8" aria-pressed="true">8px</button>
+  <!-- ── Sediment ───────────────────────────────────────────────── -->
+  <section class="win" id="w4" style="left:380px;top:170px;width:580px">
+    <div class="tb"><b>Sediment</b><button>–</button><button class="mx">□</button><button class="x">✕</button></div>
+    <div class="menu"><span><u>F</u>ile</span><span><u>A</u>nalyse</span><span><u>H</u>elp</span></div>
+    <div class="body"><div class="doc">
+      <p class="eyebrow">Sediment &middot; it counts what a stylesheet turned into</p>
+      <h1>How much disorder is in there?</h1>
+      <p>Point it at a stylesheet and it counts the colours, the near-duplicates nobody can
+        tell apart, the type, the spacing, the radii and how much of it goes through a token.</p>
+      <div id="sdrop" class="sdrop">
+        <p><b>Drop .css files or a whole folder here</b></p>
+        <p class="sm">Nothing is uploaded. It reads the files in your browser, makes no network
+          request of any kind, and works with the wifi off.<br>Which is the only way anyone
+          would run it on an employer&rsquo;s codebase.</p>
+        <p>
+          <button class="xbtn" id="sfiles">Choose files&hellip;</button>
+          <button class="xbtn" id="sdir">Choose folder&hellip;</button>
+          <button class="xbtn" id="spaste">Paste CSS&hellip;</button>
+        </p>
+        <input type="file" id="sinput" accept=".css,text/css" multiple hidden>
+        <input type="file" id="sinputd" webkitdirectory directory multiple hidden>
       </div>
+      <div id="spastebox" hidden>
+        <textarea id="starea" class="starea" spellcheck="false"
+          placeholder="Paste a stylesheet here, then press Analyse"></textarea>
+        <p class="sact">
+          <button class="xbtn" id="srun">Analyse</button>
+          <button class="xbtn" id="scancel">Cancel</button>
+        </p>
+      </div>
+      <div id="ssrc" class="ssrc" hidden></div>
+      <div id="sout"></div>
+    </div></div>
+    <div class="status"><span id="sstat">Ready</span><span>runs locally</span></div>
+  </section>
+
+  <section class="win" id="w2" style="left:130px;top:80px;width:720px">
+    <div class="tb"><b>02 Design system — case study</b><button>–</button><button class="mx">□</button><button class="x">✕</button></div>
+    <div class="menu"><span><u>F</u>ile</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
+    <div class="body">
+      <div class="doc">
+        <p class="eyebrow">2023 — now · Orca Scan · Design system, in Figma and in the code</p>
+        <h1>&ldquo;That can&rsquo;t be done&rdquo;</h1>
+
+        <p>I heard that a lot in my first year. Not as obstruction — as a real answer from
+          people who knew the codebase while I didn&rsquo;t. Design and engineering simply
+          didn&rsquo;t share a language yet, so the conversation stopped there and we moved on.</p>
+        <p>Three years later nobody says it to me, and the reason is mostly bookkeeping.</p>
+
+        <h2>The first thing I did was rename some files</h2>
+        <p>When I joined, the team&rsquo;s Figma work lived in one file called <em>UI</em>. Web
+          app, mobile app and website, all in the same place. It had grown that way because it
+          had always worked.</p>
+        <p>I split it into three files, one per surface. Then I encoded a status into every
+          page name, so anyone opening the file could see what was safe to build from without
+          asking anybody.</p>
+
+        <figure class="ev">
+          <div class="figma">
+            <div class="fh"><span>Pages</span><em>⌕ +</em></div>
+            <ul>
+              <li><b>🧩 General components</b></li>
+              <li><b>🪦 Graveyard</b></li>
+              <li><b>🧪 Testing</b></li>
+              <li><b>🖼️ Assets</b></li>
+              <li><b>📝 Release notes</b></li>
+              <hr>
+              <li class="hd"><b>🚧 WIP 🚧</b></li>
+              <li><b>(🚧 WIP) Filters panel</b></li>
+              <li class="on"><b>(🚧 WIP) Bulk edit</b><u>&lt;/&gt;</u></li>
+              <li><b>(🚧 WIP) Empty states</b></li>
+              <li><b>(🚫 Blocked) Column widths</b></li>
+              <li><b>(⚠️ Needs updating) Date picker</b></li>
+              <hr>
+              <li class="hd"><b>⬇️ Final designs / Ready for Devs ⬇️</b></li>
+              <li><b>✅ Table density</b><u>&lt;/&gt;</u></li>
+              <li><b>✅ Export dialog</b><u>&lt;/&gt;</u></li>
+              <li><b>✅ Mobile scan sheet</b></li>
+              <hr>
+              <li><b>🚀 (DEPLOYED) Icons</b><u>&lt;/&gt;</u></li>
+              <li><b>🚀 (DEPLOYED) Radius</b><u>&lt;/&gt;</u></li>
+              <li><b>🚀 (DEPLOYED) Breakpoints</b></li>
+            </ul>
+          </div>
+          <figcaption>The convention, with the real page names swapped out. Backlog, WIP,
+            blocked, ready for dev, deployed — plus a Graveyard for things we killed, so they
+            stop being reopened. A developer can tell what is safe to build from without asking
+            anybody.</figcaption>
+        </figure>
+
+        <p>Figma&rsquo;s own <em>Ready for dev</em> marks a frame as finished and stops there.
+          This does the rest of the life cycle — backlog, in progress, blocked, needs updating,
+          ready, deployed — and it does it in the page name, so you read the state of the whole
+          product down the sidebar without opening a single frame.</p>
+        <p>Nobody asked me to build it. It was my first year and I couldn&rsquo;t find anything.</p>
+
+        <h2>The system had an author before me</h2>
+        <p>It was built by our design lead — for years the only designer at Orca Scan, covering
+          brand, graphic, audiovisual and UX at once. It was right for the product we had then.</p>
+        <p>Then the product grew. More surfaces, more people shipping, more screens a week, and
+          the system started running behind it. That happens to every system that is actually
+          being used; it isn&rsquo;t neglect, it&rsquo;s scale. I took it over at the end of
+          2023, and the job was to make it hold at the new size.</p>
+
+        <h2>I built the scales from what was already there</h2>
+        <p>The obvious way to define a radius scale is to invent four nice numbers. I did the
+          opposite: I went into the code first, pulled every <code>border-radius</code> in the
+          product, and looked at what the team had actually been reaching for. The real values
+          cluster. Those clusters became the scale.</p>
+        <figure class="ev">
+          <div class="cols">
+            <div><h4>33 unique radii in the code</h4>
+<pre class="cs"><s>1px  2px  2px  3px  4px
+4px  5px  6px  6px  7px
+8px  8px  9px  10px 11px
+12px 12px 14px 16px …</s></pre></div>
+            <div><h4>The four I named</h4>
+<pre class="cs"><b>--border-radius-small</b>:       <i>2px</i>;
+<b>--border-radius-medium</b>:      <i>4px</i>;
+<b>--border-radius-large</b>:       <i>8px</i>;
+<b>--border-radius-extra-large</b>: <i>12px</i>;</pre></div>
+          </div>
+          <figcaption>The scale isn&rsquo;t invented, it&rsquo;s the clusters that were already
+            there. Which is why nobody argued with it.</figcaption>
+        </figure>
+
+        <p>Then the same for spacing, shadows, type and colour. <strong>Count what exists, find
+          the middle of it, name that.</strong> A scale invented in Figma gets ignored; a scale
+          that describes what people were already doing gets adopted, because it mostly agrees
+          with them.</p>
+        <p>I eventually built a tool to count it properly — the one sitting on this desktop.
+          Run across the web app&rsquo;s stylesheets, it found:</p>
+
+        <div class="facts">
+          <div><b>110</b><span>actual colours, written 156 different ways</span></div>
+          <div><b>115</b><span>pairs under 2% apart</span></div>
+          <div><b>77</b><span>unique spacing values</span></div>
+          <div><b>33</b><span>radii · 19 shadows</span></div>
+        </div>
+
+        <p>The mobile app is a separate codebase with the same story: 99 colours written 140
+          ways, 60 spacing values, 27 radii. Two surfaces, one system — which is the part that
+          makes this hard. A token is cheap. Keeping two codebases agreeing on it is the job.</p>
+
+        <figure class="ev">
+          <div class="greys">
+            <div style="background:#1b2024"><code>#1b2024</code></div>
+            <div style="background:#1b2125"><code>#1b2125</code></div>
+            <div style="background:#1d2022"><code>#1d2022</code></div>
+            <div style="background:#1e1e1e"><code>#1e1e1e</code></div>
+          </div>
+          <figcaption>Four of them side by side. Different values, live at the same time, and
+            nobody can tell them apart — including me. The system has four greys that are meant
+            to exist: background, input, foreground, placeholder. These are not those. These are
+            the kind that accumulate when a decision gets postponed.</figcaption>
+        </figure>
+
+        <p>And my favourite finding: <code>var(--font-family-headers)</code> and
+          <code>var( --font-family-headers)</code>, one extra space, used thirteen times. Even
+          tokens fragment when nobody is counting.</p>
+
+        <h2>The colour sweep</h2>
+        <p>The first real pass was every hardcoded hex across all three surfaces &mdash; web app,
+          mobile app and the website. Find it, decide which token it should have been, replace
+          it. Same for the border values that had been typed in by hand.</p>
+        <p>Doing that for a few hundred values taught me the thing I now believe about
+          stylesheets in general:</p>
+
+        <blockquote>A hardcoded value is almost never laziness. It&rsquo;s a design decision that
+          didn&rsquo;t get made at the moment it was needed &mdash; so somebody picked something
+          to keep moving, and it stayed.</blockquote>
+
+        <p>Which changes what the fix is. It isn&rsquo;t tidying. It&rsquo;s going back to find
+          the decision that was skipped, making it, and then putting it somewhere it can be
+          reused instead of re-guessed.</p>
+
+        <h2>The icon set, which was a bug nobody had filed</h2>
+        <p>Icons were recoloured with chained CSS <code>filter</code> rules — hue-rotates and
+          brightness values stacked until they landed near the right colour. It rendered wrong
+          in some browsers and only <em>slightly</em> wrong in others, which is why it had never
+          been reported.</p>
+        <figure class="ev">
+          <div class="cols">
+            <div><h4>Before</h4>
+<pre class="cs">.icon {
+  <s>filter: brightness(0) saturate(100%)
+          invert(62%) sepia(41%)
+          saturate(748%) hue-rotate(2deg)
+          brightness(91%) contrast(89%);</s>
+}</pre></div>
+            <div><h4>After</h4>
+<pre class="cs">.icon {
+  <b>mask-image</b>: <i>var(--icon)</i>;
+  <b>background</b>: <i>var(--color-accent)</i>;
+}</pre></div>
+          </div>
+          <figcaption>The filter stack on the left is a guess that happens to land near the
+            right colour. The two lines on the right are the colour, taken from a token, and
+            they render the same in every browser.</figcaption>
+        </figure>
+
+        <p>Migrating the set killed the rendering bugs, and an icon could finally take its
+          colour from a token like everything else.</p>
+
+        <h2>Banners, which weren&rsquo;t a code problem</h2>
+        <p>There were several banner types and no written rule about which meant what. Whether
+          something was a warning or a notice depended on who built that screen.</p>
+        <p>I couldn&rsquo;t fix that in a stylesheet. I had to go and ask — support, marketing,
+          the developers, the founder — what we were actually trying to tell a customer in each
+          case, and only then write it down. <strong>That part doesn&rsquo;t look like design
+          work and it is most of the job.</strong></p>
+
+        <h2>Why I learned the front-end</h2>
+        <p>Early on, a developer and I would spend entire days sitting together on responsive
+          breakpoints. He explained a CSS concept, I decided what the layout should do, he typed
+          it, we looked again. It worked. It also cost two people a day to move one screen, and
+          most of that day was him teaching me.</p>
+        <p>That is the actual reason I learned to write it &mdash; not ambition, arithmetic. A
+          design system that lives in a Figma library is a proposal; the stylesheet is what
+          ships, and I couldn&rsquo;t keep borrowing someone else&rsquo;s hands to change it.</p>
+        <p>The plugins were where I practised, because nothing I broke there could reach the
+          product. The breakpoints are defined now and I want to go much further with them, but
+          that is next year&rsquo;s work.</p>
+
+        <h2>Now that I&rsquo;m on both sides</h2>
+        <p>Since I took on front-end as well, I can check the system in both directions: find
+          variables in the code that aren&rsquo;t in the design system, and tokens in the design
+          system that never made it into the code. Then close the gap with small CSS changes
+          until the two actually match.</p>
+        <p>I also put the design system into Claude, so anyone at Orca Scan can ask it what a
+          token is or which component to use instead of hunting through a Figma file.</p>
+        <p>The practical effect is that the interface layer stopped being a translation step.
+          We&rsquo;re building dashboards right now: two developers on the backend, me on the
+          CSS. They hand off at the logic, I take it from there, and nothing gets rebuilt from a
+          screenshot in between.</p>
+        <p>CSS is a specialty, and it isn&rsquo;t theirs &mdash; the same way the query layer
+          isn&rsquo;t mine. Yesterday a piece of interface work sat inside a developer&rsquo;s
+          ticket and took him a day; it would have taken me an hour or two. That isn&rsquo;t a
+          comment on him. It&rsquo;s the whole argument for putting the work where the practice
+          already is.</p>
+
+        <h2>What is still wrong</h2>
+        <p>Shadows are tokenised and barely used — the variables exist and the team reaches
+          past them. Spacing isn&rsquo;t tokenised in the code at all. New icons still arrive
+          with <code>filter</code> instead of <code>mask</code> sometimes.</p>
+        <p>None of that is a code problem either. <strong>A token nobody knows about is the same
+          as no token.</strong> The next piece of work isn&rsquo;t a commit, it&rsquo;s sitting
+          down with the developers and walking through what exists and why — which I keep
+          postponing, because writing the variable is the easy half and I keep choosing the easy
+          half.</p>
+        <p>And the honest one: <strong>some of the order is still in my head.</strong> I know
+          where everything is, and that is not the same as the system being self-explanatory.
+          A new person would need me to walk them through it once. That&rsquo;s the next thing
+          to fix, because a system that needs its author isn&rsquo;t finished.</p>
+      </div>
+      <div class="status"><span>Case study · 2023 — now</span><span>88 tokens in production</span></div>
     </div>
+  </section>
+  <section class="win" id="w3" style="left:210px;top:110px;width:580px">
+    <div class="tb"><b>03 Jewellery orders — case study</b><button>–</button><button class="mx">□</button><button class="x">✕</button></div>
+    <div class="menu"><span><u>F</u>ile</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
+    <div class="body"><div class="doc">
+      <p class="eyebrow">2025 &mdash; now &middot; a two-person jewellery venture &middot; designed, written and shipped alone</p>
+      <h1>We make jewellery on the side. I turned it into an app</h1>
 
-    <p class="stamp-row" aria-hidden="true">
-      <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="7"/></svg>
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1 15 8l-7 7-7-7z"/></svg>
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.6"/><path d="M1.4 8h13.2"/></svg>
-      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 0 1 0 14 5 5 0 0 0 0-14z"/></svg>
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 2h12v12H2z"/><path d="M5.5 5.5h5v5h-5z"/></svg>
-    </p>
-  </aside>
+      <p>My partner is the silversmith. I do the management &mdash; orders, planning, what gets
+        made and when. She is in the workshop. I am not.</p>
+      <p>Orders lived in a shared spreadsheet I had built. It worked. I used it every day and never
+        once struggled with it &mdash; and that is exactly what kept the problem invisible.</p>
+      <p>It worked for one of us.</p>
 
+      <h2>The most dangerous user is the one who built it</h2>
+      <p>I was an end user of my own tool, and for me it fit. So when orders kept arriving as
+        messages instead of rows, the easy reading was that the sheet wasn&rsquo;t being used. The
+        accurate one was that it had been designed for one of its two users, and I was her.</p>
+      <p>There was also no way to attach an image. In a business where a customer sends a photo of
+        what she wants and the silversmith sends photos back as the piece takes shape, that
+        isn&rsquo;t a missing feature. It means the real conversation lives somewhere else and the
+        system only ever holds the leftovers.</p>
+
+      <blockquote>A tool that fits its author is not evidence that it works. It&rsquo;s the condition
+        that makes the failure hard to see.</blockquote>
+
+      <h2>Her desk is a workbench</h2>
+      <p>Before changing anything I went and watched how she actually works.</p>
+      <p>She is standing. The phone sits on the bench. She has gloves on and glasses on, her hands
+        are busy and not always clean, and she picks the phone up <em>between</em> operations &mdash;
+        needs one thing, puts it down.</p>
+
+      <figure class="ev">
+        <div class="cols">
+          <div><h4>True at the bench</h4>
+            <table class="spec sm">
+              <tr><td>Standing, hands busy</td></tr>
+              <tr><td>Gloves on</td></tr>
+              <tr><td>Glasses, workshop light</td></tr>
+              <tr><td>Phone picked up between tasks</td></tr>
+              <tr><td>Hands not always clean</td></tr>
+            </table></div>
+          <div><h4>So it rules out</h4>
+            <table class="spec sm">
+              <tr><td>Anything needing two hands</td></tr>
+              <tr><td>Small tap targets</td></tr>
+              <tr><td>Low contrast, small type</td></tr>
+              <tr><td>Multi-step flows, hunting by scroll</td></tr>
+              <tr><td>Typing, wherever it can be avoided</td></tr>
+            </table></div>
+        </div>
+        <figcaption>None of this comes out of a conversation about features. It comes out of
+          standing in the room where the work happens.</figcaption>
+      </figure>
+
+      <p>Those five lines on the right are not a mood board. They are the numbers in the
+        stylesheet.</p>
+
+      <figure class="ev">
+        <div><h4>The constraints, as CSS</h4>
+<pre class="cs"><b>.btn</b>          { <i>min-height</i>: <b>44px</b> }   <s>/* gloves */</s>
+<b>body</b>          { <i>font-size</i>: <b>17px</b> }   <s>/* glasses, bench light */</s>
+<b>input, select</b> { <i>font-size</i>: <b>16px</b> }   <s>/* no zoom-on-focus */</s>
+<b>.cb img</b>       { <i>width</i>: <b>96px</b>; <i>height</i>: <b>96px</b> }</pre></div>
+        <figcaption>Every one of these is a decision about her hands, not about taste. The 16px on
+          inputs is the one nobody notices: below that, mobile browsers zoom the page on focus and
+          you lose your place.</figcaption>
+      </figure>
+
+      <h2>The metaphor came from the workshop, not from software</h2>
+      <p>I didn&rsquo;t start from a dashboard. I started from the thing a workshop already uses:
+        the <em>talonario</em>, the numbered ticket pad. An order is a ticket. It has a number, the
+        customer&rsquo;s name large, and the photo attached to it.</p>
+      <p>I wrote that down at the top of the stylesheet before writing any of it, so the next
+        decision would have something to answer to.</p>
+
+      <figure class="ev">
+        <div><h4>Comment at the top of the CSS</h4>
+<pre class="cs"><s>/* VOICE: herramienta de taller, cálida y muy legible con poca luz.
+   IDEA:  el talonario de tickets del taller: cada pedido es un
+          ticket con su número y el nombre grande.
+   LAYOUT: tickets en grilla; en celu una columna. */</s></pre></div>
+        <figcaption>Written in Spanish because that is the language the workshop runs in.</figcaption>
+      </figure>
+
+      <h2>Two surfaces, and the split is in the data</h2>
+      <p>We don&rsquo;t use the same app. The app opens on the workshop view for everyone, and the
+        management half only exists if you are me.</p>
+
+      <figure class="ev">
+        <div><h4>Who sees what</h4>
+<pre class="cs">OWN = <i>await</i> user.<b>isOwner</b>();
+<i>if</i> (OWN) tabs(<s>'panel, pedidos, cobros, clientas'</s>).hidden = <b>false</b>;</pre></div>
+        <figcaption>Her two tabs are Taller and Entregas. Mine are those two plus four more.
+          Nothing is &ldquo;simplified&rdquo; for her &mdash; the production view is the whole app
+          for the job she is doing.</figcaption>
+      </figure>
+
+      <p>The money is not hidden in the interface, which would only be a decision about layout. It
+        is closed at the database, which is a decision about trust:</p>
+
+      <figure class="ev">
+        <div><h4>Access rules</h4>
+<pre class="cs">{ <b>path</b>: <s>"finanzas"</s>, <i>read</i>: <s>"owner"</s>, <i>write</i>: <s>"owner"</s> }
+{ <b>path</b>: <s>"config"</s>,   <i>read</i>: <s>"view"</s>,  <i>write</i>: <s>"owner"</s> }</pre></div>
+        <figcaption>If the UI were the only thing stopping it, it wouldn&rsquo;t be stopping it.</figcaption>
+      </figure>
+
+      <h2>The words belong to whoever presses them</h2>
+      <p>The buttons in the workshop are written in her first person, not in the system&rsquo;s
+        third. The button doesn&rsquo;t say <em>Mark as missing material</em>. It says
+        <strong>&ldquo;Me falta material&rdquo;</strong> &mdash; I&rsquo;m out of material.</p>
+      <p>It costs nothing and it changes who the tool sounds like it belongs to. Same for the rest:
+        <em>Pedido terminado</em>, <em>Volver al taller</em>, <em>Ya est&aacute; resuelto</em>. And
+        when the database is slow, it says the connection is being retried on its own, because the
+        one thing she should never have to wonder is whether her hands are needed.</p>
+
+      <h2>What the thing actually holds</h2>
+      <p>An order knows who it is for, which channel it arrived through &mdash; almost all of them
+        are Instagram &mdash; who took it, when it was promised, and how complex it is. Each piece
+        inside it carries its material, its measurements, the note, the reference photos and a
+        single checkbox.</p>
+
+      <figure class="ev">
+        <div><h4>One piece</h4>
+<pre class="cs">{ pieza: <s>'collar'</s>, material: <s>'bronce'</s>, medida: <s>''</s>,
+  dije: <s>''</s>, nota: <s>''</s>, <b>fotos</b>: [], <b>hecho</b>: <i>false</i> }</pre></div>
+        <figcaption>The field that fixes the original problem is <code>fotos</code>. The reference
+          photo now lives on the ticket instead of in a chat thread, which is where the work was
+          actually being decided.</figcaption>
+      </figure>
+
+      <p>Small things that only exist because I watched: who took the order pre-fills to whoever is
+        holding the phone, the delivery date defaults to a week out, and an order with no price or
+        no date says so on its own card rather than waiting to be found.</p>
+
+      <h2>Shipping it fast was the constraint</h2>
+      <p>This had to exist in days, not months. Nobody is paid to build it and the business
+        doesn&rsquo;t pause while it gets made. That ruled a lot out, and it clarified more: the
+        first version only had to beat a spreadsheet nobody could use from a workbench.</p>
+
+      <h2>What is still wrong</h2>
+      <p>It is early. It has been running a short time over a small number of orders, and the honest
+        test isn&rsquo;t whether it works &mdash; it is whether she still reaches for it in three
+        months, on a bad day, with gloves on. That is the only result that counts here, and I
+        don&rsquo;t have it yet.</p>
+    </div></div>
+    <div class="status"><span>Case study &middot; 2025 &mdash; now</span><span>Two users, two surfaces</span></div>
+  </section>
+  <section class="win" id="w7" style="left:150px;top:90px;width:600px">
+    <div class="tb"><b>About me — Properties</b><button>&ndash;</button><button class="mx">&#9633;</button><button class="x">&#10005;</button></div>
+    <div class="menu"><span><u>F</u>ile</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
+    <div class="body"><div class="doc">
+      <p class="eyebrow">About me</p>
+      <h1>My first design tool was Paint. Now half my work ships as CSS</h1>
+
+      <p>In between there was Corel, a degree in industrial design, and the slow realisation that
+        the file is not the product.</p>
+
+      <p>I design B2B software and I write the front-end that puts it in production. The research,
+        the flows, the interface, and then the stylesheet. Same person at both ends, which mostly
+        means a decision doesn&rsquo;t get renegotiated in a handoff.</p>
+
+      <h2>Industrial design taught me the part software lets you forget</h2>
+      <p>You hand a drawing to a factory and the factory does not care what you meant. It builds
+        what the drawing says. I think about interfaces the same way: a design isn&rsquo;t a
+        decision until it exists in the codebase, and a rule isn&rsquo;t a rule until someone who
+        has never met you can follow it.</p>
+
+      <h2>I work sideways across a team</h2>
+      <p>At Orca Scan that means marketing, support, the developers and the founder, not only
+        design. It isn&rsquo;t a personality trait, it&rsquo;s a requirement: you can&rsquo;t put a
+        whole system in order if you only ever see your corner of it. Most of what I&rsquo;ve
+        fixed turned out not to be a design problem until I went and asked four people what they
+        actually meant.</p>
+
+      <h2>Things I made that nobody asked for</h2>
+      <p>A Figma plugin and a Canva plugin, both live in their marketplaces. A tool that counts how
+        much disorder has accumulated in a stylesheet &mdash; it&rsquo;s on this desktop, you can
+        run it. And the orders app for a jewellery workshop I run with a friend, along with its
+        brand and its catalogue.</p>
+      <p>None of those were anyone&rsquo;s job. They are the clearest thing I can show you about
+        how I work.</p>
+
+      <h2>What I&rsquo;m not</h2>
+      <p>I don&rsquo;t build back ends and I don&rsquo;t write application logic. If you need
+        someone to argue about your data model, that isn&rsquo;t me.</p>
+      <p>And the honest one: I&rsquo;m better at writing a rule than at teaching it. I&rsquo;ll
+        define the token and postpone the session where I walk the team through it, because
+        defining it is the easy half. I know that about myself and I&rsquo;m working on it.</p>
+
+      <h2>Right now</h2>
+      <p>Buenos Aires, GMT&minus;3, five years in. I work with people in London and San Francisco,
+        so most of my week is already asynchronous. I&rsquo;m looking for the next team &mdash;
+        product design somewhere small, where the interface layer is mine to ship rather than
+        mine to hand over.</p>
+      <p>Away from a screen: a boat on the Paran&aacute;, where I&rsquo;m from.</p>
+
+      <h2>The facts, if you need them</h2>
+      <div class="facts-tbl">
+      <table class="spec">
+          <tr><th colspan="2">General</th></tr>
+          <tr><td>Registered to</td><td>Carmela Farias</td></tr>
+          <tr><td>Role</td><td>UX Developer &mdash; design and front-end</td></tr>
+          <tr><td>Location</td><td>Buenos Aires, Argentina &middot; UTC&minus;3</td></tr>
+          <tr><td>Languages</td><td>Spanish (native) &middot; English (professional)</td></tr>
+
+          <tr><th colspan="2">Experience</th></tr>
+          <tr><td>2023 &mdash; now</td><td><b>Orca Scan</b> &mdash; UX Developer<br>
+            <s>B2B SaaS for barcode data. UX end to end, the design system, and the front-end
+            layer the team never hired for.</s></td></tr>
+          <tr><td>2022 &mdash; 2023</td><td><b>Singular Agency</b> &mdash; Product Designer<br>
+            <s>Joined as QA lead, was asked by the client to take over design mid-engagement.
+            Owned a crypto remittance app end to end: onboarding, transfers, KYC, dashboard.</s></td></tr>
+          <tr><td>2022</td><td><b>Digital House</b> &mdash; Design Thinking instructor<br>
+            <s>Taught research, ideation and prototyping to 130+ students.</s></td></tr>
+          <tr><td>2019 &mdash; 2022</td><td><b>Freelance</b> &mdash; Product Designer<br>
+            <s>E-commerce, construction and local business clients.</s></td></tr>
+          <tr><td>2013 &mdash; 2020</td><td><b>B.Des Industrial Design</b><br>
+            <s>Universidad Nacional del Litoral, Santa Fe.</s></td></tr>
+
+          <tr><th colspan="2">Installed components</th></tr>
+          <tr><td>Design</td><td>Figma (libraries, tokens, variables) &middot; Adobe CS &middot; Miro</td></tr>
+          <tr><td>Front-end</td><td>HTML &middot; CSS &middot; JavaScript &middot; Git &middot; cascade layers &middot; design tokens</td></tr>
+          <tr><td>Research</td><td>Hotjar &middot; Grafana &middot; Canny &middot; usability testing</td></tr>
+          <tr><td>AI</td><td>Claude &middot; Claude Code &middot; Figma AI &middot; v0</td></tr>
+        </table>
+      </div>
+    </div></div>
+    <div class="status"><span>Carmela Farias</span><span>Buenos Aires &middot; GMT&minus;3</span></div>
+  </section>
+
+  <section class="win" id="w6" style="left:250px;top:190px;width:470px">
+    <div class="tb"><b>CV.pdf</b><button>–</button><button class="mx">□</button><button class="x">✕</button></div>
+    <div class="menu"><span><u>F</u>ile</span><span><u>H</u>elp</span></div>
+    <div class="body"><div class="doc">
+      <p class="eyebrow">Carmela Farias &middot; curriculum vitae</p>
+      <h1>One page, the short version</h1>
+      <p>Five years on B2B SaaS: product design end to end, plus the front-end that puts it in
+        production. Roles, dates and tools, nothing else.</p>
+      <p>The part a CV can&rsquo;t hold &mdash; why each decision went the way it did &mdash; is in
+        <em>About me</em> and in the three case studies on this desktop.</p>
+      <p style="margin-top:20px">
+        <a class="xbtn" href="assets/carmela-farias-cv.pdf" target="_blank" rel="noopener">Open the PDF</a>
+        <a class="xbtn" href="assets/carmela-farias-cv.pdf" download="Carmela-Farias-CV.pdf">Download</a>
+      </p>
+    </div></div>
+    <div class="status"><span>carmela-farias-cv.pdf</span><span>PDF &middot; 1.4 MB</span></div>
+  </section>
 </div>
 
-<!-- ===================== work ===================== -->
-<section class="band" id="work">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="sec-h">Selected work</h2>
-      <p class="sec-h">2023 — 2026</p>
-    </div>
+<section class="win" id="wc" style="left:300px;top:150px;width:430px">
+    <div class="tb"><b>Contact</b><button>&ndash;</button><button class="mx">&square;</button><button class="x">&#10005;</button></div>
+    <div class="menu"><span><u>F</u>ile</span><span><u>H</u>elp</span></div>
+    <div class="body"><div class="doc">
+      <p class="eyebrow">Carmela Farias &middot; Buenos Aires, Argentina</p>
+      <h1>Say hello</h1>
+      <p>The fastest way to reach me is email. I read everything and I answer.</p>
+      <table class="spec">
+        <tr><td>Email</td><td><a href="mailto:carmelafarias@gmail.com">carmelafarias@gmail.com</a>
+          <button class="xbtn cp" data-copy="carmelafarias@gmail.com">Copy</button></td></tr>
+        <tr><td>LinkedIn</td><td><a href="https://www.linkedin.com/in/carmela-farias/" target="_blank" rel="noopener">linkedin.com/in/carmela-farias</a></td></tr>
+        <tr><td>Time zone</td><td>GMT&minus;3 &mdash; overlapping with London until about 6pm, and with San Francisco from 1pm</td></tr>
+      </table>
+      <p>If you&rsquo;re hiring: the CV is on the desktop, and every case study here can be
+        saved as a PDF from <em>File &rsaquo; Save as PDF</em>.</p>
+    </div></div>
+    <div class="status"><span>Ready</span><span>GMT&minus;3</span></div>
+  </section>
+  <section class="win" id="wr" style="left:250px;top:110px;width:560px">
+    <div class="tb"><b>Recycle Bin</b><button>&ndash;</button><button class="mx">&square;</button><button class="x">&#10005;</button></div>
+    <div class="menu"><span><u>F</u>ile</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
+    <div class="body"><div class="doc">
+      <p class="eyebrow">4 objects &middot; none of them by accident</p>
+      <h1>Things I threw out</h1>
+      <p>Everything in here got built far enough to judge, and then deleted. The file
+        doesn&rsquo;t matter. The reason does.</p>
+      <table class="spec bin">
+        <tr><td>design-system-playground.html</td>
+            <td>Sliders that rebuilt the site&rsquo;s type, colour and texture live, so a visitor
+              could mix their own.<s>Deleted: it demonstrated a toy, not a practice.</s></td></tr>
+        <tr><td>dark-mode.css</td>
+            <td>Built because portfolios have one.<s>Deleted: I don&rsquo;t use dark mode, and it
+              looked like I didn&rsquo;t.</s></td></tr>
+        <tr><td>bliss.jpg</td>
+            <td>The real Windows XP hill behind this desktop.<s>Deleted: it&rsquo;s a photograph
+              Microsoft licensed, not mine to publish. The one out there now is drawn.</s></td></tr>
+        <tr><td>front-end-dev.txt</td>
+            <td>The job title I use at work.<s>Deleted: accurate, and it undersells the half
+              where the decisions get made.</s></td></tr>
+      </table>
+    </div></div>
+    <div class="status"><span>4 objects</span><span>0 bytes recoverable</span></div>
+  </section>
+  <div id="bar">
+  <button id="start"><i></i>start</button>
+  <div id="tasks"></div>
+  <div id="clock">--:--</div>
+</div>
 
-    <div class="cards">
+<script>
+var z = 10;
+function focusWin(w){
+  document.querySelectorAll('.win').forEach(function(x){ x.classList.add('blur'); });
+  if (z > 8000) {            // la barra de tareas vive en 9000: renumerar antes de llegar
+    z = 10;
+    document.querySelectorAll('.win').forEach(function(x){ x.style.zIndex = ++z; });
+  }
+  w.classList.remove('blur'); w.style.zIndex = ++z;
+}
+function openWin(id){
+  var w = document.getElementById(id);
+  w.classList.add('open'); w.classList.remove('min'); focusWin(w); sync();
+}
+function sync(){
+  var t = document.getElementById('tasks'); t.innerHTML = '';
+  document.querySelectorAll('.win.open').forEach(function(w){
+    var b = document.createElement('button');
+    b.className = 't' + (w.classList.contains('min') ? ' off' : '');
+    b.textContent = w.querySelector('.tb b').textContent;
+    b.onclick = function(){
+      if (w.classList.contains('min')) { w.classList.remove('min'); focusWin(w); }
+      else if (!w.classList.contains('blur')) { w.classList.add('min'); }
+      else { focusWin(w); }
+      sync();
+    };
+    t.appendChild(b);
+  });
+}
+document.querySelectorAll('[data-open]').forEach(function(b){
+  b.addEventListener('click', function(){ openWin(b.dataset.open); });
+});
+document.querySelectorAll('.ic').forEach(function(ic){
+  function open(){
+    var w = document.getElementById(ic.dataset.win);
+    w.classList.add('open'); focusWin(w); sync();
+  }
+  ic.addEventListener('click', function(){
+    document.querySelectorAll('.ic').forEach(function(o){ o.classList.remove('on'); });
+    ic.classList.add('on');
+  });
+  ic.addEventListener('dblclick', open);
+});
+document.querySelectorAll('.win').forEach(function(w){
+  w.addEventListener('mousedown', function(){ focusWin(w); });
+  w.querySelector('.x').onclick = function(e){ e.stopPropagation(); w.classList.remove('open'); sync(); };
+  var mn = w.querySelector('.tb button:first-of-type');
+  if (mn && !mn.classList.contains('mx') && !mn.classList.contains('x'))
+    mn.onclick = function(e){ e.stopPropagation(); w.classList.add('min'); sync(); };
+  var mx = w.querySelector('.mx');
+  if (mx) mx.onclick = function(e){
+    e.stopPropagation();
+    if (w.classList.toggle('max')){
+      w.dataset.p = [w.style.left,w.style.top,w.style.width].join('|');
+      w.style.left='8px'; w.style.top='8px'; w.style.width='calc(100vw - 16px)';
+    } else {
+      var p = (w.dataset.p||'').split('|');
+      w.style.left=p[0]; w.style.top=p[1]; w.style.width=p[2];
+    }
+  };
+  var tb = w.querySelector('.tb'), drag=null;
+  tb.addEventListener('mousedown', function(e){
+    if (e.target.closest('button') || w.classList.contains('max')) return;
+    drag = { x:e.clientX - w.offsetLeft, y:e.clientY - w.offsetTop }; e.preventDefault();
+  });
+  window.addEventListener('mousemove', function(e){
+    if(!drag) return;
+    w.style.left = Math.max(0, e.clientX-drag.x)+'px';
+    w.style.top  = Math.max(0, e.clientY-drag.y)+'px';
+  });
+  window.addEventListener('mouseup', function(){ drag=null; });
+});
+var HOME='America/Argentina/Buenos_Aires';
+function hhmm(tz,d){
+  return new Intl.DateTimeFormat('en-GB',
+    {timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d);
+}
+function tzOff(tz,d){            // desplazamiento del huso, en minutos
+  var o={};
+  new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',
+    year:'numeric',month:'2-digit',day:'2-digit',
+    hour:'2-digit',minute:'2-digit',second:'2-digit'})
+    .formatToParts(d).forEach(function(p){ o[p.type]=p.value; });
+  var asUTC=Date.UTC(+o.year,+o.month-1,+o.day,+o.hour,+o.minute,+o.second);
+  return Math.round((asUTC-d.getTime())/60000);
+}
+(function tick(){
+  var d=new Date();
+  document.getElementById('clock').textContent=hhmm(HOME,d);
+  var base=tzOff(HOME,d);
+  Array.prototype.forEach.call(document.querySelectorAll('#clocks time'),function(el){
+    var tz=el.getAttribute('data-tz');
+    el.textContent=hhmm(tz,d);
+    var s=el.parentNode.querySelector('s');
+    if(!s) return;
+    var h=Math.round((tzOff(tz,d)-base)/60);
+    s.textContent = h===0 ? '\u2014' : (h>0?'+':'\u2212')+Math.abs(h);
+  });
+  setTimeout(tick,20000);
+})();
+/* ── escritorio arrastrable ──────────────────────────────────────── */
+(function(){
+  if (window.innerWidth <= 900) return;          // en angosto se apila, no se arrastra
+  var desk   = document.getElementById('desk'),
+      icons  = document.querySelector('.icons'),
+      clocks = document.getElementById('clocks'),
+      list   = Array.prototype.slice.call(document.querySelectorAll('.ic')),
+      dz = 1, KEY = 'cf-desk-v1';
 
-      <a class="card" href="work/plugins.html">
-        <div class="card-top">
-          <span class="card-year">2024</span>
-          <span class="card-go" aria-hidden="true">→</span>
-        </div>
-        <h3 class="card-title">Putting Orca Scan where designers already work</h3>
-        <p class="card-dek">Two plugins, two ecosystems, no marketing budget — and a distribution
-          pattern the rest of the team picked up.</p>
-      </a>
+  function box(){ return desk.getBoundingClientRect(); }
 
-      <div class="card">
-        <div class="card-top">
-          <span class="card-year">2023 — now</span>
-          <span class="card-soon">In progress</span>
-        </div>
-        <h3 class="card-title">Owning the front-end nobody was hired for</h3>
-        <p class="card-dek">How learning to write the code behind my designs changed what design
-          could decide — and the design system that came out of it.</p>
-      </div>
+  var d = box();
+  var at = list.map(function(el){
+    var b = el.getBoundingClientRect();
+    return [Math.round(b.left-d.left), Math.round(b.top-d.top)];
+  });
+  var cb = clocks.getBoundingClientRect();
+  list.forEach(function(el,i){
+    el.style.position='absolute'; el.style.touchAction='none';
+    el.style.left=at[i][0]+'px'; el.style.top=at[i][1]+'px';
+  });
+  icons.style.height='0';
 
-      <div class="card">
-        <div class="card-top">
-          <span class="card-year">2023</span>
-          <span class="card-soon">In progress</span>
-        </div>
-        <h3 class="card-title">From QA to lead designer on a Bitcoin app</h3>
-        <p class="card-dek">I joined to test the product. I left having redesigned it — onboarding,
-          transfers, KYC and the dashboard.</p>
-      </div>
+  // grilla de slots, igual que en un escritorio de verdad
+  var OX = at.length ? at[0][0] : 16, OY = at.length ? at[0][1] : 16;
+  var SW = (at.length>1 && at[1][0]>at[0][0]) ? at[1][0]-at[0][0] : 94;
+  var SH = 4; list.forEach(function(el){ SH=Math.max(SH, el.offsetHeight); }); SH += 6;
+  function slotOf(el){
+    return Math.max(0,Math.round((parseInt(el.style.left,10)-OX)/SW)) + ',' +
+           Math.max(0,Math.round((parseInt(el.style.top ,10)-OY)/SH));
+  }
+  list.forEach(function(el){ el.dataset.slot = slotOf(el); });
 
-    </div>
-  </div>
-</section>
+  function placeOnGrid(el){
+    var d = box();
+    var col = Math.max(0, Math.round((parseInt(el.style.left,10)-OX)/SW));
+    var row = Math.max(0, Math.round((parseInt(el.style.top ,10)-OY)/SH));
+    var maxRow = Math.max(0, Math.floor((d.height-OY-SH)/SH));
+    var maxCol = Math.max(0, Math.floor((d.width -OX-SW)/SW));
+    var taken = {};
+    list.forEach(function(o){ if(o!==el) taken[o.dataset.slot]=1; });
+    var guard = 0;
+    while(taken[col+','+row] && guard++ < 400){
+      row++;
+      if(row>maxRow){ row=0; col++; if(col>maxCol) col=0; }
+    }
+    el.dataset.slot = col+','+row;
+    el.style.left = (OX + col*SW)+'px';
+    el.style.top  = (OY + row*SH)+'px';
+  }
 
-<!-- ===================== about ===================== -->
-<section class="band" id="about">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="sec-h">About</h2>
-      <a class="back" href="about.html">Read more →</a>
-    </div>
-    <div class="prose">
-      <p>I studied industrial design. Then I tested software. Then I designed it. Now I build it.
-        It reads like someone who couldn't make up her mind — it's the opposite. Every move has
-        been toward the place where the work stops being a proposal and starts being a thing.</p>
-      <p>At Orca Scan I own UX end to end and the front-end layer underneath it. The design system
-        is the part I'm most attached to: maintained since 2023, not as a Figma library but as
-        code that ships every week.</p>
-    </div>
-  </div>
-</section>
+  clocks.style.left=Math.round(cb.left-d.left)+'px';
+  clocks.style.top =Math.round(cb.top -d.top )+'px';
+  clocks.style.right='auto'; clocks.style.touchAction='none';
 
-<!-- ===================== contact ===================== -->
-<section class="band band-surface" id="contact">
-  <div class="wrap contact-inner">
-    <h2 class="sec-h">Work together</h2>
-    <a class="contact-mail" href="mailto:carmelafarias@gmail.com">carmelafarias@gmail.com</a>
-    <p class="contact-links">
-      <a href="assets/carmela-farias-cv.pdf" download>CV (PDF)</a>
-      <a href="https://www.linkedin.com/in/carmela-farias/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/carmela-farias" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.instagram.com/carmelafarias" target="_blank" rel="noopener">Instagram</a>
-    </p>
-  </div>
-</section>
+  function save(){
+    try{
+      localStorage.setItem(KEY, JSON.stringify({
+        i: list.map(function(el){ return [parseInt(el.style.left,10), parseInt(el.style.top,10)]; }),
+        c: [parseInt(clocks.style.left,10), parseInt(clocks.style.top,10)]
+      }));
+    }catch(e){}
+  }
+  function restore(){
+    try{
+      var o = JSON.parse(localStorage.getItem(KEY)||'null');
+      if(!o) return;
+      if(o.i && o.i.length===list.length) list.forEach(function(el,i){
+        el.style.left=o.i[i][0]+'px'; el.style.top=o.i[i][1]+'px';
+      });
+      if(o.c){ clocks.style.left=o.c[0]+'px'; clocks.style.top=o.c[1]+'px'; }
+      list.forEach(function(el){ el.dataset.slot = slotOf(el); });
+    }catch(e){}
+  }
 
-</main>
+  function grab(el, handle){
+    var h = handle || el, st = null;
+    h.addEventListener('pointerdown', function(e){
+      if(e.button) return;
+      var b = el.getBoundingClientRect();
+      st = {dx:e.clientX-b.left, dy:e.clientY-b.top, x0:e.clientX, y0:e.clientY, m:false};
+      el.style.zIndex = ++dz;
+      try{ h.setPointerCapture(e.pointerId); }catch(_){}
+    });
+    h.addEventListener('pointermove', function(e){
+      if(!st) return;
+      if(!st.m && Math.abs(e.clientX-st.x0)+Math.abs(e.clientY-st.y0) < 4) return;
+      st.m = true; e.preventDefault();
+      var d = box();
+      el.style.left = Math.max(0, Math.min(d.width  - el.offsetWidth,  e.clientX-d.left-st.dx))+'px';
+      el.style.top  = Math.max(0, Math.min(d.height - el.offsetHeight, e.clientY-d.top -st.dy))+'px';
+    });
+    function end(){
+      if(!st) return;
+      var moved = st.m; st = null;
+      if(moved){
+        el.dataset.drg = '1';
+        setTimeout(function(){ delete el.dataset.drg; }, 260);
+        if(el.classList.contains('ic')) placeOnGrid(el);
+        save();
+      }
+    }
+    h.addEventListener('pointerup', end);
+    h.addEventListener('pointercancel', end);
+  }
 
-<script src="js/system.js"></script>
+  list.forEach(function(el){
+    grab(el);
+    ['click','dblclick'].forEach(function(ev){
+      el.addEventListener(ev, function(e){ if(el.dataset.drg) e.stopPropagation(); }, true);
+    });
+  });
+  grab(clocks, clocks.querySelector('.ch'));
+  restore();
+  window.resetDesk = function(){ try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); };
+})();
+/* ── menús que funcionan ─────────────────────────────────────────── */
+(function(){
+  var open=null;
+  function shut(){
+    if(!open) return;
+    open.el.remove(); open.sp.classList.remove('op'); open=null;
+  }
+  document.addEventListener('mousedown',function(e){
+    if(!e.target.closest('.drop') && !e.target.closest('.menu span')) shut();
+  });
+
+  function printWin(w){
+    document.querySelectorAll('.win').forEach(function(x){ x.classList.remove('printing'); });
+    w.classList.add('printing');
+    var done=function(){ w.classList.remove('printing'); window.removeEventListener('afterprint',done); };
+    window.addEventListener('afterprint',done);
+    setTimeout(function(){ window.print(); },30);
+    setTimeout(done,4000);
+  }
+
+  var ITEMS={
+    'file': function(w){ return [
+      ['Save as PDF…', function(){ printWin(w); }],
+      ['Print…',       function(){ printWin(w); }],
+      null,
+      ['Close',             function(){ w.classList.remove('open'); sync(); }]
+    ];},
+    'help': function(w){ return [
+      ['Contact Carmela…', function(){ openWin('wc'); }],
+      null,
+      ['About this desktop',    function(){ openWin('w5'); }]
+    ];},
+    'edit': function(w){ return [['Select all', function(){
+        var d=w.querySelector('.doc'); if(!d) return;
+        var r=document.createRange(); r.selectNodeContents(d);
+        var s=getSelection(); s.removeAllRanges(); s.addRange(r);
+      }]];},
+    'view': function(w){ return [
+      ['Larger text',  function(){ step(w, 1); }],
+      ['Smaller text', function(){ step(w,-1); }],
+      null,
+      ['Reset',        function(){ setSize(w,15); }]
+    ];},
+    'analyse': function(w){ return [
+      ['Choose files…',  function(){ if(hasSed()) Sediment.pickFiles(); }],
+      ['Choose folder…', function(){ if(hasSed()) Sediment.pickDir();   }],
+      null,
+      ['Paste CSS…',     function(){ if(hasSed()) Sediment.paste();     }]
+    ];}
+  };
+  function hasSed(){ return typeof Sediment!=='undefined' && Sediment.pickFiles; }
+  function setSize(w,px){ var d=w.querySelector('.doc'); if(d){ d.style.fontSize=px+'px'; w.dataset.fs=px; } }
+  function step(w,dir){ setSize(w, Math.max(11, Math.min(22, (+w.dataset.fs||15)+dir))); }
+
+  document.querySelectorAll('.menu span').forEach(function(sp){
+    sp.addEventListener('mousedown',function(e){
+      e.preventDefault(); e.stopPropagation();
+      var was = open && open.sp===sp;
+      shut(); if(was) return;
+      var w = sp.closest('.win');
+      var key = sp.textContent.trim().toLowerCase();
+      var make = ITEMS[key]; if(!make) return;
+      var d=document.createElement('div'); d.className='drop';
+      make(w).forEach(function(it){
+        if(!it){ d.appendChild(document.createElement('hr')); return; }
+        var b=document.createElement('button');
+        b.textContent=it[0];
+        if(!it[1]) b.disabled=true;
+        else b.onclick=function(){ shut(); it[1](); };
+        d.appendChild(b);
+      });
+      var r=sp.getBoundingClientRect();
+      d.style.left=r.left+'px'; d.style.top=(r.bottom+1)+'px';
+      d.style.position='fixed';
+      document.body.appendChild(d);
+      sp.classList.add('op');
+      open={el:d, sp:sp};
+    });
+  });
+
+  document.querySelectorAll('.cp').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.dataset.copy, old=b.textContent;
+      function ok(){ b.textContent='Copied'; setTimeout(function(){ b.textContent=old; },1400); }
+      if(navigator.clipboard && navigator.clipboard.writeText)
+        navigator.clipboard.writeText(t).then(ok,function(){ b.textContent=t; });
+      else b.textContent=t;
+    });
+  });
+})();
+/* ── menú inicio, doble clic para maximizar, Esc ──────────────────── */
+(function(){
+  var bar=document.getElementById('bar'), btn=document.getElementById('start');
+  var m=document.createElement('div'); m.id='smenu';
+  var h='<div class="hd"><b>Carmela Farias</b><span>Product Designer · Design Engineer</span></div><ul>';
+  document.querySelectorAll('.ic').forEach(function(ic){
+    h+='<li><button data-w="'+ic.dataset.win+'">'+ic.querySelector('span').textContent.trim()+'</button></li>';
+  });
+  h+='</ul><hr><ul><li><button data-w="wc">Contact<em>email and LinkedIn</em></button></li></ul>';
+  m.innerHTML=h; bar.appendChild(m);
+
+  function shutMenu(){ m.classList.remove('on'); btn.classList.remove('on'); }
+  btn.addEventListener('mousedown',function(e){
+    e.preventDefault(); e.stopPropagation();
+    var on=!m.classList.contains('on');
+    m.classList.toggle('on',on); btn.classList.toggle('on',on);
+  });
+  document.addEventListener('mousedown',function(e){
+    if(!e.target.closest('#smenu') && !e.target.closest('#start')) shutMenu();
+  });
+  m.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-w]'); if(!b) return;
+    shutMenu(); openWin(b.dataset.w);
+  });
+
+  // doble clic en la barra de título = maximizar
+  document.querySelectorAll('.win .tb').forEach(function(tb){
+    tb.addEventListener('dblclick',function(e){
+      if(e.target.closest('button')) return;
+      var mx=tb.parentNode.querySelector('.mx'); if(mx) mx.click();
+    });
+  });
+
+  function focused(){ return document.querySelector('.win.open:not(.blur):not(.min)'); }
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape') return;
+    var d=document.querySelector('.drop');
+    if(d){ d.remove();
+      document.querySelectorAll('.menu span.op').forEach(function(x){ x.classList.remove('op'); });
+      return; }
+    if(m.classList.contains('on')){ shutMenu(); return; }
+    var w=focused();
+    if(w){ w.classList.remove('open'); sync(); }
+  });
+})();
+/* ── el personaje se mueve de vez en cuando ───────────────────────── */
+(function(){
+  var el = document.getElementById('me');
+  if (!el) return;
+  var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var POSES = ['idle','blink','waveA','waveB','jump','crouch'], SRC = {};
+  POSES.forEach(function(n){
+    var u = 'assets/me-' + n + '.png';
+    SRC[n] = u;
+    var im = new Image(); im.src = u;                 // precargar, si no parpadea
+  });
+
+  var ocupada = false;
+  function pose(n){ el.style.backgroundImage = 'url("' + SRC[n] + '")'; }
+  function reproducir(seq){
+    ocupada = true;
+    var i = 0;
+    (function paso(){
+      if (i >= seq.length){ pose('idle'); ocupada = false; return; }
+      var f = seq[i++];
+      pose(f[0]);
+      setTimeout(paso, f[1]);
+    })();
+  }
+
+  var ACCIONES = [
+    [['waveA',250],['waveB',230],['waveA',230],['waveB',230],['waveA',210]],   // saluda
+    [['crouch',170],['jump',300],['crouch',120]],                              // salta
+    [['crouch',150],['jump',280],['crouch',110],['jump',270],['crouch',130]],  // salta dos veces
+    [['blink',120],['idle',130],['blink',120],['idle',130],['blink',120]]      // pestañea seguido
+  ];
+
+  function parpadeo(){
+    if (!ocupada && !document.hidden) reproducir([['blink',120]]);
+    setTimeout(parpadeo, 4000 + Math.random()*7000);
+  }
+  function accion(){
+    if (!ocupada && !document.hidden)
+      reproducir(ACCIONES[Math.floor(Math.random()*ACCIONES.length)]);
+    setTimeout(accion, 30000 + Math.random()*30000);
+  }
+
+  if (!quieto){
+    setTimeout(parpadeo, 3000);
+    setTimeout(accion, 10000 + Math.random()*14000);
+  }
+
+  /* dónde cae ella en pantalla: el mismo cálculo que hace background-size:cover */
+  var hit = document.getElementById('mehit');
+  var GW = 320, GH = 200,          // la grilla del fondo
+      EX = 202, EY = 80, EW = 22, EH = 40;   // su caja dentro de esa grilla
+  function ubicar(){
+    if (!hit) return;
+    var vw = innerWidth, vh = innerHeight;
+    var k = Math.max(vw/GW, vh/GH);
+    var ox = (vw - GW*k)/2, oy = (vh - GH*k)/2;
+    hit.style.left   = Math.round(ox + EX*k) + 'px';
+    hit.style.top    = Math.round(oy + EY*k) + 'px';
+    hit.style.width  = Math.round(EW*k) + 'px';
+    hit.style.height = Math.round(EH*k) + 'px';
+  }
+  ubicar();
+  addEventListener('resize', ubicar);
+
+  var saludo = 0;
+  if (hit) hit.addEventListener('click', function(){
+    if (ocupada) return;
+    if (quieto){ reproducir([['waveA',400],['waveB',400]]); return; }
+    saludo++;
+    reproducir(saludo % 2
+      ? [['crouch',150],['jump',300],['crouch',110]]
+      : [['waveA',220],['waveB',200],['waveA',200],['waveB',200],['waveA',200]]);
+  });
+})();
+sync();
+</script>
+<script src="assets/sediment.js"></script>
 </body>
 </html>
