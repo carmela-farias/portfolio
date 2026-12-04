@@ -158,6 +158,7 @@ a.xbtn{display:inline-block;text-decoration:none;line-height:24px}
 .win.min{display:none}
 #tasks .t.off{background:linear-gradient(180deg,#8E9C66,#6E7C40);opacity:.85}
 
+.m-only{display:none}
 .status{display:flex;gap:3px;margin-top:4px}
 .status span{
   flex:1;padding:3px 8px;font-size:10.5px;color:var(--muted);
@@ -368,15 +369,53 @@ table.spec.bin td:first-child{
 }
 #clock{padding:0 12px;font-size:11px;color:#fff;font-variant-numeric:tabular-nums;text-shadow:1px 1px 1px rgb(0 0 0/.4)}
 
+/* ── celular: el escritorio es la pantalla de inicio y se abre una
+      ventana por vez, a pantalla completa. Un telefono ya es un
+      dispositivo de una sola ventana. ─────────────────────────────── */
 @media (max-width:900px){
-  body{overflow:auto;height:auto}
-  #desk{position:static;inset:auto;padding:12px 12px 48px}
-  .win{position:static!important;display:block!important;width:auto!important;margin:0 0 12px}
-  .doc{max-height:none;padding:18px 16px;font-size:16px}
+  /* el fondo entero, apoyado arriba de la barra: asi el nombre, los dos
+     carteles y el globo entran en cuadro en vez de recortarse */
+  body{
+    overflow:hidden;height:100%;
+    background:url("assets/wallpaper.png?v=2") center bottom 38px / 100% auto no-repeat fixed,
+      linear-gradient(#24538D 0%, #3576B8 100%);
+  }
+  #me{background-position:center bottom 38px;background-size:100% auto}
+
+  /* la home */
+  #desk{position:absolute;inset:0 0 38px 0;padding:12px;overflow:auto;
+        display:flex;flex-direction:column}
+  .icons{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:2px;order:1}
+  #clocks{order:2}
+  .ic{width:auto;padding:9px 2px;min-height:44px}      /* 44px: el pulgar */
+  .ic svg{width:34px;height:34px}
+  .ic span{font-size:12px}
+  #clocks{position:static;width:auto;max-width:248px;margin:18px 0 0;box-shadow:none}
+
+  #bar{position:fixed;z-index:9000}
+
+  /* una ventana por vez */
+  .win{
+    position:fixed!important;inset:0 0 38px 0!important;
+    width:auto!important;margin:0;padding:0;
+    border-radius:0;box-shadow:none;overflow:auto;z-index:8000!important;
+  }
+  .win.min{display:none!important}
+  .tb{position:sticky;top:0;z-index:2;height:44px;border-radius:0;cursor:default;padding:0 6px 0 12px}
+  .tb b{font-size:14px}
+  .tb button{display:none}
+  .tb button.x{display:block;width:44px;height:34px;font-size:15px}   /* volver */
+  .menu{position:sticky;top:44px;z-index:2}
+  .body{padding:0}
+  .doc{max-height:none;overflow:visible;border:0;padding:20px 16px 40px;font-size:16px}
   .doc .pair,.doc .cols,.sgrid,.spairs{grid-template-columns:1fr}
   .doc pre.cs{overflow-x:auto}
   .ssrc-h{flex-wrap:wrap}
   .ssrc-b{width:100%}
+  .d-only{display:none}
+  .m-only{display:inline}
+  p.m-only{display:block !important}
+  p.d-only{display:none !important}
 }
 </style>
 </head>
@@ -439,9 +478,11 @@ table.spec.bin td:first-child{
         <p>I&rsquo;m Carmela. I design B2B software and write the front-end that ships it.
           This portfolio is built the same way &mdash; by hand, no framework, one file.</p>
 
-        <p><b>Double-click a folder</b> to read a case study. Windows drag, maximise and minimise,
-          the icons stay where you drop them, and <em>File &rsaquo; Save as PDF</em> turns any case
-          study into a document you can keep.</p>
+        <p class="d-only"><b>Double-click a folder</b> to read a case study. Windows drag, maximise
+          and minimise, the icons stay where you drop them, and <em>File &rsaquo; Save as PDF</em>
+          turns any case study into a document you can keep.</p>
+        <p class="m-only" style="display:none"><b>Tap a folder</b> to read a case study. The
+          <b>&#10005;</b> up there closes it and puts you back on the desktop.</p>
 
         <table class="spec sm idx">
           <tr><td><b>01 &middot; 02 &middot; 03</b></td>
@@ -1244,6 +1285,12 @@ function tzOff(tz,d){            // desplazamiento del huso, en minutos
   });
   setTimeout(tick,20000);
 })();
+/* ── en celular la home es el escritorio ──────────────────── */
+(function(){
+  if (window.innerWidth > 900) return;
+  var w = document.getElementById('w5');
+  if (w) w.classList.remove('open');      // sync() al final no lo lista
+})();
 /* ── readme centrado al abrir ───────────────────────── */
 (function(){
   var w = document.getElementById('w5');
@@ -1567,9 +1614,13 @@ function tzOff(tz,d){            // desplazamiento del huso, en minutos
       EX = 202, EY = 80, EW = 22, EH = 40;   // su caja dentro de esa grilla
   function ubicar(){
     if (!hit) return;
-    var vw = innerWidth, vh = innerHeight;
-    var k = Math.max(vw/GW, vh/GH);
-    var ox = (vw - GW*k)/2, oy = (vh - GH*k)/2;
+    var vw = innerWidth, vh = innerHeight, ox, oy, k;
+    if (vw <= 900){                 // celular: ancho completo, apoyado arriba de la barra
+      k = vw/GW; ox = 0; oy = vh - 38 - GH*k;
+    } else {                        // escritorio: cover, igual que el fondo
+      k = Math.max(vw/GW, vh/GH);
+      ox = (vw - GW*k)/2; oy = (vh - GH*k)/2;
+    }
     hit.style.left   = Math.round(ox + EX*k) + 'px';
     hit.style.top    = Math.round(oy + EY*k) + 'px';
     hit.style.width  = Math.round(EW*k) + 'px';
