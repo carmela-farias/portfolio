@@ -417,6 +417,16 @@ table.spec.bin td:first-child{
   p.m-only{display:block !important}
   p.d-only{display:none !important}
 }
+
+/* ── pantalla alta (un telefono): el dibujo vertical, hecho para este
+      formato. El apaisado es 1,6:1 y aca sobra cielo o se recorta el
+      nombre, asi que hay un segundo lienzo de 320x700. ───────────── */
+@media (max-width:900px) and (max-aspect-ratio:5/8){
+  body{background:url("assets/wallpaper-tall.png?v=1") center bottom / cover no-repeat fixed,
+       #3576B8}
+  #me{background-image:url("assets/me-tall-idle.png");
+      background-position:center bottom;background-size:cover}
+}
 </style>
 </head>
 <body>
@@ -1567,11 +1577,16 @@ function tzOff(tz,d){            // desplazamiento del huso, en minutos
   var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var POSES = ['idle','blink','waveA','waveB','jump','crouch'], SRC = {};
-  POSES.forEach(function(n){
-    var u = 'assets/me-' + n + '.png';
-    SRC[n] = u;
-    var im = new Image(); im.src = u;                 // precargar, si no parpadea
-  });
+  // misma condicion que la media query: pantalla angosta y alta
+  function vertical(){ return innerWidth <= 900 && innerWidth/innerHeight <= 0.625; }
+  function cargar(){
+    POSES.forEach(function(n){
+      var u = 'assets/me-' + (vertical() ? 'tall-' : '') + n + '.png';
+      SRC[n] = u;
+      var im = new Image(); im.src = u;               // precargar, si no parpadea
+    });
+  }
+  cargar();
 
   var ocupada = false;
   function pose(n){ el.style.backgroundImage = 'url("' + SRC[n] + '")'; }
@@ -1610,24 +1625,32 @@ function tzOff(tz,d){            // desplazamiento del huso, en minutos
 
   /* dónde cae ella en pantalla: el mismo cálculo que hace background-size:cover */
   var hit = document.getElementById('mehit');
-  var GW = 320, GH = 200,          // la grilla del fondo
-      EX = 202, EY = 80, EW = 22, EH = 40;   // su caja dentro de esa grilla
+  // la grilla del fondo y la caja de Carmela dentro de ella, por lienzo
+  var ANCHO = { GW:320, GH:200, EX:202, EY: 80, EW:22, EH:40 },
+      ALTO  = { GW:320, GH:700, EX:190, EY:417, EW:22, EH:40 };
   function ubicar(){
     if (!hit) return;
     var vw = innerWidth, vh = innerHeight, ox, oy, k;
-    if (vw <= 900){                 // celular: ancho completo, apoyado arriba de la barra
+    var G = vertical() ? ALTO : ANCHO, GW = G.GW, GH = G.GH,
+        EX = G.EX, EY = G.EY, EW = G.EW, EH = G.EH;
+    if (vertical()){                // cover, apoyado abajo
+      k = Math.max(vw/GW, vh/GH); ox = (vw - GW*k)/2; oy = vh - GH*k;
+    } else if (vw <= 900){          // ancho completo, arriba de la barra
       k = vw/GW; ox = 0; oy = vh - 38 - GH*k;
-    } else {                        // escritorio: cover, igual que el fondo
-      k = Math.max(vw/GW, vh/GH);
-      ox = (vw - GW*k)/2; oy = (vh - GH*k)/2;
+    } else {                        // escritorio: cover centrado
+      k = Math.max(vw/GW, vh/GH); ox = (vw - GW*k)/2; oy = (vh - GH*k)/2;
     }
     hit.style.left   = Math.round(ox + EX*k) + 'px';
     hit.style.top    = Math.round(oy + EY*k) + 'px';
     hit.style.width  = Math.round(EW*k) + 'px';
     hit.style.height = Math.round(EH*k) + 'px';
   }
+  var eraVertical = vertical();
   ubicar();
-  addEventListener('resize', ubicar);
+  addEventListener('resize', function(){
+    if (vertical() !== eraVertical){ eraVertical = vertical(); cargar(); pose('idle'); }
+    ubicar();
+  });
 
   var saludo = 0;
   if (hit) hit.addEventListener('click', function(){
