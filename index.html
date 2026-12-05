@@ -466,6 +466,9 @@ table.spec.bin td:first-child{
     <button class="ic" data-win="w3">
       <svg viewBox="0 0 40 40"><path d="M2 9h13l4 4h19v22H2z" fill="#C9962F" stroke="#7A5A14" stroke-width="1.3"/><path d="M2 15h36v20H2z" fill="#E6C669" stroke="#7A5A14" stroke-width="1.3"/></svg>
       <span>03 Jewellery orders</span></button>
+    <button class="ic" data-win="w8">
+      <svg viewBox="0 0 40 40"><path d="M2 9h13l4 4h19v22H2z" fill="#C9962F" stroke="#7A5A14" stroke-width="1.3"/><path d="M2 15h36v20H2z" fill="#E6C669" stroke="#7A5A14" stroke-width="1.3"/></svg>
+      <span>04 Crypto remittance</span></button>
     <button class="ic" data-win="w4">
       <svg viewBox="0 0 40 40"><rect x="5" y="3" width="30" height="34" rx="2" fill="#FFFDF8" stroke="#3A3631" stroke-width="1.3"/><rect x="10" y="9" width="9" height="9" fill="#B8761B"/><rect x="21" y="9" width="9" height="9" fill="#A8472B"/><rect x="10" y="20" width="9" height="9" fill="#55683C"/><rect x="21" y="20" width="9" height="9" fill="#585675"/></svg>
       <span>Sediment</span></button>
@@ -507,9 +510,9 @@ table.spec.bin td:first-child{
           <b>&#10005;</b> up there closes it and puts you back on the desktop.</p>
 
         <table class="spec sm idx">
-          <tr><td><b>01 &middot; 02 &middot; 03</b></td>
-              <td>Three case studies. Two from Orca Scan, one from the jewellery workshop I run
-                with a friend.</td></tr>
+          <tr><td><b>01 &middot; 02 &middot; 03 &middot; 04</b></td>
+              <td>Four case studies. Two from Orca Scan, one from the jewellery workshop I run
+                with a friend, one from an agency project in Central America.</td></tr>
           <tr><td><b>Sediment</b></td>
               <td>Not a screenshot &mdash; a working tool. Drop a stylesheet on it and it counts
                 how much disorder has piled up in it. Runs in your browser; nothing is uploaded.</td></tr>
@@ -560,7 +563,7 @@ table.spec.bin td:first-child{
           one. A panel this small still earns a token layer.</p>
 
         <figure>
-          <img src="assets/plugins/figma-insert.png" alt="The Figma plugin panel beside the vector barcode it inserted.">
+          <img src="assets/plugins/figma-insert.png" alt="The Figma plugin panel beside the vector barcode it inserted." loading="lazy">
           <figcaption>Orca Scan's interface running inside Figma, and the vector node it drops onto the canvas.</figcaption>
         </figure>
 
@@ -583,8 +586,8 @@ table.spec.bin td:first-child{
 
         <figure>
           <div class="pair">
-            <img src="assets/plugins/figma-panel.png" alt="The panel inside Figma.">
-            <img src="assets/plugins/canva-panel.png" alt="The panel inside Canva.">
+            <img src="assets/plugins/figma-panel.png" alt="The panel inside Figma." loading="lazy">
+            <img src="assets/plugins/canva-panel.png" alt="The panel inside Canva." loading="lazy">
           </div>
           <figcaption>Two answers to the same question: who should a plugin look like? On Figma I
             brought Orca Scan's design system in. On Canva the platform's own library is the answer.</figcaption>
@@ -599,7 +602,7 @@ table.spec.bin td:first-child{
         </div>
 
         <figure class="ev">
-          <img src="assets/plugins/figma-listing.png" alt="The plugin's page in the Figma Community">
+          <img src="assets/plugins/figma-listing.png" alt="The plugin's page in the Figma Community" loading="lazy">
           <figcaption>Published, not a prototype. Anyone can install it, which is the only version
             of &ldquo;shipped&rdquo; that counts.</figcaption>
         </figure>
@@ -905,7 +908,7 @@ table.spec.bin td:first-child{
       <div class="status"><span>Case study · 2023 — now</span><span>103 tokens &middot; 2,081 uses</span></div>
     </div>
   </section>
-  <section class="win" id="w3" style="left:210px;top:110px;width:580px">
+  <section class="win" id="w3" style="left:210px;top:110px;width:720px">
     <div class="tb"><b>03 Jewellery orders — case study</b><button>–</button><button class="mx">□</button><button class="x">✕</button></div>
     <div class="menu"><span><u>F</u>ile</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
     <div class="body"><div class="doc">
@@ -996,6 +999,14 @@ table.spec.bin td:first-child{
         <figcaption>Written in Spanish because that is the language the workshop runs in.</figcaption>
       </figure>
 
+      <figure class="ev">
+        <img src="assets/charco/taller.png" alt="The workshop view: five order tickets in a grid, each with a number, the customer's name, a photo and the piece." loading="lazy">
+        <figcaption>This month&rsquo;s tickets. Number in the corner, the customer&rsquo;s name as
+          the largest thing on the card, the photo attached to the order rather than sitting in a
+          chat. An order with more than one piece carries its own count &mdash;
+          <i>0/2 hechas</i> &mdash; so she can see what is left without opening it.</figcaption>
+      </figure>
+
       <h2>Two surfaces, and the split is in the data</h2>
       <p>We don&rsquo;t use the same app. The app opens on the workshop view for everyone, and the
         management half only exists if you are me.</p>
@@ -1028,6 +1039,12 @@ table.spec.bin td:first-child{
         when the database is slow, it says the connection is being retried on its own, because the
         one thing she should never have to wonder is whether her hands are needed.</p>
 
+      <figure style="max-width:420px">
+        <img src="assets/charco/botones.png" alt="The three buttons at the bottom of a ticket: Pedido terminado, Me falta material, Editar." loading="lazy">
+        <figcaption>The bar at the foot of every ticket. Nothing on it is in the system&rsquo;s
+          voice.</figcaption>
+      </figure>
+
       <h2>What the thing actually holds</h2>
       <p>An order knows who it is for, which channel it arrived through &mdash; almost all of them
         are Instagram &mdash; who took it, when it was promised, and how complex it is. Each piece
@@ -1042,6 +1059,13 @@ table.spec.bin td:first-child{
           photo now lives on the ticket instead of in a chat thread, which is where the work was
           actually being decided. Pieces we already make carry a catalogue photo of their own, so
           a ticket still shows something when nobody sent anything.</figcaption>
+      </figure>
+
+      <figure class="ev">
+        <img src="assets/charco/ticket.png" alt="An order open: delivery date, complexity, status, and the first piece with its material, measurement, reference photo and checkbox." loading="lazy">
+        <figcaption>One order open. <i>Personalizado</i> means the customer sent a picture of what
+          she wanted. A piece we already make brings its catalogue photo instead, so the ticket
+          shows something either way.</figcaption>
       </figure>
 
       <p>Small things that only exist because I watched: who took the order pre-fills to whoever is
@@ -1081,6 +1105,166 @@ table.spec.bin td:first-child{
     </div></div>
     <div class="status"><span>Case study &middot; 2025 &mdash; now</span><span>Two users, two surfaces</span></div>
   </section>
+  <!-- ── case study 04 ──────────────────────────── -->
+  <section class="win" id="w8" style="left:170px;top:120px;width:720px">
+    <div class="tb"><b>04 Crypto remittance — case study</b><button>–</button><button class="mx">□</button><button class="x">✕</button></div>
+    <div class="menu"><span><u>F</u>ile</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
+    <div class="body"><div class="doc">
+      <p class="eyebrow">2022 &mdash; 2023 &middot; a Central American fintech, through an agency &middot; QA lead, then design</p>
+      <h1>I was hired to test it. I ended up designing it.</h1>
+
+      <p>A Bitcoin remittance app for Central America. People working in the United States send
+        money home to Guatemala; their family takes it out in quetzales, on a phone, often without
+        a bank account anywhere in the chain. The product had already launched. It worked, and it
+        was losing people.</p>
+
+      <p>I came in through Singular Agency as QA lead. Test, report, get out of the way.</p>
+
+      <h2>A bug report is a design document if you write it like one</h2>
+      <p>A ticket can say <em>the button does nothing on step three</em>. That is true and it is
+        useless. I wrote the other kind: what the person was trying to do, where the flow stopped
+        making sense, and what the screen had taught them that wasn&rsquo;t so. Not as a bid for the
+        design work. I can&rsquo;t look at a broken flow without thinking about how to fix it, and
+        writing it down is cheaper than carrying it around.</p>
+
+      <p>There was no research budget on this project. So the QA log became the research. Every
+        session I ran was a usability session with a ticket number on it.</p>
+
+      <p>Halfway through the engagement their designer left, and the client asked for me by name.</p>
+
+      <blockquote>The fastest way to be given design authority is to use it before anyone offers
+        it.</blockquote>
+
+      <h2>What was actually wrong</h2>
+      <table class="spec sm">
+        <tr><td><b>Inconsistency</b></td>
+            <td>Type, spacing and colour changed from screen to screen. In a product that moves
+              money that doesn&rsquo;t read as untidy. It reads as unreliable.</td></tr>
+        <tr><td><b>The wrong user</b></td>
+            <td>Sending and receiving were written for someone who already understood crypto.
+              Most of the people using it had never held an account of any kind.</td></tr>
+        <tr><td><b>Drop-off</b></td>
+            <td>Onboarding and the first transaction lost people at the same points every
+              time.</td></tr>
+      </table>
+
+      <p>The analytics weren&rsquo;t mine. The client held them and brought the numbers; we
+        worked from what they showed us. I couldn&rsquo;t go and check a hunch myself, which is
+        why the testing I was already doing had to carry that weight.</p>
+
+      <h2>The home screen answered a question nobody had asked</h2>
+      <p>The old one led with a currency switcher and three masked balances &mdash; Bitcoin,
+        quetzales, dollars &mdash; stacked on top of each other, and no transactions at all. It was
+        accurate. It also made you do arithmetic before you could do anything.</p>
+      <p>The new one answers <em>how much do I have</em> with one number, in the currency you buy
+        food in, and puts the last movements under it. The other balances didn&rsquo;t disappear.
+        They stopped being the first thing.</p>
+
+      <figure class="ev">
+        <img src="assets/remittance/home.png" alt="The home screen before and after the redesign." loading="lazy">
+        <figcaption>Three masked balances became one number you can actually read, and the last
+          movements came onto the home screen. The three things people open the app to do are now
+          a thumb away. The tab bar changed too: <i>Saldo</i> and <i>Bitcoin</i> gave way to
+          <i>Inicio</i> and <i>Amigos</i>, <i>Envíos</i> to <i>Historial</i>.</figcaption>
+      </figure>
+
+      <h2>Recharge was the moment that mattered</h2>
+      <p>Everything else in the app is rehearsal. Recharge is the first time someone puts their own
+        money in, and until they do, none of it is real to them. It was also where we were losing
+        them: too many decisions on one screen and no sense of what came next.</p>
+      <p>I rebuilt it as a sequence that asks one thing at a time.</p>
+
+      <figure class="ev">
+        <div class="pair">
+          <img src="assets/remittance/r1.png" alt="An overlay asking what you want to do with your balance: top up or withdraw." loading="lazy">
+          <img src="assets/remittance/r2.png" alt="A keypad asking how much, with Q50, Q100, Q250 and Q500 shortcuts and the minimum shown on screen." loading="lazy">
+          <img src="assets/remittance/r3.png" alt="A list of ways to top up: quetzales, Bitcoin, USDT, USDC, each with a line of explanation." loading="lazy">
+          <img src="assets/remittance/r4.png" alt="The confirmation screen, saying the top-up usually clears within an hour and can take up to two working days." loading="lazy">
+        </div>
+        <figcaption>Intent, then amount, then method, then the truth about timing.</figcaption>
+      </figure>
+
+      <p><b>How much</b> now comes before <b>how</b>, which is the other way round from before. You
+        can only weigh Lightning against on-chain once you know you are moving a hundred quetzales.
+        The minimum sits on the screen with the keypad, not in an error message after you press
+        next.</p>
+      <p>Then the rails: quetzales, Bitcoin, USDT, USDC. The local currency, the network the
+        product runs on, and the two stablecoins that are how most people in the region actually
+        hold dollars. One line each saying what that means, instead of four acronyms and a
+        guess.</p>
+      <p>The last screen is the one I would defend hardest. A bank transfer in Guatemala usually
+        clears within the hour and can take two working days, and nothing in the app can change
+        that. So the app says it, before you are left wondering. A product holding somebody&rsquo;s
+        rent money gets one chance to be wrong about a promise it made.</p>
+
+      <h2>The part that is about money, not screens</h2>
+      <p>Three things on these screens are the product. None of them are layout.</p>
+
+      <p><b>The balance is in quetzales. The ledger is in satoshis.</b> Every row in the history
+        carries both: the amount in the currency the person thinks in, large, and the satoshi
+        amount under it, small. Whoever sent it was thinking in dollars, whoever receives it is
+        thinking in quetzales, and the rail underneath is Bitcoin. Make anyone learn a unit they
+        don&rsquo;t already use and you have lost them before the first transaction. So the number
+        they came for is the big one, and the number the system runs on stays underneath it, for
+        the day they want to check.</p>
+
+      <p><b>Auto-convert has a permanent place on the receive screen</b>, with its state showing,
+        rather than living in settings. This is money that is going to pay somebody&rsquo;s rent.
+        Bitcoin is the rail, not the point, and nobody receiving a remittance signed up for
+        exposure to it between Tuesday and Friday. <i>Am I holding Bitcoin right now?</i> is a
+        question that should have an answer you can see.</p>
+
+      <p><b>Lightning or on-chain is a real choice, so it is on the screen.</b> They are not two
+        names for the same thing: one is instant and nearly free and has limits, the other always
+        works, costs a network fee and takes its time. Putting a sensible default in front of that
+        is comfortable right up until somebody&rsquo;s money takes a day longer than they expected
+        and the app never said it might.</p>
+
+      <h2>What I had to design inside</h2>
+      <figure class="ev">
+        <div><h4>The constraints, named</h4>
+        <table class="spec sm">
+          <tr><td>Mobile-first, low bandwidth</td>
+              <td>Weight was a design decision, not a build detail</td></tr>
+          <tr><td>A stack already shipped</td>
+              <td>I couldn&rsquo;t redraw everything. I had to pick what would move and could be
+                built</td></tr>
+          <tr><td>No research budget</td>
+              <td>QA sessions, client calls and heuristic review were the research</td></tr>
+          <tr><td>High trust, low familiarity</td>
+              <td>Every word and every state had to say the money was safe, not that the app was
+                clever</td></tr>
+        </table></div>
+        <figcaption>The third line is the one that shaped the rest. When you can&rsquo;t go and ask
+          users, the testing you are already doing is the closest thing you have, so it had better
+          be written down properly.</figcaption>
+      </figure>
+
+      <h2>The part I have no numbers for</h2>
+      <p>I don&rsquo;t have post-launch metrics. The engagement ended and the product carried on
+        without me, which is the ordinary shape of agency work and not something I can dress up.</p>
+      <p>Two things I can point at. The first is the file itself.</p>
+
+      <figure class="ev">
+        <img src="assets/remittance/flow.png" alt="The design file before and after: a scattered canvas on the left, flows named and grouped on the right." loading="lazy">
+        <figcaption>The same canvas. On the left, what I was handed. On the right, recharge,
+          convert and withdraw, each flow named and closed inside its own frame. That is the
+          artefact the next designer inherits, and nobody writes a ticket asking for it.</figcaption>
+      </figure>
+
+      <p>The second is that the client replaced their own designer with the person they had hired
+        to file bugs. That isn&rsquo;t a metric. It is the evidence I actually have, so it is the
+        one I am giving you.</p>
+
+      <h2>What I took from it</h2>
+      <p>I don&rsquo;t separate finding problems from thinking about solutions, and for a long time
+        I treated that as a lack of discipline. Here it turned out to be the job. Nobody handed me
+        the design role because I asked. The testing document had already become a design document,
+        and someone noticed.</p>
+    </div></div>
+    <div class="status"><span>Case study &middot; 2022 &mdash; 2023</span><span>Hired to test, asked to design</span></div>
+  </section>
+
   <section class="win" id="w7" style="left:150px;top:90px;width:600px">
     <div class="tb"><b>About me — Properties</b><button>&ndash;</button><button class="mx">&#9633;</button><button class="x">&#10005;</button></div>
     <div class="menu"><span><u>F</u>ile</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
@@ -1181,7 +1365,7 @@ table.spec.bin td:first-child{
       <p>Five years on B2B SaaS: product design end to end, plus the front-end that puts it in
         production. Roles, dates and tools, nothing else.</p>
       <p>The part a CV can&rsquo;t hold &mdash; why each decision went the way it did &mdash; is in
-        <em>About me</em> and in the three case studies on this desktop.</p>
+        <em>About me</em> and in the four case studies on this desktop.</p>
       <p style="margin-top:20px">
         <a class="xbtn" href="assets/carmela-farias-cv.pdf" target="_blank" rel="noopener">Open the PDF</a>
         <a class="xbtn" href="assets/carmela-farias-cv.pdf" download="Carmela-Farias-CV.pdf">Download</a>
