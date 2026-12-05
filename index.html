@@ -1479,6 +1479,29 @@ function tzOff(tz,d){            // zone offset, in minutes
   });
   grab(clocks, clocks.querySelector('.ch'));
   restore();
+
+  // Crossing into the phone layout: hand the icons and the clock back to the
+  // stylesheet. Inline positions from a wide window survive a resize, and off
+  // to the right of a narrow one they are simply clipped.
+  var MQ = matchMedia('(max-width:900px)');
+  function soltar(){
+    list.forEach(function(el){ el.style.position=''; el.style.left=''; el.style.top=''; });
+    clocks.style.left=''; clocks.style.top='';
+    icons.style.height='';
+  }
+  function tomar(){
+    list.forEach(function(el,i){
+      el.style.position='absolute'; el.style.left=at[i][0]+'px'; el.style.top=at[i][1]+'px';
+    });
+    clocks.style.left=Math.round(cb.left-d.left)+'px';
+    clocks.style.top =Math.round(cb.top -d.top )+'px';
+    icons.style.height='0';
+    restore();
+  }
+  function ajustar(){ if (MQ.matches) soltar(); else tomar(); }
+  ajustar();
+  if (MQ.addEventListener) MQ.addEventListener('change', ajustar);
+  else MQ.addListener(ajustar);
   window.resetDesk = function(){ try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); };
 })();
 /* ── Working menus ───────────────────────────────────────────────── */
