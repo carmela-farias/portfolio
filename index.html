@@ -383,14 +383,13 @@ table.spec.bin td:first-child{
   #me{background-position:center bottom 38px;background-size:100% auto}
 
   /* la home */
-  #desk{position:absolute;inset:0 0 38px 0;padding:12px;overflow:auto;
-        display:flex;flex-direction:column}
-  .icons{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:2px;order:1}
-  #clocks{order:2}
+  #desk{position:absolute;inset:0 0 38px 0;padding:12px;overflow:hidden}
+  .icons{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:2px}
   .ic{width:auto;padding:9px 2px;min-height:44px}      /* 44px: el pulgar */
   .ic svg{width:34px;height:34px}
   .ic span{font-size:12px}
-  #clocks{position:static;width:auto;max-width:248px;margin:18px 0 0;box-shadow:none}
+  #clocks{position:absolute;left:auto;top:auto;right:12px;bottom:12px;
+          width:auto;max-width:248px;margin:0;box-shadow:2px 3px 10px rgb(0 0 0/.3)}
 
   #bar{position:fixed;z-index:9000}
 
@@ -1627,7 +1626,7 @@ function tzOff(tz,d){            // desplazamiento del huso, en minutos
   var hit = document.getElementById('mehit');
   // la grilla del fondo y la caja de Carmela dentro de ella, por lienzo
   var ANCHO = { GW:320, GH:200, EX:202, EY: 80, EW:22, EH:40 },
-      ALTO  = { GW:320, GH:700, EX:190, EY:417, EW:22, EH:40 };
+      ALTO  = { GW:320, GH:700, EX:180, EY:392, EW:38, EH:68 };
   function ubicar(){
     if (!hit) return;
     var vw = innerWidth, vh = innerHeight, ox, oy, k;
