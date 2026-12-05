@@ -407,6 +407,14 @@ table.spec.bin td:first-child{
   table.spec.bin tr:last-child{border-bottom:0}
   table.spec.bin td{display:block;width:auto;border:0;padding:0}
   table.spec.bin td:first-child{margin-bottom:5px}
+
+  /* four columns do not fit a phone: label each number and stack */
+  table.spec.cmp tr.hd{display:none}
+  table.spec.cmp tr{display:block;padding:10px 0;border-bottom:1px dotted var(--line)}
+  table.spec.cmp tr:last-child{border-bottom:0}
+  table.spec.cmp td{display:flex;gap:10px;width:auto;border:0;padding:1px 0}
+  table.spec.cmp td::before{content:attr(data-l);color:var(--muted);flex:0 0 10rem}
+  table.spec.cmp td:first-child{display:block;margin-bottom:6px}
   .ssrc-h{flex-wrap:wrap}
   .ssrc-b{width:100%}
   .d-only{display:none}
@@ -855,12 +863,16 @@ table.spec.bin td:first-child{
 
         <figure class="ev">
           <div><h4>Same tool, December 2026</h4>
-          <table class="spec sm">
-            <tr><th></th><th>colours</th><th>near&#8209;duplicate pairs</th><th>tokens</th></tr>
+          <table class="spec sm cmp">
+            <tr class="hd"><th></th><th>colours</th><th>near&#8209;duplicate pairs</th><th>tokens</th></tr>
             <tr><td><b>The CSS I maintain</b><br><s>80 files</s></td>
-                <td>65</td><td><b>24</b></td><td>103 defined &middot; <b>2,081 uses</b></td></tr>
+                <td data-l="colours">65</td>
+                <td data-l="near-duplicate pairs"><b>24</b></td>
+                <td data-l="tokens">103 defined &middot; <b>2,081 uses</b></td></tr>
             <tr><td><b>The component libraries</b><br><s>21 files, not mine</s></td>
-                <td>78</td><td><b>61</b></td><td>12 defined &middot; 29 uses</td></tr>
+                <td data-l="colours">78</td>
+                <td data-l="near-duplicate pairs"><b>61</b></td>
+                <td data-l="tokens">12 defined &middot; 29 uses</td></tr>
           </table></div>
           <figcaption>The mobile app tracks the first row: 64 colours, 22 near&#8209;duplicate
             pairs, 82 tokens used 1,250 times.</figcaption>
