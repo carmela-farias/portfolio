@@ -158,6 +158,7 @@ a.xbtn{display:inline-block;text-decoration:none;line-height:24px}
 .win.min{display:none}
 #tasks .t.off{background:linear-gradient(180deg,#8E9C66,#6E7C40);opacity:.85}
 
+.m-only{display:none}
 .status{display:flex;gap:3px;margin-top:4px}
 .status span{
   flex:1;padding:3px 8px;font-size:10.5px;color:var(--muted);
@@ -174,7 +175,7 @@ a.xbtn{display:inline-block;text-decoration:none;line-height:24px}
 .ic svg{width:38px;height:38px;filter:drop-shadow(1px 2px 2px rgb(0 0 0/.4))}
 .ic span{color:#fff;font-size:11px;line-height:1.28;text-shadow:0 1px 3px rgb(0 0 0/.85);word-break:break-word}
 
-/* ── reloj mundial ────────────────────────────────────────────────── */
+/* ── World clock ──────────────────────────────────────────────────── */
 #clocks{
   position:absolute;right:16px;top:16px;width:186px;
   background:var(--frame);border-radius:6px 6px 3px 3px;padding:0 3px 3px;
@@ -200,7 +201,7 @@ a.xbtn{display:inline-block;text-decoration:none;line-height:24px}
 @media (max-width:900px){
   #clocks{position:static;width:auto;max-width:248px;margin:16px 0 0;box-shadow:none}
 }
-/* ── barra de tareas siempre por encima de las ventanas ───────────── */
+/* ── Taskbar sits above the windows ───────────────────────────────── */
 #me{
   position:fixed;inset:0;pointer-events:none;
   background:url("assets/me-idle.png") center/cover no-repeat;
@@ -208,12 +209,12 @@ a.xbtn{display:inline-block;text-decoration:none;line-height:24px}
 }
 #mehit{
   position:fixed;border:0;padding:0;background:none;cursor:pointer;
-  border-radius:4px;z-index:1;        /* sobre #desk, bajo las ventanas (z≥10) */
+  border-radius:4px;z-index:1;        /* above #desk, below the windows (z>=10) */
 }
 #mehit:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #bar{z-index:9000}
 
-/* ── menú inicio ──────────────────────────────────────────────────── */
+/* ── Start menu ───────────────────────────────────────────────────── */
 #smenu{
   position:absolute;left:0;bottom:38px;width:250px;z-index:9100;display:none;
   background:var(--face);border:1px solid var(--dk);border-bottom:0;
@@ -292,12 +293,12 @@ a.xbtn{display:inline-block;text-decoration:none;line-height:24px}
   word-break:break-all;color:var(--ink)}
 .sfl i{font:10px/1.5 var(--ui);font-style:normal;color:var(--muted);white-space:nowrap}
 
-/* ── papelera ─────────────────────────────────────────────────────── */
+/* ── Recycle bin ──────────────────────────────────────────────────── */
 table.spec.bin td:first-child{
   width:15rem;font-family:var(--mono);font-size:11.5px;color:var(--ink);
 }
 
-/* ── menús desplegables ───────────────────────────────────────────── */
+/* ── Drop-down menus ──────────────────────────────────────────────── */
 .menu span{cursor:default;position:relative}
 .menu span.op{background:var(--oliv3);color:#fff}
 .drop{
@@ -315,7 +316,7 @@ table.spec.bin td:first-child{
 .drop button[disabled]:hover{background:none;color:var(--sh)}
 .drop hr{border:0;border-top:1px solid var(--line);margin:3px 2px}
 
-/* ── impresión / guardar como PDF ─────────────────────────────────── */
+/* ── Print and save as PDF ────────────────────────────────────────── */
 @page{margin:16mm 18mm}
 @media print{
   html,body{background:#fff !important;height:auto !important;overflow:visible !important}
@@ -368,15 +369,75 @@ table.spec.bin td:first-child{
 }
 #clock{padding:0 12px;font-size:11px;color:#fff;font-variant-numeric:tabular-nums;text-shadow:1px 1px 1px rgb(0 0 0/.4)}
 
+/* ── Phone: the desktop is home, one window at a time ─────────────── */
 @media (max-width:900px){
-  body{overflow:auto;height:auto}
-  #desk{position:static;inset:auto;padding:12px 12px 48px}
-  .win{position:static!important;display:block!important;width:auto!important;margin:0 0 12px}
-  .doc{max-height:none;padding:18px 16px;font-size:16px}
+  /* whole scene above the taskbar, so nothing is cropped */
+  body{overflow:hidden;height:100%}
+
+  /* home screen */
+  #desk{position:absolute;inset:0 0 38px 0;padding:12px;overflow:hidden}
+  .icons{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:2px}
+  .ic{width:auto;padding:9px 2px;min-height:44px}      /* 44px: a thumb */
+  .ic svg{width:34px;height:34px}
+  .ic span{font-size:12px}
+  #clocks{position:absolute;left:auto;top:auto;right:12px;bottom:12px;
+          width:auto;max-width:248px;margin:0;box-shadow:2px 3px 10px rgb(0 0 0/.3)}
+
+  #bar{position:fixed;z-index:9000}
+
+  /* one window at a time */
+  .win{
+    position:fixed!important;inset:0 0 38px 0!important;
+    width:auto!important;margin:0;padding:0;
+    border-radius:0;box-shadow:none;overflow:auto;z-index:8000!important;
+  }
+  .win.min{display:none!important}
+  .tb{position:sticky;top:0;z-index:2;height:44px;border-radius:0;cursor:default;padding:0 6px 0 12px}
+  .tb b{font-size:14px}
+  .tb button{display:none}
+  .tb button.x{display:block;width:44px;height:34px;font-size:15px}   /* back */
+  .menu{position:sticky;top:44px;z-index:2}
+  .body{padding:0}
+  .doc{max-height:none;overflow:visible;border:0;padding:20px 16px 40px;font-size:16px}
   .doc .pair,.doc .cols,.sgrid,.spairs{grid-template-columns:1fr}
   .doc pre.cs{overflow-x:auto}
+
+  /* the bin reserves 15rem for the filename; stack instead */
+  table.spec.bin tr{display:block;padding:10px 0;border-bottom:1px dotted var(--line)}
+  table.spec.bin tr:last-child{border-bottom:0}
+  table.spec.bin td{display:block;width:auto;border:0;padding:0}
+  table.spec.bin td:first-child{margin-bottom:5px}
+
+  /* four columns do not fit a phone: label each number and stack */
+  table.spec.cmp tr.hd{display:none}
+  table.spec.cmp tr{display:block;padding:10px 0;border-bottom:1px dotted var(--line)}
+  table.spec.cmp tr:last-child{border-bottom:0}
+  table.spec.cmp td{display:flex;gap:10px;width:auto;border:0;padding:1px 0}
+  table.spec.cmp td::before{content:attr(data-l);color:var(--muted);flex:0 0 10rem}
+  table.spec.cmp td:first-child{display:block;margin-bottom:6px}
   .ssrc-h{flex-wrap:wrap}
   .ssrc-b{width:100%}
+  .d-only{display:none}
+  .m-only{display:inline}
+  p.m-only{display:block !important}
+  p.d-only{display:none !important}
+}
+
+/* ── Aspect ratio, not width, picks the wallpaper ─────────────────── */
+
+/* narrower than the 1.6:1 scene: show it whole, not cropped */
+@media (max-aspect-ratio:31/20){
+  body{background:url("assets/wallpaper.png?v=2") center bottom 38px / 100% auto no-repeat fixed,
+       linear-gradient(#24538D 0%, #3576B8 100%)}
+  #me{background-position:center bottom 38px;background-size:100% auto}
+}
+
+/* phone shape: the 320x700 portrait canvas */
+@media (max-aspect-ratio:5/8){
+  body{background:url("assets/wallpaper-tall.png?v=1") center bottom / cover no-repeat fixed,
+       #3576B8}
+  #me{background-image:url("assets/me-tall-idle.png");
+      background-position:center bottom;background-size:cover}
 }
 </style>
 </head>
@@ -439,9 +500,11 @@ table.spec.bin td:first-child{
         <p>I&rsquo;m Carmela. I design B2B software and write the front-end that ships it.
           This portfolio is built the same way &mdash; by hand, no framework, one file.</p>
 
-        <p><b>Double-click a folder</b> to read a case study. Windows drag, maximise and minimise,
-          the icons stay where you drop them, and <em>File &rsaquo; Save as PDF</em> turns any case
-          study into a document you can keep.</p>
+        <p class="d-only"><b>Double-click a folder</b> to read a case study. Windows drag, maximise
+          and minimise, the icons stay where you drop them, and <em>File &rsaquo; Save as PDF</em>
+          turns any case study into a document you can keep.</p>
+        <p class="m-only" style="display:none"><b>Tap a folder</b> to read a case study. The
+          <b>&#10005;</b> up there closes it and puts you back on the desktop.</p>
 
         <table class="spec sm idx">
           <tr><td><b>01 &middot; 02 &middot; 03</b></td>
@@ -682,7 +745,8 @@ table.spec.bin td:first-child{
           that describes what people were already doing gets adopted, because it mostly agrees
           with them.</p>
         <p>I eventually built a tool to count it properly — the one sitting on this desktop.
-          Run across the web app&rsquo;s stylesheets, it found:</p>
+          Run across the web app&rsquo;s compiled stylesheet, everything the browser
+          receives, it found:</p>
 
         <div class="facts">
           <div><b>110</b><span>actual colours, written 156 different ways</span></div>
@@ -792,44 +856,83 @@ table.spec.bin td:first-child{
           comment on him. It&rsquo;s the whole argument for putting the work where the practice
           already is.</p>
 
+        <h2>What it looks like now</h2>
+        <p>I ran the same tool again this week, and this time split it by who owns the code.
+          The stylesheets I maintain and the component libraries I don&rsquo;t have become two
+          different places.</p>
+
+        <figure class="ev">
+          <div><h4>Same tool, December 2026</h4>
+          <table class="spec sm cmp">
+            <tr class="hd"><th></th><th>colours</th><th>near&#8209;duplicate pairs</th><th>tokens</th></tr>
+            <tr><td><b>The CSS I maintain</b><br><s>80 files</s></td>
+                <td data-l="colours">65</td>
+                <td data-l="near-duplicate pairs"><b>24</b></td>
+                <td data-l="tokens">103 defined &middot; <b>2,081 uses</b></td></tr>
+            <tr><td><b>The component libraries</b><br><s>21 files, not mine</s></td>
+                <td data-l="colours">78</td>
+                <td data-l="near-duplicate pairs"><b>61</b></td>
+                <td data-l="tokens">12 defined &middot; 29 uses</td></tr>
+          </table></div>
+          <figcaption>The mobile app tracks the first row: 64 colours, 22 near&#8209;duplicate
+            pairs, 82 tokens used 1,250 times.</figcaption>
+        </figure>
+
+        <p>The near&#8209;duplicates were the finding I cared about most, because they are the
+          ones nobody can see. Most of the ones left are not in my stylesheets any more.</p>
+        <p>But the number I didn&rsquo;t have three years ago is the one on the right. <strong>A
+          hundred tokens, used two thousand times.</strong> Defining a token is a proposal.
+          That ratio is the only evidence anyone took it.</p>
+        <p>What I can&rsquo;t give you is a clean before and after. The first count ran across
+          the compiled bundle, which mixes all three layers together; this one separates them.
+          Same tool, different question, so the two numbers don&rsquo;t subtract.</p>
+
         <h2>What is still wrong</h2>
-        <p>Shadows are tokenised and barely used — the variables exist and the team reaches
-          past them. Spacing isn&rsquo;t tokenised in the code at all. New icons still arrive
-          with <code>filter</code> instead of <code>mask</code> sometimes.</p>
-        <p>None of that is a code problem either. <strong>A token nobody knows about is the same
-          as no token.</strong> The next piece of work isn&rsquo;t a commit, it&rsquo;s sitting
-          down with the developers and walking through what exists and why — which I keep
-          postponing, because writing the variable is the easy half and I keep choosing the easy
-          half.</p>
-        <p>And the honest one: <strong>some of the order is still in my head.</strong> I know
-          where everything is, and that is not the same as the system being self-explanatory.
-          A new person would need me to walk them through it once. That&rsquo;s the next thing
-          to fix, because a system that needs its author isn&rsquo;t finished.</p>
+        <p>The same measurement says where it isn&rsquo;t working. Shadows are tokenised and
+          reached past: 25 distinct ones in my own stylesheets. Spacing was never tokenised in
+          the code at all, and sits at 71 values. New icons still arrive with <code>filter</code>
+          instead of <code>mask</code> sometimes.</p>
+        <p>None of that is a code problem. <strong>A token nobody knows about is the same as no
+          token.</strong> The next piece of work isn&rsquo;t a commit, it&rsquo;s sitting
+          down with the developers and walking through what exists and why. And some of the order
+          is still in my head: a new person would need me to walk them through it once, which
+          means the system isn&rsquo;t finished.</p>
+        <p>But that work now has a target and a way to check it. The component libraries have
+          twelve tokens and sixty&#8209;one near&#8209;duplicate pairs. My stylesheets have a
+          hundred and three, and twenty&#8209;four. The job is to make the first look like the
+          second, and for the first time I can tell whether it worked.</p>
       </div>
-      <div class="status"><span>Case study · 2023 — now</span><span>88 tokens in production</span></div>
+      <div class="status"><span>Case study · 2023 — now</span><span>103 tokens &middot; 2,081 uses</span></div>
     </div>
   </section>
   <section class="win" id="w3" style="left:210px;top:110px;width:580px">
     <div class="tb"><b>03 Jewellery orders — case study</b><button>–</button><button class="mx">□</button><button class="x">✕</button></div>
     <div class="menu"><span><u>F</u>ile</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
     <div class="body"><div class="doc">
-      <p class="eyebrow">2025 &mdash; now &middot; a two-person jewellery venture &middot; designed, written and shipped alone</p>
+      <p class="eyebrow">2025 &mdash; now &middot; a two-person jewellery venture &middot; research, design and front-end</p>
       <h1>We make jewellery on the side. I turned it into an app</h1>
 
-      <p>My partner is the silversmith. I do the management &mdash; orders, planning, what gets
-        made and when. She is in the workshop. I am not.</p>
-      <p>Orders lived in a shared spreadsheet I had built. It worked. I used it every day and never
-        once struggled with it &mdash; and that is exactly what kept the problem invisible.</p>
+      <p>I like having a project of my own running next to work. This one started in December
+        2025: jewellery, bronze and alpaca, made by hand, with a friend from industrial design
+        school. She is the one at the bench. I do the orders, the planning and where the whole
+        thing is going.</p>
+
+      <p>So I built the spreadsheet, and for me it was perfect &mdash; I used it every day and
+        never once struggled with it. She has no relationship with tools like that.</p>
+
       <p>It worked for one of us.</p>
+
+      <p>Six months of friction followed. She couldn&rsquo;t read the order sheet, and there was
+        nowhere to put a photo, so the real conversation stayed in WhatsApp and we kept going back
+        into the chat to find out what a customer had actually asked for.</p>
 
       <h2>The most dangerous user is the one who built it</h2>
       <p>I was an end user of my own tool, and for me it fit. So when orders kept arriving as
         messages instead of rows, the easy reading was that the sheet wasn&rsquo;t being used. The
         accurate one was that it had been designed for one of its two users, and I was her.</p>
-      <p>There was also no way to attach an image. In a business where a customer sends a photo of
-        what she wants and the silversmith sends photos back as the piece takes shape, that
-        isn&rsquo;t a missing feature. It means the real conversation lives somewhere else and the
-        system only ever holds the leftovers.</p>
+      <p>The photos make the same point. A customer sends a picture of what she wants, and the
+        spreadsheet had nowhere to put it. So the picture stayed in WhatsApp, and the order it
+        belonged to stayed there with it. The system only ever held the leftovers.</p>
 
       <blockquote>A tool that fits its author is not evidence that it works. It&rsquo;s the condition
         that makes the failure hard to see.</blockquote>
@@ -937,23 +1040,44 @@ table.spec.bin td:first-child{
   dije: <s>''</s>, nota: <s>''</s>, <b>fotos</b>: [], <b>hecho</b>: <i>false</i> }</pre></div>
         <figcaption>The field that fixes the original problem is <code>fotos</code>. The reference
           photo now lives on the ticket instead of in a chat thread, which is where the work was
-          actually being decided.</figcaption>
+          actually being decided. Pieces we already make carry a catalogue photo of their own, so
+          a ticket still shows something when nobody sent anything.</figcaption>
       </figure>
 
       <p>Small things that only exist because I watched: who took the order pre-fills to whoever is
         holding the phone, the delivery date defaults to a week out, and an order with no price or
-        no date says so on its own card rather than waiting to be found.</p>
+        no date says so on its own card rather than waiting to be found. When a new name matches a
+        customer we already have, it asks whether this is her or someone else with the same name,
+        instead of quietly picking one.</p>
 
       <h2>Shipping it fast was the constraint</h2>
       <p>This had to exist in days, not months. Nobody is paid to build it and the business
         doesn&rsquo;t pause while it gets made. That ruled a lot out, and it clarified more: the
         first version only had to beat a spreadsheet nobody could use from a workbench.</p>
 
-      <h2>What is still wrong</h2>
-      <p>It is early. It has been running a short time over a small number of orders, and the honest
-        test isn&rsquo;t whether it works &mdash; it is whether she still reaches for it in three
-        months, on a bad day, with gloves on. That is the only result that counts here, and I
-        don&rsquo;t have it yet.</p>
+      <h2>Once it existed, things started moving into it</h2>
+      <p>The parts that had been living in WhatsApp came over one at a time. Deposits and
+        balances, so I can see who still owes what without adding anything up. Shipping, with the
+        courier&rsquo;s tracking number on the ticket and the delivery address one tap from a map.
+        A record for each customer: how she found us, what she has ordered before, whether she has
+        come back.</p>
+      <p>The panel came last and is the part I didn&rsquo;t expect to want. Sales by month, the
+        average ticket, which pieces get ordered most, where customers came from over six months.
+        None of it was a feature request. It is the question I used to answer by scrolling.</p>
+      <p>And the loop closes: there is a <em>Descargar Excel</em> button. The spreadsheet still
+        exists. It just stopped being where the work lives and became something the tool can
+        produce.</p>
+
+      <h2>What happens next</h2>
+      <p>It has been in use for a week. Everything here is early, and I would rather say that than
+        dress it up.</p>
+      <p>What I do know is the next step. I am going to watch her work with it in the workshop
+        &mdash; not ask her afterwards how it went, watch it: gloves on, bench light, a real order
+        in front of her. Then change what she tells me to change, and do that again.</p>
+      <p>The venture is still working out what it is, and some of what the tool holds today will
+        turn out to be the wrong shape once we have sold more. That part I am counting on. Having
+        built it myself is what keeps the distance between noticing something and changing it
+        short enough to be worth doing.</p>
     </div></div>
     <div class="status"><span>Case study &middot; 2025 &mdash; now</span><span>Two users, two surfaces</span></div>
   </section>
@@ -967,43 +1091,51 @@ table.spec.bin td:first-child{
       <p>In between there was Corel, a degree in industrial design, and the slow realisation that
         the file is not the product.</p>
 
-      <p>I design B2B software and I write the front-end that puts it in production. The research,
-        the flows, the interface, and then the stylesheet. Same person at both ends, which mostly
-        means a decision doesn&rsquo;t get renegotiated in a handoff.</p>
+      <p>I design B2B software, and I write part of the front-end that ships it. Research, flows,
+        interface, stylesheet &mdash; not all of it, and not on my own. I sit inside a development
+        team, so a morning is usually some CSS and a few questions from other people about
+        something else entirely.</p>
 
-      <h2>Industrial design taught me the part software lets you forget</h2>
-      <p>You hand a drawing to a factory and the factory does not care what you meant. It builds
-        what the drawing says. I think about interfaces the same way: a design isn&rsquo;t a
-        decision until it exists in the codebase, and a rule isn&rsquo;t a rule until someone who
-        has never met you can follow it.</p>
+      <h2>What a technical drawing taught me about a handover</h2>
+      <p>In industrial design you learn to draw at a level of detail that leaves the factory
+        nothing to ask. Every measurement, every material, every edge. Whatever you leave
+        ambiguous comes back as a part that doesn&rsquo;t fit.</p>
+      <p>A design file works the same way. Hand one over half-finished and what reaches production
+        is half-finished too, or wrong in a way nobody catches until it&rsquo;s live. So I finish
+        the file before I hand it over.</p>
 
-      <h2>I work sideways across a team</h2>
-      <p>At Orca Scan that means marketing, support, the developers and the founder, not only
-        design. It isn&rsquo;t a personality trait, it&rsquo;s a requirement: you can&rsquo;t put a
-        whole system in order if you only ever see your corner of it. Most of what I&rsquo;ve
-        fixed turned out not to be a design problem until I went and asked four people what they
-        actually meant.</p>
+      <h2>Most of my job happens between teams</h2>
+      <p>A ticket arrives with no design on it and the developer working it comes to ask what the
+        interface should do. A designer wants a second opinion on whether the variables behind her
+        screen are the right ones. A morning goes on a new feature, with the developers and the
+        founder in the room. Over a week the questions come from most directions, and plenty of
+        them aren&rsquo;t design questions yet.</p>
+      <p>None of that is me deciding &mdash; decisions get made with the team. But when I design
+        something like a dashboard I stay in it past the layout, down to how the metric is
+        actually calculated, because that is the part that decides whether the screen can exist
+        at all.</p>
 
-      <h2>Things I made that nobody asked for</h2>
-      <p>A Figma plugin and a Canva plugin, both live in their marketplaces. A tool that counts how
-        much disorder has accumulated in a stylesheet &mdash; it&rsquo;s on this desktop, you can
-        run it. And the orders app for a jewellery workshop I run with a friend, along with its
-        brand and its catalogue.</p>
-      <p>None of those were anyone&rsquo;s job. They are the clearest thing I can show you about
-        how I work.</p>
+      <h2>I learn something, then I go and build with it</h2>
+      <p>I took a JavaScript course, and the Figma plugin was the first real thing I built with it
+        &mdash; published in the Community, not an exercise. The Canva plugin came after.
+        Sediment, the stylesheet tool, is on this desktop and you can run it. And the orders app
+        for the jewellery workshop I run with a friend, which also has its brand and its
+        catalogue, because that part I already knew how to do.</p>
+      <p>The role has changed shape every year I&rsquo;ve been doing this, and I&rsquo;d rather it
+        kept doing that.</p>
 
-      <h2>What I&rsquo;m not</h2>
-      <p>I don&rsquo;t build back ends and I don&rsquo;t write application logic. If you need
-        someone to argue about your data model, that isn&rsquo;t me.</p>
-      <p>And the honest one: I&rsquo;m better at writing a rule than at teaching it. I&rsquo;ll
-        define the token and postpone the session where I walk the team through it, because
-        defining it is the easy half. I know that about myself and I&rsquo;m working on it.</p>
+      <h2>What sitting with developers changed</h2>
+      <p>I don&rsquo;t write back ends or application logic. What I picked up instead, from a few
+        years inside a development team, is the vocabulary: I can follow a conversation about a
+        component or a constraint and ask the question that matters, and then take the same thing
+        to my design lead or to strategy in words that are useful to them.</p>
+      <p>That translation is most of what I&rsquo;m there for, and it&rsquo;s why the role keeps
+        collecting pieces &mdash; some front-end, some research, some design system, some of
+        whatever the quarter turns out to need.</p>
 
       <h2>Right now</h2>
-      <p>Buenos Aires, GMT&minus;3, five years in. I work with people in London and San Francisco,
-        so most of my week is already asynchronous. I&rsquo;m looking for the next team &mdash;
-        product design somewhere small, where the interface layer is mine to ship rather than
-        mine to hand over.</p>
+      <p>Buenos Aires, GMT&minus;3, five years in. I work with people across the UK, Europe and
+        Asia, so most of my week is already asynchronous and most of my writing is in English.</p>
       <p>Away from a screen: a boat on the Paran&aacute;, where I&rsquo;m from.</p>
 
       <h2>The facts, if you need them</h2>
@@ -1112,7 +1244,7 @@ table.spec.bin td:first-child{
 var z = 10;
 function focusWin(w){
   document.querySelectorAll('.win').forEach(function(x){ x.classList.add('blur'); });
-  if (z > 8000) {            // la barra de tareas vive en 9000: renumerar antes de llegar
+  if (z > 8000) {            // taskbar is at 9000, renumber before we reach it
     z = 10;
     document.querySelectorAll('.win').forEach(function(x){ x.style.zIndex = ++z; });
   }
@@ -1148,6 +1280,7 @@ document.querySelectorAll('.ic').forEach(function(ic){
   ic.addEventListener('click', function(){
     document.querySelectorAll('.ic').forEach(function(o){ o.classList.remove('on'); });
     ic.classList.add('on');
+    if (window.innerWidth <= 900) open();   // no double click on a small screen
   });
   ic.addEventListener('dblclick', open);
 });
@@ -1185,7 +1318,7 @@ function hhmm(tz,d){
   return new Intl.DateTimeFormat('en-GB',
     {timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d);
 }
-function tzOff(tz,d){            // desplazamiento del huso, en minutos
+function tzOff(tz,d){            // zone offset, in minutes
   var o={};
   new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',
     year:'numeric',month:'2-digit',day:'2-digit',
@@ -1208,27 +1341,33 @@ function tzOff(tz,d){            // desplazamiento del huso, en minutos
   });
   setTimeout(tick,20000);
 })();
-/* ── readme centrado al abrir ───────────────────────── */
+/* ── On a phone the desktop is the home screen ────────────── */
+(function(){
+  if (window.innerWidth > 900) return;
+  var w = document.getElementById('w5');
+  if (w) w.classList.remove('open');      // so the final sync() leaves it out
+})();
+/* ── Readme opens centred ───────────────────────────── */
 (function(){
   var w = document.getElementById('w5');
   if(!w) return;
   w.addEventListener('pointerdown', function(){ w.dataset.moved='1'; });
   function centrar(){
-    if (window.innerWidth <= 900) return;        // en angosto se apila
-    if (w.dataset.moved) return;                 // ya la tocó, no la movemos
+    if (window.innerWidth <= 900) return;        // narrow screens stack
+    if (w.dataset.moved) return;                 // already moved by hand, leave it
     if (w.classList.contains('max')) return;
     var vw = window.innerWidth, vh = window.innerHeight;
     var ww = w.offsetWidth, wh = w.offsetHeight;
-    var top = Math.round((vh - 28 - wh) / 2) - 24;   // 28 = barra de tareas
+    var top = Math.round((vh - 28 - wh) / 2) - 24;   // 28 = taskbar
     w.style.left = Math.max(16, Math.round((vw - ww) / 2)) + 'px';
     w.style.top  = Math.max(104, Math.min(top, vh - 28 - 120)) + 'px';
   }
   centrar();
   addEventListener('resize', centrar);
 })();
-/* ── escritorio arrastrable ──────────────────────────────────────── */
+/* ── Draggable desktop ───────────────────────────────────────────── */
 (function(){
-  if (window.innerWidth <= 900) return;          // en angosto se apila, no se arrastra
+  if (window.innerWidth <= 900) return;          // narrow screens stack, no dragging
   var desk   = document.getElementById('desk'),
       icons  = document.querySelector('.icons'),
       clocks = document.getElementById('clocks'),
@@ -1249,7 +1388,7 @@ function tzOff(tz,d){            // desplazamiento del huso, en minutos
   });
   icons.style.height='0';
 
-  // grilla de slots, igual que en un escritorio de verdad
+  // a slot grid, like a real desktop
   var OX = at.length ? at[0][0] : 16, OY = at.length ? at[0][1] : 16;
   var SW = (at.length>1 && at[1][0]>at[0][0]) ? at[1][0]-at[0][0] : 94;
   var SH = 4; list.forEach(function(el){ SH=Math.max(SH, el.offsetHeight); }); SH += 6;
@@ -1342,7 +1481,7 @@ function tzOff(tz,d){            // desplazamiento del huso, en minutos
   restore();
   window.resetDesk = function(){ try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); };
 })();
-/* ── menús que funcionan ─────────────────────────────────────────── */
+/* ── Working menus ───────────────────────────────────────────────── */
 (function(){
   var open=null;
   function shut(){
@@ -1432,7 +1571,7 @@ function tzOff(tz,d){            // desplazamiento del huso, en minutos
     });
   });
 })();
-/* ── menú inicio, doble clic para maximizar, Esc ──────────────────── */
+/* ── Start menu, double click to maximise, Esc ────────────────────── */
 (function(){
   var bar=document.getElementById('bar'), btn=document.getElementById('start');
   var m=document.createElement('div'); m.id='smenu';
@@ -1457,7 +1596,7 @@ function tzOff(tz,d){            // desplazamiento del huso, en minutos
     shutMenu(); openWin(b.dataset.w);
   });
 
-  // doble clic en la barra de título = maximizar
+  // double click the title bar to maximise
   document.querySelectorAll('.win .tb').forEach(function(tb){
     tb.addEventListener('dblclick',function(e){
       if(e.target.closest('button')) return;
@@ -1477,18 +1616,24 @@ function tzOff(tz,d){            // desplazamiento del huso, en minutos
     if(w){ w.classList.remove('open'); sync(); }
   });
 })();
-/* ── el personaje se mueve de vez en cuando ───────────────────────── */
+/* ── The character moves now and then ─────────────────────────────── */
 (function(){
   var el = document.getElementById('me');
   if (!el) return;
   var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var POSES = ['idle','blink','waveA','waveB','jump','crouch'], SRC = {};
-  POSES.forEach(function(n){
-    var u = 'assets/me-' + n + '.png';
-    SRC[n] = u;
-    var im = new Image(); im.src = u;                 // precargar, si no parpadea
-  });
+  // same conditions as the media queries
+  function vertical(){ return innerWidth/innerHeight <= 0.625; }   // 5/8
+  function entero(){   return innerWidth/innerHeight <= 1.55;  }   // 31/20
+  function cargar(){
+    POSES.forEach(function(n){
+      var u = 'assets/me-' + (vertical() ? 'tall-' : '') + n + '.png';
+      SRC[n] = u;
+      var im = new Image(); im.src = u;               // preload, or it flickers
+    });
+  }
+  cargar();
 
   var ocupada = false;
   function pose(n){ el.style.backgroundImage = 'url("' + SRC[n] + '")'; }
@@ -1504,10 +1649,10 @@ function tzOff(tz,d){            // desplazamiento del huso, en minutos
   }
 
   var ACCIONES = [
-    [['waveA',250],['waveB',230],['waveA',230],['waveB',230],['waveA',210]],   // saluda
-    [['crouch',170],['jump',300],['crouch',120]],                              // salta
-    [['crouch',150],['jump',280],['crouch',110],['jump',270],['crouch',130]],  // salta dos veces
-    [['blink',120],['idle',130],['blink',120],['idle',130],['blink',120]]      // pestañea seguido
+    [['waveA',250],['waveB',230],['waveA',230],['waveB',230],['waveA',210]],   // waves
+    [['crouch',170],['jump',300],['crouch',120]],                              // jumps
+    [['crouch',150],['jump',280],['crouch',110],['jump',270],['crouch',130]],  // double jump
+    [['blink',120],['idle',130],['blink',120],['idle',130],['blink',120]]      // quick blinks
   ];
 
   function parpadeo(){
@@ -1525,22 +1670,34 @@ function tzOff(tz,d){            // desplazamiento del huso, en minutos
     setTimeout(accion, 10000 + Math.random()*14000);
   }
 
-  /* dónde cae ella en pantalla: el mismo cálculo que hace background-size:cover */
+  /* where she lands: the same maths as background-size */
   var hit = document.getElementById('mehit');
-  var GW = 320, GH = 200,          // la grilla del fondo
-      EX = 202, EY = 80, EW = 22, EH = 40;   // su caja dentro de esa grilla
+  // the wallpaper grid and her box inside it, per canvas
+  var ANCHO = { GW:320, GH:200, EX:202, EY: 80, EW:22, EH:40 },
+      ALTO  = { GW:320, GH:700, EX:180, EY:392, EW:38, EH:68 };
   function ubicar(){
     if (!hit) return;
-    var vw = innerWidth, vh = innerHeight;
-    var k = Math.max(vw/GW, vh/GH);
-    var ox = (vw - GW*k)/2, oy = (vh - GH*k)/2;
+    var vw = innerWidth, vh = innerHeight, ox, oy, k;
+    var G = vertical() ? ALTO : ANCHO, GW = G.GW, GH = G.GH,
+        EX = G.EX, EY = G.EY, EW = G.EW, EH = G.EH;
+    if (vertical()){                // portrait canvas, cover, bottom
+      k = Math.max(vw/GW, vh/GH); ox = (vw - GW*k)/2; oy = vh - GH*k;
+    } else if (entero()){           // whole landscape scene, above the bar
+      k = vw/GW; ox = 0; oy = vh - 38 - GH*k;
+    } else {                        // landscape, cover, centred
+      k = Math.max(vw/GW, vh/GH); ox = (vw - GW*k)/2; oy = (vh - GH*k)/2;
+    }
     hit.style.left   = Math.round(ox + EX*k) + 'px';
     hit.style.top    = Math.round(oy + EY*k) + 'px';
     hit.style.width  = Math.round(EW*k) + 'px';
     hit.style.height = Math.round(EH*k) + 'px';
   }
+  var eraVertical = vertical();
   ubicar();
-  addEventListener('resize', ubicar);
+  addEventListener('resize', function(){
+    if (vertical() !== eraVertical){ eraVertical = vertical(); cargar(); pose('idle'); }
+    ubicar();
+  });
 
   var saludo = 0;
   if (hit) hit.addEventListener('click', function(){

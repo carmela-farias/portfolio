@@ -1,9 +1,9 @@
-/* Sediment — mide el desorden de una hoja de estilos.
-   Corre entero en el navegador: no hay red, no hay servidor, no sale nada. */
+/* Sediment — measures the disorder in a stylesheet.
+   Runs entirely in the browser: no network, no server, nothing leaves. */
 (function (root) {
   'use strict';
 
-  /* ── color ─────────────────────────────────────────────────────── */
+  /* ── Colour ────────────────────────────────────────────────────── */
   function srgbToOklab(r, g, b) {
     function f(c) { c = c / 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
     r = f(r); g = f(g); b = f(b);
@@ -39,7 +39,7 @@
     return '#' + c.map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
   }
 
-  /* ── contador genérico ─────────────────────────────────────────── */
+  /* ── Generic counter ───────────────────────────────────────────── */
   function tally(css, re, pick) {
     var c = Object.create(null), total = 0, m;
     re.lastIndex = 0;
@@ -58,7 +58,7 @@
       .slice(0, n);
   }
 
-  /* ── análisis ──────────────────────────────────────────────────── */
+  /* ── Analysis ──────────────────────────────────────────────────── */
   function analyse(css) {
     css = css.replace(/\/\*[\s\S]*?\*\//g, '');
     var out = {};
@@ -136,7 +136,7 @@
   if (typeof module !== 'undefined' && module.exports) { module.exports = API; return; }
   root.Sediment = API;
 
-  /* ── interfaz ──────────────────────────────────────────────────── */
+  /* ── Interface ─────────────────────────────────────────────────── */
   if (typeof document === 'undefined') return;
   var wired = false;
   document.addEventListener('DOMContentLoaded', wire);
@@ -149,7 +149,7 @@
   function kb(b) { return b < 1024 ? b + ' B' : n(Math.round(b / 1024)) + ' KB'; }
   function pathOf(f) { return f._path || f.webkitRelativePath || f.name; }
 
-  /* arrastrar una carpeta: dataTransfer.files no trae lo de adentro */
+  /* dropping a folder: dataTransfer.files holds none of its contents */
   function walk(entry, out) {
     return new Promise(function (res) {
       if (!entry) return res();
@@ -208,7 +208,7 @@
       show('idle'); say('Ready');
     }
 
-    /* ── leer ─────────────────────────────────────────────────── */
+    /* ── Read ─────────────────────────────────────────────────── */
     function intake(list) {
       var all = Array.prototype.slice.call(list);
       var inNM = 0, notCss = 0;
@@ -292,7 +292,7 @@
       if (rs) rs.onclick = reset;
     }
 
-    /* ── reporte ──────────────────────────────────────────────── */
+    /* ── Report ───────────────────────────────────────────────── */
     function sect(title, rows) {
       return '<h3 class="sh">' + title + '</h3><div class="sgrid">' + rows.map(function (c) {
         return '<div><b>' + c[0] + '</b><span>' + c[1] + '</span></div>';
@@ -358,7 +358,7 @@
       say('Done · nothing left your browser');
     }
 
-    /* ── eventos ──────────────────────────────────────────────── */
+    /* ── Events ───────────────────────────────────────────────── */
     $('sfiles').onclick  = function () { fi.click(); };
     $('sdir').onclick    = function () { di.click(); };
     $('spaste').onclick  = function () { show('paste'); ta.focus(); say('Paste a stylesheet'); };
