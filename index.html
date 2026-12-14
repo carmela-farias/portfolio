@@ -912,39 +912,52 @@ table.spec.bin td:first-child{
     <div class="tb"><b>03 Jewellery orders — case study</b><button>–</button><button class="mx">□</button><button class="x">✕</button></div>
     <div class="menu"><span><u>F</u>ile</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
     <div class="body"><div class="doc">
-      <p class="eyebrow">2025 &mdash; now &middot; a two-person jewellery venture &middot; research, design and front-end</p>
-      <h1>We make jewellery on the side. I turned it into an app</h1>
+      <p class="eyebrow">2025 &mdash; now &middot; my own jewellery brand, two people &middot; research, design and front-end</p>
+      <h1>Replacing the spreadsheet that ran our jewellery brand</h1>
 
-      <p>I like having a project of my own running next to work. This one started in December
-        2025: jewellery, bronze and alpaca, made by hand, with a friend from industrial design
-        school. She is the one at the bench. I do the orders, the planning and where the whole
-        thing is going.</p>
+      <p>Charco is a designer jewellery brand I run with one of my industrial design
+        colleagues. She makes the pieces. I do everything else, and for six months everything
+        else lived in one Excel file: the suppliers, the orders coming in, what we charged for
+        each piece, who had paid, what was due and when.</p>
 
-      <p>So I built the spreadsheet, and for me it was perfect &mdash; I used it every day and
-        never once struggled with it. She has no relationship with tools like that.</p>
+      <p>I built that file, and it fit me perfectly. I used it every day and never once got stuck
+        in it, which I took as proof that it worked.</p>
 
-      <p>It worked for one of us.</p>
+      <p>The problem was that my friend couldn&rsquo;t use it. To check an order she had to open
+        a spreadsheet on her phone, standing at a workbench. There were no photos in it, so she
+        couldn&rsquo;t see what the customer had actually asked for. Orders came in through
+        WhatsApp and through Instagram and never properly landed anywhere, so she kept coming back
+        to ask me what somebody had ordered. It was chaos, and I was the only one who could read
+        it.</p>
 
-      <p>Six months of friction followed. She couldn&rsquo;t read the order sheet, and there was
-        nowhere to put a photo, so the real conversation stayed in WhatsApp and we kept going back
-        into the chat to find out what a customer had actually asked for.</p>
+      <figure class="ev">
+        <img src="assets/charco/taller.png" alt="The workshop view: five order tickets in a grid, each with a number, the customer's name, a photo and the piece." loading="lazy">
+        <figcaption>What replaced it. Each order is a ticket with its number, the
+          customer&rsquo;s name as the largest thing on the card, and the photo attached to the
+          order instead of sitting in a chat. An order with more than one piece carries its own
+          count &mdash; <i>0/2 hechas</i> &mdash; so she can see what is left without opening
+          it.</figcaption>
+      </figure>
 
-      <h2>The most dangerous user is the one who built it</h2>
-      <p>I was an end user of my own tool, and for me it fit. So when orders kept arriving as
-        messages instead of rows, the easy reading was that the sheet wasn&rsquo;t being used. The
-        accurate one was that it had been designed for one of its two users, and I was her.</p>
-      <p>The photos make the same point. A customer sends a picture of what she wants, and the
-        spreadsheet had nowhere to put it. So the picture stayed in WhatsApp, and the order it
-        belonged to stayed there with it. The system only ever held the leftovers.</p>
+      <p>I built this in days, not months. The reference photo now lives on the order, and the
+        Excel turned into a <em>Descargar Excel</em> button. It has been in use for a week, so
+        everything below is a decision, not a result.</p>
+
+      <h2>The tool fit its author, and that is what hid the problem</h2>
+      <p>When orders kept arriving as messages instead of rows, the easy reading was that she
+        wasn&rsquo;t using the sheet. The accurate one was that I had designed it for one of its
+        two users, and that user was me.</p>
+      <p>The photos make the same point. A customer sends a picture of what she wants. The Excel
+        had nowhere to put it, so the picture stayed in WhatsApp, and the order it belonged to
+        stayed there with it. The system only ever held the leftovers.</p>
 
       <blockquote>A tool that fits its author is not evidence that it works. It&rsquo;s the condition
         that makes the failure hard to see.</blockquote>
 
-      <h2>Her desk is a workbench</h2>
-      <p>Before changing anything I went and watched how she actually works.</p>
-      <p>She is standing. The phone sits on the bench. She has gloves on and glasses on, her hands
-        are busy and not always clean, and she picks the phone up <em>between</em> operations &mdash;
-        needs one thing, puts it down.</p>
+      <h2>I watched her work before changing anything</h2>
+      <p>She works standing up, with the phone lying on the bench. She has gloves on and glasses
+        on, her hands are busy and not always clean, and she only picks the phone up between
+        operations. She needs one thing from it, then puts it down again.</p>
 
       <figure class="ev">
         <div class="cols">
@@ -969,7 +982,7 @@ table.spec.bin td:first-child{
           standing in the room where the work happens.</figcaption>
       </figure>
 
-      <p>Those five lines on the right are not a mood board. They are the numbers in the
+      <p>Those five lines on the right aren&rsquo;t a mood board. They are the numbers in the
         stylesheet.</p>
 
       <figure class="ev">
@@ -983,12 +996,13 @@ table.spec.bin td:first-child{
           you lose your place.</figcaption>
       </figure>
 
-      <h2>The metaphor came from the workshop, not from software</h2>
-      <p>I didn&rsquo;t start from a dashboard. I started from the thing a workshop already uses:
-        the <em>talonario</em>, the numbered ticket pad. An order is a ticket. It has a number, the
-        customer&rsquo;s name large, and the photo attached to it.</p>
-      <p>I wrote that down at the top of the stylesheet before writing any of it, so the next
-        decision would have something to answer to.</p>
+      <h2>The model came from the workshop, not from software</h2>
+      <p>I didn&rsquo;t start from a dashboard. I started from something the workshop already
+        uses: the <em>talonario</em>, the numbered ticket pad you tear a page off. An order is a
+        ticket. It has a number, the customer&rsquo;s name in the largest type on the card, and
+        the photo attached to it.</p>
+      <p>I wrote that down at the top of the stylesheet before I wrote any of it, so that every
+        decision after it had something to answer to.</p>
 
       <figure class="ev">
         <div><h4>Comment at the top of the CSS</h4>
@@ -999,17 +1013,9 @@ table.spec.bin td:first-child{
         <figcaption>Written in Spanish because that is the language the workshop runs in.</figcaption>
       </figure>
 
-      <figure class="ev">
-        <img src="assets/charco/taller.png" alt="The workshop view: five order tickets in a grid, each with a number, the customer's name, a photo and the piece." loading="lazy">
-        <figcaption>This month&rsquo;s tickets. Number in the corner, the customer&rsquo;s name as
-          the largest thing on the card, the photo attached to the order rather than sitting in a
-          chat. An order with more than one piece carries its own count &mdash;
-          <i>0/2 hechas</i> &mdash; so she can see what is left without opening it.</figcaption>
-      </figure>
-
-      <h2>Two surfaces, and the split is in the data</h2>
-      <p>We don&rsquo;t use the same app. The app opens on the workshop view for everyone, and the
-        management half only exists if you are me.</p>
+      <h2>Two surfaces, and the split is in the database</h2>
+      <p>We don&rsquo;t use the same app. It opens on the workshop view for both of us, and the
+        management half only appears if you are me.</p>
 
       <figure class="ev">
         <div><h4>Who sees what</h4>
@@ -1020,8 +1026,8 @@ table.spec.bin td:first-child{
           for the job she is doing.</figcaption>
       </figure>
 
-      <p>The money is not hidden in the interface, which would only be a decision about layout. It
-        is closed at the database, which is a decision about trust:</p>
+      <p>I didn&rsquo;t hide the money in the interface, because that would only be a decision
+        about layout. I closed it at the database, which is a decision about trust.</p>
 
       <figure class="ev">
         <div><h4>Access rules</h4>
@@ -1030,14 +1036,14 @@ table.spec.bin td:first-child{
         <figcaption>If the UI were the only thing stopping it, it wouldn&rsquo;t be stopping it.</figcaption>
       </figure>
 
-      <h2>The words belong to whoever presses them</h2>
-      <p>The buttons in the workshop are written in her first person, not in the system&rsquo;s
-        third. The button doesn&rsquo;t say <em>Mark as missing material</em>. It says
-        <strong>&ldquo;Me falta material&rdquo;</strong> &mdash; I&rsquo;m out of material.</p>
-      <p>It costs nothing and it changes who the tool sounds like it belongs to. Same for the rest:
+      <h2>The buttons are in her words, not the system&rsquo;s</h2>
+      <p>The button doesn&rsquo;t say <em>Mark as missing material</em>. It says
+        <strong>&ldquo;Me falta material&rdquo;</strong>, which is her saying it, not the system.
+        It costs nothing and it changes who the tool sounds like it belongs to. The rest follow:
         <em>Pedido terminado</em>, <em>Volver al taller</em>, <em>Ya est&aacute; resuelto</em>. And
-        when the database is slow, it says the connection is being retried on its own, because the
-        one thing she should never have to wonder is whether her hands are needed.</p>
+        when the database is slow, the app says it&rsquo;s retrying the connection on its own,
+        because the one thing she should never have to wonder is whether her hands are
+        needed.</p>
 
       <figure style="max-width:420px">
         <img src="assets/charco/botones.png" alt="The three buttons at the bottom of a ticket: Pedido terminado, Me falta material, Editar." loading="lazy">
@@ -1045,11 +1051,10 @@ table.spec.bin td:first-child{
           voice.</figcaption>
       </figure>
 
-      <h2>What the thing actually holds</h2>
-      <p>An order knows who it is for, which channel it arrived through &mdash; almost all of them
-        are Instagram &mdash; who took it, when it was promised, and how complex it is. Each piece
-        inside it carries its material, its measurements, the note, the reference photos and a
-        single checkbox.</p>
+      <h2>What it holds</h2>
+      <p>An order knows who it is for, which channel it came through, who took it, when we
+        promised it, and how complex it is. Each piece inside the order carries its own material,
+        measurements, note, reference photos and a single checkbox.</p>
 
       <figure class="ev">
         <div><h4>One piece</h4>
@@ -1068,40 +1073,32 @@ table.spec.bin td:first-child{
           shows something either way.</figcaption>
       </figure>
 
-      <p>Small things that only exist because I watched: who took the order pre-fills to whoever is
-        holding the phone, the delivery date defaults to a week out, and an order with no price or
-        no date says so on its own card rather than waiting to be found. When a new name matches a
-        customer we already have, it asks whether this is her or someone else with the same name,
-        instead of quietly picking one.</p>
+      <p>A few things in there only exist because I watched her work. Whoever is holding the phone
+        gets filled in as the person who took the order. The delivery date defaults to a week out.
+        An order missing a price or a date says so on its own card, instead of waiting to be
+        found. And when a new name matches a customer we already have, the app asks whether this
+        is her or someone else with the same name, rather than quietly picking one.</p>
 
-      <h2>Shipping it fast was the constraint</h2>
-      <p>This had to exist in days, not months. Nobody is paid to build it and the business
-        doesn&rsquo;t pause while it gets made. That ruled a lot out, and it clarified more: the
-        first version only had to beat a spreadsheet nobody could use from a workbench.</p>
+      <h2>What moved into it</h2>
+      <p>Once it existed, the parts that had been living in WhatsApp came over one at a time.
+        Deposits and balances came first, so I can see who still owes what without adding anything
+        up. Then shipping, with the courier&rsquo;s tracking number on the ticket and the delivery
+        address one tap from a map. Then a record for each customer, holding how she found us,
+        what she has ordered before and whether she came back.</p>
+      <p>The panel came last, and it&rsquo;s the part I didn&rsquo;t expect to want. It shows
+        sales by month, the average ticket, which pieces get ordered most and where customers came
+        from over six months. Nobody requested it. It&rsquo;s the question I used to answer by
+        scrolling.</p>
 
-      <h2>Once it existed, things started moving into it</h2>
-      <p>The parts that had been living in WhatsApp came over one at a time. Deposits and
-        balances, so I can see who still owes what without adding anything up. Shipping, with the
-        courier&rsquo;s tracking number on the ticket and the delivery address one tap from a map.
-        A record for each customer: how she found us, what she has ordered before, whether she has
-        come back.</p>
-      <p>The panel came last and is the part I didn&rsquo;t expect to want. Sales by month, the
-        average ticket, which pieces get ordered most, where customers came from over six months.
-        None of it was a feature request. It is the question I used to answer by scrolling.</p>
-      <p>And the loop closes: there is a <em>Descargar Excel</em> button. The spreadsheet still
-        exists. It just stopped being where the work lives and became something the tool can
-        produce.</p>
-
-      <h2>What happens next</h2>
-      <p>It has been in use for a week. Everything here is early, and I would rather say that than
-        dress it up.</p>
-      <p>What I do know is the next step. I am going to watch her work with it in the workshop
-        &mdash; not ask her afterwards how it went, watch it: gloves on, bench light, a real order
-        in front of her. Then change what she tells me to change, and do that again.</p>
+      <h2>What is still open</h2>
+      <p>A week of use is not evidence, and I would rather say that than dress it up.</p>
+      <p>The next step is watching her work with it in the workshop, not asking her afterwards how
+        it went: gloves on, bench light, a real order in front of her. Then change what she tells
+        me to change, and do it again.</p>
       <p>The venture is still working out what it is, and some of what the tool holds today will
-        turn out to be the wrong shape once we have sold more. That part I am counting on. Having
-        built it myself is what keeps the distance between noticing something and changing it
-        short enough to be worth doing.</p>
+        turn out to be the wrong shape once we have sold more. Having built it myself is what
+        keeps the distance between noticing something and changing it short enough to be worth
+        doing.</p>
     </div></div>
     <div class="status"><span>Case study &middot; 2025 &mdash; now</span><span>Two users, two surfaces</span></div>
   </section>
