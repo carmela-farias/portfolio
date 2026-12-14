@@ -7,15 +7,16 @@
 <meta name="description" content="Product designer and design engineer. I design B2B software and write the front-end that ships it.">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#73823F">
+<meta name="theme-color" content="#1C6FD8">
 <style>
 :root{
-  /* XP Luna — Olive Green, warmed toward her palette */
-  --oliv1:#9AA86E; --oliv2:#73823F; --oliv3:#5B6830; --olivlt:#C9D2A8;
-  --face:#EDEADF; --frame:#7E8C4F; --hi:#FFFFFF; --sh:#9E9A8C; --dk:#5E5A4E;
+  /* XP Luna — Blue */
+  --blue1:#4B96F5; --blue2:#1C6FD8; --blue3:#17458F; --bluelt:#C2DCF8;
+  --face:#ECE9D8; --frame:#1C6FD8; --hi:#FFFFFF; --sh:#9E9A8C; --dk:#5E5A4E;
   --ink:#1D1A14; --muted:#6B6558;
   --ochre:#B8761B; --clay:#A8472B; --moss:#55683C; --lunar:#585675;
   --field:#FFFDF8; --line:#E0D8C4;
+  --desk:#0B4CA8;                /* desktop colour under the wallpaper */
   --ui:Tahoma,Verdana,Geneva,sans-serif;
   --doc:Georgia,"Times New Roman",serif;
   --mono:"Lucida Console","DejaVu Sans Mono",monospace;
@@ -25,8 +26,7 @@ html,body{height:100%}
 body{
   margin:0;font-family:var(--ui);font-size:11px;color:var(--ink);
   overflow:hidden;user-select:none;image-rendering:pixelated;
-  background:url("assets/wallpaper.png?v=2") center/cover no-repeat fixed,
-    linear-gradient(#9FBBD2 0%, #C2D3DF 42%, #DFE4D8 74%, #E9E7D6 100%);
+  background:url("assets/wallpaper-hill.jpg") center/cover no-repeat fixed, var(--desk);
 }
 
 /* ── XP window chrome ─────────────────────────────────────────────── */
@@ -39,10 +39,10 @@ body{
 .tb{
   display:flex;align-items:center;gap:7px;height:28px;padding:0 4px 0 8px;
   border-radius:6px 6px 0 0;color:#fff;cursor:move;
-  background:linear-gradient(180deg,var(--oliv1) 0,var(--oliv2) 48%,var(--oliv3) 100%);
+  background:linear-gradient(180deg,var(--blue1) 0,var(--blue2) 48%,var(--blue3) 100%);
   box-shadow:inset 0 1px 0 rgb(255 255 255/.5);
 }
-.win.blur .tb{background:linear-gradient(180deg,#B9B6A6,#9C9887 52%,#8B8776)}
+.win.blur .tb{background:linear-gradient(180deg,#9DB4DF,#7F99C9 52%,#6E88BA)}
 .tb b{flex:1;font-size:12px;text-shadow:1px 1px 1px rgb(0 0 0/.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tb button{
   width:21px;height:19px;border:1px solid rgb(255 255 255/.7);border-radius:3px;
@@ -152,11 +152,11 @@ a.xbtn{display:inline-block;text-decoration:none;line-height:24px}
   background:linear-gradient(180deg,#FFFFFF,#EDEADF 48%,#DCD7C6);
   box-shadow:inset 0 1px 0 #fff;
 }
-.xbtn:hover{border-color:var(--oliv2)}
+.xbtn:hover{border-color:var(--blue2)}
 .xbtn:active{background:linear-gradient(180deg,#DCD7C6,#EDEADF);box-shadow:none}
 
 .win.min{display:none}
-#tasks .t.off{background:linear-gradient(180deg,#8E9C66,#6E7C40);opacity:.85}
+#tasks .t.off{background:linear-gradient(180deg,#3F86E8,#1A58C4);opacity:.85}
 
 .m-only{display:none}
 .status{display:flex;gap:3px;margin-top:4px}
@@ -168,12 +168,13 @@ a.xbtn{display:inline-block;text-decoration:none;line-height:24px}
 
 /* ── desktop ──────────────────────────────────────────────────────── */
 #desk{position:absolute;inset:0 0 38px 0;padding:16px}
-.icons{display:grid;grid-template-columns:repeat(auto-fill,90px);gap:4px;align-content:start}
-.ic{width:90px;padding:7px 4px;display:grid;gap:6px;justify-items:center;cursor:pointer;background:none;border:1px dotted transparent}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,98px);gap:4px;align-content:start}
+.ic{width:98px;padding:8px 4px;display:grid;gap:7px;justify-items:center;cursor:pointer;background:none;border:1px dotted transparent}
 .ic:hover{background:rgb(255 255 255/.14);border-color:rgb(255 255 255/.5)}
 .ic.on{background:rgb(91 104 48/.5);border-color:rgb(255 255 255/.75)}
-.ic svg{width:38px;height:38px;filter:drop-shadow(1px 2px 2px rgb(0 0 0/.4))}
-.ic span{color:#fff;font-size:11px;line-height:1.28;text-shadow:0 1px 3px rgb(0 0 0/.85);word-break:break-word}
+.ic svg{width:50px;height:50px;filter:drop-shadow(1px 2px 3px rgb(0 0 0/.45))}
+.ic span{color:#fff;font-size:11px;line-height:1.28;word-break:break-word;
+  text-shadow:0 1px 2px rgb(0 0 0/.95), 0 0 6px rgb(0 0 0/.75), 1px 1px 0 rgb(0 0 0/.55), -1px 1px 0 rgb(0 0 0/.55)}
 
 /* ── World clock ──────────────────────────────────────────────────── */
 #clocks{
@@ -202,16 +203,22 @@ a.xbtn{display:inline-block;text-decoration:none;line-height:24px}
   #clocks{position:static;width:auto;max-width:248px;margin:16px 0 0;box-shadow:none}
 }
 /* ── Taskbar sits above the windows ───────────────────────────────── */
-#me{
-  position:fixed;inset:0;pointer-events:none;
-  background:url("assets/me-idle.png") center/cover no-repeat;
-  image-rendering:pixelated;
+#hero{
+  position:absolute;left:28px;top:46%;transform:translateY(-50%);
+  max-width:46%;user-select:text;
 }
-#mehit{
-  position:fixed;border:0;padding:0;background:none;cursor:pointer;
-  border-radius:4px;z-index:1;        /* above #desk, below the windows (z>=10) */
+#hero h1{
+  margin:0 0 11px;font:700 clamp(26px,3.4vw,44px)/1.05 var(--ui);
+  letter-spacing:.015em;color:#fff;text-shadow:0 2px 7px rgb(0 0 0/.32);
 }
-#mehit:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#hero p{display:flex;flex-wrap:wrap;gap:7px;margin:0}
+#hero span{
+  font:700 clamp(10px,1.05vw,13px)/1 var(--ui);
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ink);
+  background:var(--face);border:1px solid rgb(0 0 0/.16);border-radius:3px;
+  padding:8px 12px;box-shadow:0 1px 3px rgb(0 0 0/.22);
+}
+
 #bar{z-index:9000}
 
 /* ── Start menu ───────────────────────────────────────────────────── */
@@ -223,7 +230,7 @@ a.xbtn{display:inline-block;text-decoration:none;line-height:24px}
 #smenu.on{display:block}
 #smenu .hd{
   padding:10px 13px;color:#fff;
-  background:linear-gradient(180deg,#9AA86E 0,#73823F 58%,#67753A 100%);
+  background:linear-gradient(180deg,#4396F2 0,#0C5BD6 58%,#0A4CB0 100%);
   text-shadow:1px 1px 1px rgb(0 0 0/.4);
   box-shadow:inset 0 1px 0 rgb(255 255 255/.4);
 }
@@ -234,7 +241,7 @@ a.xbtn{display:inline-block;text-decoration:none;line-height:24px}
   display:block;width:100%;text-align:left;border:0;background:none;cursor:pointer;
   font:11px/1.35 var(--ui);color:var(--ink);padding:7px 13px;
 }
-#smenu button:hover{background:var(--oliv3);color:#fff}
+#smenu button:hover{background:var(--blue3);color:#fff}
 #smenu button em{display:block;font-style:normal;color:var(--muted);font-size:10px;margin-top:1px}
 #smenu button:hover em{color:#E8ECD8}
 #smenu hr{border:0;border-top:1px solid var(--line);margin:4px 11px}
@@ -245,7 +252,7 @@ a.xbtn{display:inline-block;text-decoration:none;line-height:24px}
   border:2px dashed var(--sh);background:rgb(255 255 255/.55);
   padding:22px 18px;text-align:center;font-family:var(--ui);
 }
-.sdrop.over{border-color:var(--oliv2);background:#F3F6E6}
+.sdrop.over{border-color:var(--blue2);background:#EDF4FD}
 .sdrop p{margin:0 0 10px}
 .sdrop .sm{font-size:10px;line-height:1.55;color:var(--muted)}
 .starea{
@@ -300,7 +307,7 @@ table.spec.bin td:first-child{
 
 /* ── Drop-down menus ──────────────────────────────────────────────── */
 .menu span{cursor:default;position:relative}
-.menu span.op{background:var(--oliv3);color:#fff}
+.menu span.op{background:var(--blue3);color:#fff}
 .drop{
   position:absolute;min-width:168px;z-index:9999;
   background:var(--face);border:1px solid var(--dk);
@@ -311,7 +318,7 @@ table.spec.bin td:first-child{
   display:block;width:100%;text-align:left;border:0;background:none;
   font:11px/1 var(--ui);color:inherit;padding:5px 9px;cursor:pointer;
 }
-.drop button:hover{background:var(--oliv3);color:#fff}
+.drop button:hover{background:var(--blue3);color:#fff}
 .drop button[disabled]{color:var(--sh);cursor:default}
 .drop button[disabled]:hover{background:none;color:var(--sh)}
 .drop hr{border:0;border-top:1px solid var(--line);margin:3px 2px}
@@ -321,7 +328,7 @@ table.spec.bin td:first-child{
 @media print{
   html,body{background:#fff !important;height:auto !important;overflow:visible !important}
   body{image-rendering:auto}
-  #bar,.drop,#me,#mehit{display:none !important}
+  #bar,.drop{display:none !important}
   #desk{position:static !important;inset:auto !important;padding:0 !important}
   .icons,#clocks{display:none !important}
   .win{display:none !important}
@@ -350,14 +357,14 @@ table.spec.bin td:first-child{
 #bar{
   position:absolute;left:0;right:0;bottom:0;height:38px;display:flex;align-items:center;gap:7px;
   padding:0 7px 0 0;
-  background:linear-gradient(180deg,#9AA86E 0,#73823F 9%,#6B7A3A 88%,#8D9C60 100%);
+  background:linear-gradient(180deg,#4B9BF5 0,#1C64DD 9%,#0E51C2 88%,#3B86E8 100%);
   box-shadow:inset 0 1px 0 rgb(255 255 255/.45);
 }
 #start{
   display:flex;align-items:center;gap:7px;height:32px;padding:0 20px 0 11px;margin:3px 0 3px 0;
   border:0;border-radius:0 11px 11px 0;cursor:pointer;
   font:italic bold 14px/1 var(--ui);color:#fff;text-shadow:1px 1px 2px rgb(0 0 0/.5);
-  background:linear-gradient(180deg,#8FB14F 0,#5E8A2B 46%,#4C7322 100%);
+  background:linear-gradient(180deg,#7CC054 0,#4A9B2E 46%,#357D1F 100%);
   box-shadow:inset 0 1px 0 rgb(255 255 255/.45);
 }
 #start i{width:17px;height:17px;border-radius:3px;font-style:normal;background:conic-gradient(var(--ochre) 0 25%,var(--moss) 0 50%,var(--clay) 0 75%,#4E93D6 0)}
@@ -365,7 +372,7 @@ table.spec.bin td:first-child{
 #tasks .t{
   max-width:180px;height:26px;padding:0 11px;border:0;border-radius:3px;cursor:pointer;
   font:11px/1 var(--ui);color:#fff;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  background:linear-gradient(180deg,#A3B07A,#7E8D4C);box-shadow:inset 0 1px 0 rgb(255 255 255/.35);
+  background:linear-gradient(180deg,#5AA1F2,#2167D6);box-shadow:inset 0 1px 0 rgb(255 255 255/.35);
 }
 #clock{padding:0 12px;font-size:11px;color:#fff;font-variant-numeric:tabular-nums;text-shadow:1px 1px 1px rgb(0 0 0/.4)}
 
@@ -427,24 +434,18 @@ table.spec.bin td:first-child{
 
 /* narrower than the 1.6:1 scene: show it whole, not cropped */
 @media (max-aspect-ratio:31/20){
-  body{background:url("assets/wallpaper.png?v=2") center bottom 38px / 100% auto no-repeat fixed,
-       linear-gradient(#24538D 0%, #3576B8 100%)}
-  #me{background-position:center bottom 38px;background-size:100% auto}
+  body{background:var(--desk)}
 }
 
 /* phone shape: the 320x700 portrait canvas */
 @media (max-aspect-ratio:5/8){
-  body{background:url("assets/wallpaper-tall.png?v=1") center bottom / cover no-repeat fixed,
-       #3576B8}
-  #me{background-image:url("assets/me-tall-idle.png");
-      background-position:center bottom;background-size:cover}
+  body{background:var(--desk)}
+  #hero{position:static;transform:none;max-width:none;margin:30px 0 0}
 }
 </style>
 </head>
 <body>
 
-<div id="me"></div>
-<button id="mehit" aria-label="Carmela" title="¡Hola!"></button>
 
 <div id="desk">
   <div id="clocks">
@@ -470,7 +471,7 @@ table.spec.bin td:first-child{
       <svg viewBox="0 0 40 40"><path d="M2 9h13l4 4h19v22H2z" fill="#C9962F" stroke="#7A5A14" stroke-width="1.3"/><path d="M2 15h36v20H2z" fill="#E6C669" stroke="#7A5A14" stroke-width="1.3"/></svg>
       <span>04 Crypto remittance</span></button>
     <button class="ic" data-win="w4">
-      <svg viewBox="0 0 40 40"><rect x="5" y="3" width="30" height="34" rx="2" fill="#FFFDF8" stroke="#3A3631" stroke-width="1.3"/><rect x="10" y="9" width="9" height="9" fill="#B8761B"/><rect x="21" y="9" width="9" height="9" fill="#A8472B"/><rect x="10" y="20" width="9" height="9" fill="#55683C"/><rect x="21" y="20" width="9" height="9" fill="#585675"/></svg>
+      <svg viewBox="0 0 40 40"><defs><linearGradient id="sedg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F7FB"/><stop offset="1" stop-color="#C3CEDC"/></linearGradient></defs><rect x="3" y="3" width="34" height="34" rx="6" fill="url(#sedg)" stroke="#51607A" stroke-width="1.4"/><rect x="4.4" y="4.4" width="31.2" height="31.2" rx="5" fill="none" stroke="#FFFFFF" stroke-width="1" opacity=".75"/><rect x="9" y="10" width="10" height="8" rx="1.2" fill="#B8761B"/><rect x="21" y="10" width="10" height="8" rx="1.2" fill="#A8472B"/><rect x="9" y="21" width="10" height="8" rx="1.2" fill="#55683C"/><rect x="21" y="21" width="10" height="8" rx="1.2" fill="#585675"/></svg>
       <span>Sediment</span></button>
     <button class="ic" data-win="w5">
       <svg viewBox="0 0 40 40"><path d="M8 2h16l8 8v28H8z" fill="#FFFDF8" stroke="#3A3631" stroke-width="1.3"/><path d="M24 2v8h8" fill="none" stroke="#3A3631" stroke-width="1.3"/><path d="M13 16h14M13 21h14M13 26h9" stroke="#9E9A8C" stroke-width="1.3"/></svg>
@@ -478,7 +479,7 @@ table.spec.bin td:first-child{
     <button class="ic" data-win="w7">
       <svg viewBox="0 0 40 40">
         <rect x="4" y="6" width="32" height="21" rx="2" fill="#D8D4C6" stroke="#3A3631" stroke-width="1.3"/>
-        <rect x="7" y="9" width="26" height="15" fill="#55683C"/>
+        <rect x="7" y="9" width="26" height="15" fill="#1C6FD8"/>
         <path d="M14 27h12l2 6H12z" fill="#C2BEB0" stroke="#3A3631" stroke-width="1.3"/>
         <rect x="8" y="33" width="24" height="3" rx="1" fill="#D8D4C6" stroke="#3A3631" stroke-width="1.1"/>
       </svg>
@@ -489,6 +490,11 @@ table.spec.bin td:first-child{
     <button class="ic" data-win="wr">
       <svg viewBox="0 0 40 40"><path d="M15 7h10l1.5 4h-13z" fill="#AEB8C2" stroke="#5F6B77" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 11h22l-2.5 24h-17z" fill="#C7D0D9" stroke="#5F6B77" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 11h22l-.6 5H9.6z" fill="#E6ECF2" stroke="#5F6B77" stroke-width="1.3" stroke-linejoin="round"/><path d="M20 19l4.2 7.4h-8.4z" fill="none" stroke="#4E9A4E" stroke-width="2.4" stroke-linejoin="round"/></svg>
       <span>Recycle Bin</span></button>
+  </div>
+
+  <div id="hero">
+    <h1>Carmela Farias</h1>
+    <p><span>Product Designer</span><span>Design Engineer</span></p>
   </div>
 
   <!-- ── readme ─────────────────────────────────────────────────── -->
@@ -503,7 +509,7 @@ table.spec.bin td:first-child{
         <p>I&rsquo;m Carmela. I design B2B software and write the front-end that ships it.
           This portfolio is built the same way &mdash; by hand, no framework, one file.</p>
 
-        <p class="d-only"><b>Double-click a folder</b> to read a case study. Windows drag, maximise
+        <p class="d-only"><b>Click a folder</b> to read a case study. Windows drag, maximise
           and minimise, the icons stay where you drop them, and <em>File &rsaquo; Save as PDF</em>
           turns any case study into a document you can keep.</p>
         <p class="m-only" style="display:none"><b>Tap a folder</b> to read a case study. The
@@ -1434,9 +1440,28 @@ function focusWin(w){
   }
   w.classList.remove('blur'); w.style.zIndex = ++z;
 }
+var CASE_HASH = { w1:'01', w2:'02', w3:'03', w8:'04' };
+function maxWin(w, on){
+  var want = (on === undefined) ? !w.classList.contains('max') : !!on;
+  if (want === w.classList.contains('max')) return;
+  if (want){
+    w.classList.add('max');
+    w.dataset.p = [w.style.left,w.style.top,w.style.width].join('|');
+    w.style.left='8px'; w.style.top='8px'; w.style.width='calc(100vw - 16px)';
+  } else {
+    w.classList.remove('max');
+    var p = (w.dataset.p||'').split('|');
+    w.style.left=p[0]; w.style.top=p[1]; w.style.width=p[2];
+  }
+}
+function openCase(w){                     // case studies open maximised, and name the URL
+  if (!CASE_HASH[w.id]) return;
+  if (window.innerWidth > 900) maxWin(w, true);
+  try { history.replaceState(null, '', '#' + CASE_HASH[w.id]); } catch(e){}
+}
 function openWin(id){
   var w = document.getElementById(id);
-  w.classList.add('open'); w.classList.remove('min'); focusWin(w); sync();
+  w.classList.add('open'); w.classList.remove('min'); openCase(w); focusWin(w); sync();
 }
 function sync(){
   var t = document.getElementById('tasks'); t.innerHTML = '';
@@ -1459,12 +1484,12 @@ document.querySelectorAll('[data-open]').forEach(function(b){
 document.querySelectorAll('.ic').forEach(function(ic){
   function open(){
     var w = document.getElementById(ic.dataset.win);
-    w.classList.add('open'); focusWin(w); sync();
+    w.classList.add('open'); openCase(w); focusWin(w); sync();
   }
   ic.addEventListener('click', function(){
     document.querySelectorAll('.ic').forEach(function(o){ o.classList.remove('on'); });
     ic.classList.add('on');
-    if (window.innerWidth <= 900) open();   // no double click on a small screen
+    open();
   });
   ic.addEventListener('dblclick', open);
 });
@@ -1475,16 +1500,7 @@ document.querySelectorAll('.win').forEach(function(w){
   if (mn && !mn.classList.contains('mx') && !mn.classList.contains('x'))
     mn.onclick = function(e){ e.stopPropagation(); w.classList.add('min'); sync(); };
   var mx = w.querySelector('.mx');
-  if (mx) mx.onclick = function(e){
-    e.stopPropagation();
-    if (w.classList.toggle('max')){
-      w.dataset.p = [w.style.left,w.style.top,w.style.width].join('|');
-      w.style.left='8px'; w.style.top='8px'; w.style.width='calc(100vw - 16px)';
-    } else {
-      var p = (w.dataset.p||'').split('|');
-      w.style.left=p[0]; w.style.top=p[1]; w.style.width=p[2];
-    }
-  };
+  if (mx) mx.onclick = function(e){ e.stopPropagation(); maxWin(w); };
   var tb = w.querySelector('.tb'), drag=null;
   tb.addEventListener('mousedown', function(e){
     if (e.target.closest('button') || w.classList.contains('max')) return;
@@ -1543,7 +1559,8 @@ function tzOff(tz,d){            // zone offset, in minutes
     var vw = window.innerWidth, vh = window.innerHeight;
     var ww = w.offsetWidth, wh = w.offsetHeight;
     var top = Math.round((vh - 28 - wh) / 2) - 24;   // 28 = taskbar
-    w.style.left = Math.max(16, Math.round((vw - ww) / 2)) + 'px';
+    var left = Math.min(vw - ww - 16, Math.max(470, Math.round(vw * 0.42)));
+    w.style.left = Math.max(16, left) + 'px';
     w.style.top  = Math.max(104, Math.min(top, vh - 28 - 120)) + 'px';
   }
   centrar();
@@ -1782,7 +1799,7 @@ function tzOff(tz,d){            // zone offset, in minutes
 (function(){
   var bar=document.getElementById('bar'), btn=document.getElementById('start');
   var m=document.createElement('div'); m.id='smenu';
-  var h='<div class="hd"><b>Carmela Farias</b><span>Product Designer · Design Engineer</span></div><ul>';
+  var h='<div class="hd"><b>Carmela Farias</b><span>Design is the part I can defend. Code is the part that ships.</span></div><ul>';
   document.querySelectorAll('.ic').forEach(function(ic){
     h+='<li><button data-w="'+ic.dataset.win+'">'+ic.querySelector('span').textContent.trim()+'</button></li>';
   });
@@ -1823,98 +1840,24 @@ function tzOff(tz,d){            // zone offset, in minutes
     if(w){ w.classList.remove('open'); sync(); }
   });
 })();
-/* ── The character moves now and then ─────────────────────────────── */
+/* ── #01…#04 open that case study on arrival ──────────────── */
 (function(){
-  var el = document.getElementById('me');
-  if (!el) return;
-  var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  var POSES = ['idle','blink','waveA','waveB','jump','crouch'], SRC = {};
-  // same conditions as the media queries
-  function vertical(){ return innerWidth/innerHeight <= 0.625; }   // 5/8
-  function entero(){   return innerWidth/innerHeight <= 1.55;  }   // 31/20
-  function cargar(){
-    POSES.forEach(function(n){
-      var u = 'assets/me-' + (vertical() ? 'tall-' : '') + n + '.png';
-      SRC[n] = u;
-      var im = new Image(); im.src = u;               // preload, or it flickers
-    });
-  }
-  cargar();
-
-  var ocupada = false;
-  function pose(n){ el.style.backgroundImage = 'url("' + SRC[n] + '")'; }
-  function reproducir(seq){
-    ocupada = true;
-    var i = 0;
-    (function paso(){
-      if (i >= seq.length){ pose('idle'); ocupada = false; return; }
-      var f = seq[i++];
-      pose(f[0]);
-      setTimeout(paso, f[1]);
-    })();
-  }
-
-  var ACCIONES = [
-    [['waveA',250],['waveB',230],['waveA',230],['waveB',230],['waveA',210]],   // waves
-    [['crouch',170],['jump',300],['crouch',120]],                              // jumps
-    [['crouch',150],['jump',280],['crouch',110],['jump',270],['crouch',130]],  // double jump
-    [['blink',120],['idle',130],['blink',120],['idle',130],['blink',120]]      // quick blinks
-  ];
-
-  function parpadeo(){
-    if (!ocupada && !document.hidden) reproducir([['blink',120]]);
-    setTimeout(parpadeo, 4000 + Math.random()*7000);
-  }
-  function accion(){
-    if (!ocupada && !document.hidden)
-      reproducir(ACCIONES[Math.floor(Math.random()*ACCIONES.length)]);
-    setTimeout(accion, 30000 + Math.random()*30000);
-  }
-
-  if (!quieto){
-    setTimeout(parpadeo, 3000);
-    setTimeout(accion, 10000 + Math.random()*14000);
-  }
-
-  /* where she lands: the same maths as background-size */
-  var hit = document.getElementById('mehit');
-  // the wallpaper grid and her box inside it, per canvas
-  var ANCHO = { GW:320, GH:200, EX:202, EY: 80, EW:22, EH:40 },
-      ALTO  = { GW:320, GH:700, EX:180, EY:392, EW:38, EH:68 };
-  function ubicar(){
-    if (!hit) return;
-    var vw = innerWidth, vh = innerHeight, ox, oy, k;
-    var G = vertical() ? ALTO : ANCHO, GW = G.GW, GH = G.GH,
-        EX = G.EX, EY = G.EY, EW = G.EW, EH = G.EH;
-    if (vertical()){                // portrait canvas, cover, bottom
-      k = Math.max(vw/GW, vh/GH); ox = (vw - GW*k)/2; oy = vh - GH*k;
-    } else if (entero()){           // whole landscape scene, above the bar
-      k = vw/GW; ox = 0; oy = vh - 38 - GH*k;
-    } else {                        // landscape, cover, centred
-      k = Math.max(vw/GW, vh/GH); ox = (vw - GW*k)/2; oy = (vh - GH*k)/2;
+  var MAP = { '01':'w1', '02':'w2', '03':'w3', '04':'w8' };
+  function fromHash(onLoad){
+    var id = MAP[(location.hash || '').replace('#','')];
+    if (!id) return;
+    var w = document.getElementById(id);
+    if (!w) return;
+    if (onLoad){                      // arriving cold: the readme would be in the way
+      var readme = document.getElementById('w5');
+      if (readme) readme.classList.remove('open');
     }
-    hit.style.left   = Math.round(ox + EX*k) + 'px';
-    hit.style.top    = Math.round(oy + EY*k) + 'px';
-    hit.style.width  = Math.round(EW*k) + 'px';
-    hit.style.height = Math.round(EH*k) + 'px';
+    w.classList.add('open'); w.classList.remove('min');
+    if (window.innerWidth > 900) maxWin(w, true);
+    focusWin(w); sync();
   }
-  var eraVertical = vertical();
-  ubicar();
-  addEventListener('resize', function(){
-    if (vertical() !== eraVertical){ eraVertical = vertical(); cargar(); pose('idle'); }
-    ubicar();
-  });
-
-  var saludo = 0;
-  if (hit) hit.addEventListener('click', function(){
-    if (ocupada) return;
-    if (quieto){ reproducir([['waveA',400],['waveB',400]]); return; }
-    saludo++;
-    reproducir(saludo % 2
-      ? [['crouch',150],['jump',300],['crouch',110]]
-      : [['waveA',220],['waveB',200],['waveA',200],['waveB',200],['waveA',200]]);
-  });
+  fromHash(true);
+  addEventListener('hashchange', function(){ fromHash(false); });
 })();
 sync();
 </script>
