@@ -762,21 +762,123 @@ table.spec.bin td:first-child{
     <div class="menu"><span><u>F</u>ile</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
     <div class="body">
       <div class="doc">
-        <p class="eyebrow">2023 — now · Orca Scan · Design system, in Figma and in the code</p>
-        <h1>&ldquo;That can&rsquo;t be done&rdquo;</h1>
+        <p class="eyebrow">2023 — now · Orca Scan · I maintain the design system across the web app, the mobile app and the website</p>
+        <h1>Making the design system and the code agree</h1>
 
-        <p>I heard that a lot in my first year. Not as obstruction — as a real answer from
-          people who knew the codebase while I didn&rsquo;t. Design and engineering simply
-          didn&rsquo;t share a language yet, so the conversation stopped there and we moved on.</p>
-        <p>Three years later nobody says it to me, and the reason is mostly bookkeeping.</p>
+        <p>The system has 103 tokens, used 2,081 times across the 80 stylesheets I maintain.
+          Three years ago nobody here could have told you either number. That is the actual
+          change.</p>
+        <p>I took it over at the end of 2023. It had been built by our design lead, who was the
+          only designer for years and covered brand, graphics, video and UX at the same time. It
+          fit the product we had then. Then the product grew and the system started running
+          behind.</p>
 
-        <h2>The first thing I did was rename some files</h2>
-        <p>When I joined, the team&rsquo;s Figma work lived in one file called <em>UI</em>. Web
-          app, mobile app and website, all in the same place. It had grown that way because it
-          had always worked.</p>
-        <p>I split it into three files, one per surface. Then I encoded a status into every
-          page name, so anyone opening the file could see what was safe to build from without
-          asking anybody.</p>
+        <blockquote>The system lived in Figma. The product lived in CSS. Nothing checked that the
+          two agreed.</blockquote>
+
+        <p>They drifted, and nobody could say by how much. A developer opening a Figma file
+          couldn&rsquo;t tell which frames were safe to build from. I couldn&rsquo;t tell which
+          tokens had reached the code.</p>
+
+        <h2>I defined the scales from the code, not from Figma</h2>
+        <p>The obvious way to set a radius scale is to pick four nice numbers. I did the
+          opposite. I pulled every <code>border-radius</code> out of the product and looked at
+          what people had actually been reaching for. The values cluster, and the clusters
+          became the scale. Then the same for spacing, shadows, type and colour.</p>
+        <p>A scale invented in Figma gets ignored. A scale that describes what people were
+          already doing gets adopted, because it mostly agrees with them.</p>
+
+        <figure class="ev">
+          <div class="cols">
+            <div><h4>33 unique radii in the code</h4>
+<pre class="cs"><s>1px  2px  2px  3px  4px
+4px  5px  6px  6px  7px
+8px  8px  9px  10px 11px
+12px 12px 14px 16px …</s></pre></div>
+            <div><h4>The four I named</h4>
+<pre class="cs"><b>--border-radius-small</b>:       <i>2px</i>;
+<b>--border-radius-medium</b>:      <i>4px</i>;
+<b>--border-radius-large</b>:       <i>8px</i>;
+<b>--border-radius-extra-large</b>: <i>12px</i>;</pre></div>
+          </div>
+          <figcaption>The scale isn&rsquo;t invented, it&rsquo;s the clusters that were already
+            there. Which is why nobody argued with it.</figcaption>
+        </figure>
+
+        <h2>Then I built something to count it</h2>
+        <p>Counting by hand doesn&rsquo;t scale, so I wrote a tool that reads a stylesheet and
+          reports what is in there. It&rsquo;s on this desktop; you can run it on your own
+          CSS.</p>
+
+        <div class="facts">
+          <div><b>110</b><span>actual colours, written 156 different ways</span></div>
+          <div><b>115</b><span>pairs under 2% apart</span></div>
+          <div><b>77</b><span>unique spacing values</span></div>
+          <div><b>33</b><span>radii · 19 shadows</span></div>
+        </div>
+
+        <figure class="ev">
+          <div class="greys">
+            <div style="background:#1b2024"><code>#1b2024</code></div>
+            <div style="background:#1b2125"><code>#1b2125</code></div>
+            <div style="background:#1d2022"><code>#1d2022</code></div>
+            <div style="background:#1e1e1e"><code>#1e1e1e</code></div>
+          </div>
+          <figcaption>Four greys, live at the same time, that nobody can tell apart. The system
+            has four greys that are meant to exist: background, input, foreground, placeholder.
+            These are not those.</figcaption>
+        </figure>
+
+        <p>My favourite finding was two spellings of the same token, one with an extra space
+          inside the brackets, used thirteen times between them. Even tokens fragment when nobody
+          counts.</p>
+        <p>Icons were recoloured with chained CSS <code>filter</code> rules, hue-rotate and
+          brightness stacked until they landed near the right colour. It rendered wrong in some
+          browsers and slightly wrong in others, which is why nobody had reported it. Moving the
+          set to <code>mask</code> killed the bugs and let an icon take its colour from a token
+          like everything else.</p>
+
+        <figure class="ev">
+          <div class="cols">
+            <div><h4>Before</h4>
+<pre class="cs">.icon {
+  <s>filter: brightness(0) saturate(100%)
+          invert(62%) sepia(41%)
+          saturate(748%) hue-rotate(2deg)
+          brightness(91%) contrast(89%);</s>
+}</pre></div>
+            <div><h4>After</h4>
+<pre class="cs">.icon {
+  <b>mask-image</b>: <i>var(--icon)</i>;
+  <b>background</b>: <i>var(--color-accent)</i>;
+}</pre></div>
+          </div>
+          <figcaption>The filter stack on the left is a guess that happens to land near the
+            right colour. The two lines on the right are the colour, taken from a token, and
+            they render the same in every browser.</figcaption>
+        </figure>
+
+        <h2>The fixes that weren&rsquo;t code fixes</h2>
+        <p>A few hundred hardcoded hexes taught me something I still believe about
+          stylesheets.</p>
+
+        <blockquote>A hardcoded value is almost never laziness. It&rsquo;s a decision that
+          didn&rsquo;t get made when it was needed, so someone picked something to keep moving
+          and it stayed.</blockquote>
+
+        <p>The fix isn&rsquo;t tidying. It&rsquo;s finding the decision that got skipped and
+          making it.</p>
+        <p>The banners were the clearest case. There were several types and no written rule
+          about which meant what, so whether something was a warning or a notice depended on who
+          built the screen. I couldn&rsquo;t fix that in a stylesheet. I had to ask support,
+          marketing, the developers and the founder what we were trying to tell a customer in
+          each case, and then write it down.</p>
+        <p>The Figma files were the same kind of problem. One file called <em>UI</em> held three
+          products. I split it into three and put the status into every page name: backlog, in
+          progress, blocked, needs updating, ready for dev, deployed, plus a graveyard for things
+          we killed. Figma&rsquo;s own <em>Ready for dev</em> marks a frame as finished and stops
+          there. This covers the rest of the life, in the page name, so you read the state of the
+          product down the sidebar.</p>
 
         <figure class="ev">
           <div class="figma">
@@ -805,168 +907,23 @@ table.spec.bin td:first-child{
               <li><b>🚀 (DEPLOYED) Breakpoints</b></li>
             </ul>
           </div>
-          <figcaption>The convention, with the real page names swapped out. Backlog, WIP,
-            blocked, ready for dev, deployed — plus a Graveyard for things we killed, so they
-            stop being reopened. A developer can tell what is safe to build from without asking
-            anybody.</figcaption>
+          <figcaption>The convention, with the real page names swapped out. A developer can tell
+            what is safe to build from without asking anybody.</figcaption>
         </figure>
-
-        <p>Figma&rsquo;s own <em>Ready for dev</em> marks a frame as finished and stops there.
-          This does the rest of the life cycle — backlog, in progress, blocked, needs updating,
-          ready, deployed — and it does it in the page name, so you read the state of the whole
-          product down the sidebar without opening a single frame.</p>
-        <p>Nobody asked me to build it. It was my first year and I couldn&rsquo;t find anything.</p>
-
-        <h2>The system had an author before me</h2>
-        <p>It was built by our design lead — for years the only designer at Orca Scan, covering
-          brand, graphic, audiovisual and UX at once. It was right for the product we had then.</p>
-        <p>Then the product grew. More surfaces, more people shipping, more screens a week, and
-          the system started running behind it. That happens to every system that is actually
-          being used; it isn&rsquo;t neglect, it&rsquo;s scale. I took it over at the end of
-          2023, and the job was to make it hold at the new size.</p>
-
-        <h2>I built the scales from what was already there</h2>
-        <p>The obvious way to define a radius scale is to invent four nice numbers. I did the
-          opposite: I went into the code first, pulled every <code>border-radius</code> in the
-          product, and looked at what the team had actually been reaching for. The real values
-          cluster. Those clusters became the scale.</p>
-        <figure class="ev">
-          <div class="cols">
-            <div><h4>33 unique radii in the code</h4>
-<pre class="cs"><s>1px  2px  2px  3px  4px
-4px  5px  6px  6px  7px
-8px  8px  9px  10px 11px
-12px 12px 14px 16px …</s></pre></div>
-            <div><h4>The four I named</h4>
-<pre class="cs"><b>--border-radius-small</b>:       <i>2px</i>;
-<b>--border-radius-medium</b>:      <i>4px</i>;
-<b>--border-radius-large</b>:       <i>8px</i>;
-<b>--border-radius-extra-large</b>: <i>12px</i>;</pre></div>
-          </div>
-          <figcaption>The scale isn&rsquo;t invented, it&rsquo;s the clusters that were already
-            there. Which is why nobody argued with it.</figcaption>
-        </figure>
-
-        <p>Then the same for spacing, shadows, type and colour. <strong>Count what exists, find
-          the middle of it, name that.</strong> A scale invented in Figma gets ignored; a scale
-          that describes what people were already doing gets adopted, because it mostly agrees
-          with them.</p>
-        <p>I eventually built a tool to count it properly — the one sitting on this desktop.
-          Run across the web app&rsquo;s compiled stylesheet, everything the browser
-          receives, it found:</p>
-
-        <div class="facts">
-          <div><b>110</b><span>actual colours, written 156 different ways</span></div>
-          <div><b>115</b><span>pairs under 2% apart</span></div>
-          <div><b>77</b><span>unique spacing values</span></div>
-          <div><b>33</b><span>radii · 19 shadows</span></div>
-        </div>
-
-        <p>The mobile app is a separate codebase with the same story: 99 colours written 140
-          ways, 60 spacing values, 27 radii. Two surfaces, one system — which is the part that
-          makes this hard. A token is cheap. Keeping two codebases agreeing on it is the job.</p>
-
-        <figure class="ev">
-          <div class="greys">
-            <div style="background:#1b2024"><code>#1b2024</code></div>
-            <div style="background:#1b2125"><code>#1b2125</code></div>
-            <div style="background:#1d2022"><code>#1d2022</code></div>
-            <div style="background:#1e1e1e"><code>#1e1e1e</code></div>
-          </div>
-          <figcaption>Four of them side by side. Different values, live at the same time, and
-            nobody can tell them apart — including me. The system has four greys that are meant
-            to exist: background, input, foreground, placeholder. These are not those. These are
-            the kind that accumulate when a decision gets postponed.</figcaption>
-        </figure>
-
-        <p>And my favourite finding: <code>var(--font-family-headers)</code> and
-          <code>var( --font-family-headers)</code>, one extra space, used thirteen times. Even
-          tokens fragment when nobody is counting.</p>
-
-        <h2>The colour sweep</h2>
-        <p>The first real pass was every hardcoded hex across all three surfaces &mdash; web app,
-          mobile app and the website. Find it, decide which token it should have been, replace
-          it. Same for the border values that had been typed in by hand.</p>
-        <p>Doing that for a few hundred values taught me the thing I now believe about
-          stylesheets in general:</p>
-
-        <blockquote>A hardcoded value is almost never laziness. It&rsquo;s a design decision that
-          didn&rsquo;t get made at the moment it was needed &mdash; so somebody picked something
-          to keep moving, and it stayed.</blockquote>
-
-        <p>Which changes what the fix is. It isn&rsquo;t tidying. It&rsquo;s going back to find
-          the decision that was skipped, making it, and then putting it somewhere it can be
-          reused instead of re-guessed.</p>
-
-        <h2>The icon set, which was a bug nobody had filed</h2>
-        <p>Icons were recoloured with chained CSS <code>filter</code> rules — hue-rotates and
-          brightness values stacked until they landed near the right colour. It rendered wrong
-          in some browsers and only <em>slightly</em> wrong in others, which is why it had never
-          been reported.</p>
-        <figure class="ev">
-          <div class="cols">
-            <div><h4>Before</h4>
-<pre class="cs">.icon {
-  <s>filter: brightness(0) saturate(100%)
-          invert(62%) sepia(41%)
-          saturate(748%) hue-rotate(2deg)
-          brightness(91%) contrast(89%);</s>
-}</pre></div>
-            <div><h4>After</h4>
-<pre class="cs">.icon {
-  <b>mask-image</b>: <i>var(--icon)</i>;
-  <b>background</b>: <i>var(--color-accent)</i>;
-}</pre></div>
-          </div>
-          <figcaption>The filter stack on the left is a guess that happens to land near the
-            right colour. The two lines on the right are the colour, taken from a token, and
-            they render the same in every browser.</figcaption>
-        </figure>
-
-        <p>Migrating the set killed the rendering bugs, and an icon could finally take its
-          colour from a token like everything else.</p>
-
-        <h2>Banners, which weren&rsquo;t a code problem</h2>
-        <p>There were several banner types and no written rule about which meant what. Whether
-          something was a warning or a notice depended on who built that screen.</p>
-        <p>I couldn&rsquo;t fix that in a stylesheet. I had to go and ask — support, marketing,
-          the developers, the founder — what we were actually trying to tell a customer in each
-          case, and only then write it down. <strong>That part doesn&rsquo;t look like design
-          work and it is most of the job.</strong></p>
 
         <h2>Why I learned the front-end</h2>
-        <p>Early on, a developer and I would spend entire days sitting together on responsive
+        <p>Early on, a developer and I spent whole days sitting together on responsive
           breakpoints. He explained a CSS concept, I decided what the layout should do, he typed
-          it, we looked again. It worked. It also cost two people a day to move one screen, and
-          most of that day was him teaching me.</p>
-        <p>That is the actual reason I learned to write it &mdash; not ambition, arithmetic. A
-          design system that lives in a Figma library is a proposal; the stylesheet is what
-          ships, and I couldn&rsquo;t keep borrowing someone else&rsquo;s hands to change it.</p>
-        <p>The plugins were where I practised, because nothing I broke there could reach the
-          product. The breakpoints are defined now and I want to go much further with them, but
-          that is next year&rsquo;s work.</p>
+          it. It worked, and it cost two people a day to move one screen.</p>
+        <p>A design system in a Figma library is a proposal. The stylesheet is what ships, and I
+          couldn&rsquo;t keep borrowing someone else&rsquo;s hands to change it. I practised on
+          the plugins, where nothing I broke could reach the product.</p>
+        <p>Now I check the system in both directions: variables in the code that aren&rsquo;t in
+          the system, and tokens in the system that never reached the code. Then I close the gap
+          myself. We&rsquo;re building dashboards right now, two developers on the backend and me
+          on the CSS, and nothing gets rebuilt from a screenshot in between.</p>
 
-        <h2>Now that I&rsquo;m on both sides</h2>
-        <p>Since I took on front-end as well, I can check the system in both directions: find
-          variables in the code that aren&rsquo;t in the design system, and tokens in the design
-          system that never made it into the code. Then close the gap with small CSS changes
-          until the two actually match.</p>
-        <p>I also put the design system into Claude, so anyone at Orca Scan can ask it what a
-          token is or which component to use instead of hunting through a Figma file.</p>
-        <p>The practical effect is that the interface layer stopped being a translation step.
-          We&rsquo;re building dashboards right now: two developers on the backend, me on the
-          CSS. They hand off at the logic, I take it from there, and nothing gets rebuilt from a
-          screenshot in between.</p>
-        <p>CSS is a specialty, and it isn&rsquo;t theirs &mdash; the same way the query layer
-          isn&rsquo;t mine. Yesterday a piece of interface work sat inside a developer&rsquo;s
-          ticket and took him a day; it would have taken me an hour or two. That isn&rsquo;t a
-          comment on him. It&rsquo;s the whole argument for putting the work where the practice
-          already is.</p>
-
-        <h2>What it looks like now</h2>
-        <p>I ran the same tool again this week, and this time split it by who owns the code.
-          The stylesheets I maintain and the component libraries I don&rsquo;t have become two
-          different places.</p>
+        <h2>What the numbers say</h2>
 
         <figure class="ev">
           <div><h4>Same tool, December 2026</h4>
@@ -985,29 +942,23 @@ table.spec.bin td:first-child{
             pairs, 82 tokens used 1,250 times.</figcaption>
         </figure>
 
-        <p>The near&#8209;duplicates were the finding I cared about most, because they are the
-          ones nobody can see. Most of the ones left are not in my stylesheets any more.</p>
-        <p>But the number I didn&rsquo;t have three years ago is the one on the right. <strong>A
-          hundred tokens, used two thousand times.</strong> Defining a token is a proposal.
-          That ratio is the only evidence anyone took it.</p>
+        <p>The near&#8209;duplicates are the finding I care about most, because they are the ones
+          nobody can see. Most of the ones left are not in my stylesheets any more.</p>
+        <p>The number I didn&rsquo;t have three years ago is the one on the right. Defining a
+          token is a proposal. That ratio is the only evidence anyone took it.</p>
         <p>What I can&rsquo;t give you is a clean before and after. The first count ran across
-          the compiled bundle, which mixes all three layers together; this one separates them.
-          Same tool, different question, so the two numbers don&rsquo;t subtract.</p>
+          the compiled bundle, which mixes all three layers. This one separates them. Same tool,
+          different question, so the two numbers don&rsquo;t subtract.</p>
 
-        <h2>What is still wrong</h2>
-        <p>The same measurement says where it isn&rsquo;t working. Shadows are tokenised and
-          reached past: 25 distinct ones in my own stylesheets. Spacing was never tokenised in
-          the code at all, and sits at 71 values. New icons still arrive with <code>filter</code>
-          instead of <code>mask</code> sometimes.</p>
-        <p>None of that is a code problem. <strong>A token nobody knows about is the same as no
-          token.</strong> The next piece of work isn&rsquo;t a commit, it&rsquo;s sitting
-          down with the developers and walking through what exists and why. And some of the order
-          is still in my head: a new person would need me to walk them through it once, which
-          means the system isn&rsquo;t finished.</p>
-        <p>But that work now has a target and a way to check it. The component libraries have
-          twelve tokens and sixty&#8209;one near&#8209;duplicate pairs. My stylesheets have a
-          hundred and three, and twenty&#8209;four. The job is to make the first look like the
-          second, and for the first time I can tell whether it worked.</p>
+        <h2>What is still open</h2>
+        <p>Shadows are tokenised and reached past anyway: 25 distinct ones in my own stylesheets.
+          Spacing was never tokenised in the code and sits at 71 values. New icons still arrive
+          with <code>filter</code> instead of <code>mask</code>.</p>
+        <p>None of that is a code problem. A token nobody knows about is the same as no token.
+          The next piece of work is sitting down with the developers and walking through what
+          exists and why.</p>
+        <p>Some of the order is still in my head, too. A new person would need me to walk them
+          through it once, which means the system isn&rsquo;t finished.</p>
       </div>
       <div class="status"><span>Case study · 2023 — now</span><span>103 tokens &middot; 2,081 uses</span></div>
     </div>
