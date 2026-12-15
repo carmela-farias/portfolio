@@ -168,11 +168,11 @@ a.xbtn{display:inline-block;text-decoration:none;line-height:24px}
 
 /* ── desktop ──────────────────────────────────────────────────────── */
 #desk{position:absolute;inset:0 0 38px 0;padding:16px}
-.icons{display:grid;grid-template-columns:repeat(auto-fill,98px);gap:4px;align-content:start}
-.ic{width:98px;padding:8px 4px;display:grid;gap:7px;justify-items:center;cursor:pointer;background:none;border:1px dotted transparent}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,104px);gap:6px;align-content:start}
+.ic{width:104px;padding:9px 4px;display:grid;gap:7px;justify-items:center;cursor:pointer;background:none;border:1px dotted transparent}
 .ic:hover{background:rgb(255 255 255/.14);border-color:rgb(255 255 255/.5)}
 .ic.on{background:rgb(91 104 48/.5);border-color:rgb(255 255 255/.75)}
-.ic svg{width:50px;height:50px;filter:drop-shadow(1px 2px 3px rgb(0 0 0/.45))}
+.ic svg{width:58px;height:58px;filter:drop-shadow(1px 2px 3px rgb(0 0 0/.45))}
 .ic span{color:#fff;font-size:11px;line-height:1.28;word-break:break-word;
   text-shadow:0 1px 2px rgb(0 0 0/.95), 0 0 6px rgb(0 0 0/.75), 1px 1px 0 rgb(0 0 0/.55), -1px 1px 0 rgb(0 0 0/.55)}
 
@@ -203,21 +203,102 @@ a.xbtn{display:inline-block;text-decoration:none;line-height:24px}
   #clocks{position:static;width:auto;max-width:248px;margin:16px 0 0;box-shadow:none}
 }
 /* ── Taskbar sits above the windows ───────────────────────────────── */
+.wbtool{display:flex;align-items:center;gap:6px;padding:5px 7px;background:var(--face);border-bottom:1px solid var(--line);font-size:11px}
+.wbnav{border:1px solid transparent;border-radius:3px;background:none;cursor:pointer;font:11px/1 var(--ui);color:var(--ink);padding:4px 8px}
+.wbnav:hover:not(:disabled){border-color:var(--blue1);background:var(--bluelt)}
+.wbnav:disabled{color:#A4A090;cursor:default}
+.wblbl{color:var(--muted);margin-left:6px}
+.wbaddr{flex:1;min-width:0;padding:4px 8px;background:#fff;border:1px solid var(--sh);font:11px/1.3 var(--ui);color:#2A2520;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wbrow{display:flex;gap:4px;align-items:stretch}
+.wbside{flex:0 0 184px;background:linear-gradient(180deg,#EAF2FD,#D5E4F7);border:1px solid var(--sh);padding:9px;overflow:auto}
+.wbside h4{margin:0 0 8px;font:700 10px/1 var(--ui);letter-spacing:.13em;text-transform:uppercase;color:var(--blue3)}
+.wbside button{display:block;width:100%;text-align:left;border:1px solid transparent;border-radius:3px;background:none;cursor:pointer;padding:7px 8px;margin-bottom:2px;font:11px/1.35 var(--ui);color:#1B3C6E}
+.wbside button:hover{background:rgb(255 255 255/.75);border-color:#A9C6EA}
+.wbside button.on{background:var(--blue2);border-color:var(--blue3);color:#fff;font-weight:700}
+.wbside button s{display:block;text-decoration:none;opacity:.72;font-size:10px;margin-top:2px}
+.wbside button.on s{opacity:.9}
+.wbdocs{flex:1;min-width:0;display:flex}
+.wbrow>.doc{flex:1;min-width:0}
+/* with a side pane the window is narrower, so the centring needs its own sums */
+.win.max .wbrow>.doc,.win.max .wbdocs>.doc{padding-inline:max(36px,calc(50% - 41ch))}
+/* the address row adds a strip, so the document gets that much less */
+.win.max .wbrow>.doc,.win.max .wbdocs>.doc,.win.max .xptasks,.win.max .wbside{max-height:calc(100vh - 196px)}
+.win.max .wbrow>.doc>*,.win.max .wbdocs>.doc>*{max-width:82ch}
+.xptasks{flex:0 0 198px;background:linear-gradient(180deg,#7FA6E8,#A8C4EE);border:1px solid var(--sh);padding:9px;overflow:auto}
+.tk{margin-bottom:9px;border-radius:5px;overflow:hidden;box-shadow:0 1px 2px rgb(0 0 0/.14)}
+.tk h5{margin:0;padding:5px 9px;font:700 10.5px/1.3 var(--ui);color:#15428B;background:linear-gradient(90deg,#F0F5FD,#C9DCF6)}
+.tk .tb2{background:rgb(255 255 255/.86);padding:7px 9px}
+.tk button,.tk a{display:block;width:100%;text-align:left;border:0;background:none;cursor:pointer;padding:3px 0 3px 15px;font:11px/1.4 var(--ui);color:#1B4F9C;text-decoration:none;position:relative}
+.tk button::before,.tk a::before{content:"";position:absolute;left:3px;top:7px;width:6px;height:6px;border-radius:1px;background:var(--blue2)}
+.tk button:hover,.tk a:hover{text-decoration:underline;color:#0B3B82}
+.tk dl{margin:0;font:11px/1.45 var(--ui);color:#2A2520}
+.tk dt{color:var(--muted);font-size:10px}
+.tk dd{margin:0 0 6px}
+@media (max-width:900px){ .xptasks{flex:none} }
+.wbdocs .doc{flex:1;min-width:0}
+@media (max-width:900px){.wbrow{flex-direction:column}.wbside{flex:none}.wblbl,.wbaddr{display:none}}
+
+#boot{
+  position:fixed;inset:0;z-index:99999;background:#000;color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  font-family:var(--ui);cursor:pointer;
+  opacity:1;transition:opacity .75s ease;
+}
+#boot.out{opacity:0;pointer-events:none}
+#boot.out .mark,#boot.out .nm,#boot.out .rl,#boot.out .bar{
+  opacity:0;transform:translateY(-7px);
+}
+#boot .mark,#boot .nm,#boot .rl,#boot .bar{transition:opacity .4s ease, transform .4s ease}
+#boot.gone{display:none}
+#boot .mark{
+  width:74px;height:74px;display:grid;grid-template-columns:1fr 1fr;gap:5px;
+  transform:rotate(-8deg);margin-bottom:26px;
+}
+#boot .mark i{border-radius:4px;box-shadow:0 2px 10px rgb(0 0 0/.6)}
+#boot .nm{font-size:40px;font-weight:700;letter-spacing:.01em;line-height:1}
+#boot .nm sup{font-size:17px;font-weight:700;color:#E0683C;margin-left:5px;top:-.75em;position:relative}
+#boot .rl{font-size:13px;font-style:italic;opacity:.78;margin-top:9px;letter-spacing:.04em}
+#boot .bar{
+  width:178px;height:17px;margin-top:34px;border:2px solid #C8CCD4;border-radius:9px;
+  overflow:hidden;position:relative;background:#000;
+}
+#boot .bar i{
+  position:absolute;top:2px;left:0;width:46px;height:9px;border-radius:3px;
+  background:repeating-linear-gradient(90deg,#3C78E0 0 12px,transparent 12px 16px);
+  animation:bootslide 2s linear infinite;
+}
+@keyframes bootslide{from{left:-50px}to{left:178px}}
+#boot .hint{position:absolute;left:28px;bottom:26px;font-size:11px;opacity:.6;line-height:1.5}
+#boot .foot{position:absolute;right:28px;bottom:26px;font-size:12px;font-weight:700;opacity:.8}
+@media (prefers-reduced-motion:reduce){
+  #boot .bar i{animation:none;left:60px}
+  #boot,#boot .mark,#boot .nm,#boot .rl,#boot .bar{transition:none}
+}
+
+/* the user tile, the way XP names a person */
 #hero{
-  position:absolute;left:28px;top:46%;transform:translateY(-50%);
-  max-width:46%;user-select:text;
+  position:absolute;left:30px;top:46%;transform:translateY(-50%);
+  display:flex;align-items:center;gap:15px;cursor:pointer;
+  padding:13px 22px 13px 14px;border-radius:5px;
+  background:rgb(10 24 48/.32);border:1px solid rgb(255 255 255/.26);
+  box-shadow:0 3px 14px rgb(0 0 0/.3);
+  transition:background .12s, border-color .12s;
 }
+#hero:hover,#hero:focus-visible{
+  background:rgb(20 58 120/.52);border-color:rgb(255 255 255/.62);outline:none;
+}
+#hero .mark{
+  flex:none;width:56px;height:56px;display:grid;grid-template-columns:1fr 1fr;gap:4px;
+  padding:5px;background:#fff;border:1px solid rgb(0 0 0/.3);border-radius:3px;
+  box-shadow:0 1px 4px rgb(0 0 0/.35);
+}
+#hero .mark i{border-radius:2px}
 #hero h1{
-  margin:0 0 11px;font:700 clamp(26px,3.4vw,44px)/1.05 var(--ui);
-  letter-spacing:.015em;color:#fff;text-shadow:0 2px 7px rgb(0 0 0/.32);
+  margin:0;font:700 clamp(21px,2.3vw,30px)/1.1 var(--ui);
+  letter-spacing:.01em;color:#fff;text-shadow:0 2px 6px rgb(0 0 0/.55);
 }
-#hero p{display:flex;flex-wrap:wrap;gap:7px;margin:0}
-#hero span{
-  font:700 clamp(10px,1.05vw,13px)/1 var(--ui);
-  letter-spacing:.14em;text-transform:uppercase;color:var(--ink);
-  background:var(--face);border:1px solid rgb(0 0 0/.16);border-radius:3px;
-  padding:8px 12px;box-shadow:0 1px 3px rgb(0 0 0/.22);
-}
+#hero p{margin:5px 0 0;font:12px/1.45 var(--ui);color:#EAF1FB;text-shadow:0 1px 4px rgb(0 0 0/.6)}
+#hero p s{display:block;text-decoration:none;opacity:.8;font-size:11px;margin-top:2px}
 
 #bar{z-index:9000}
 
@@ -440,7 +521,7 @@ table.spec.bin td:first-child{
 /* phone shape: the 320x700 portrait canvas */
 @media (max-aspect-ratio:5/8){
   body{background:var(--desk)}
-  #hero{position:static;transform:none;max-width:none;margin:30px 0 0}
+  #hero{position:static;transform:none;margin:28px 0 0;align-self:start}
 }
 </style>
 </head>
@@ -458,18 +539,9 @@ table.spec.bin td:first-child{
     </ul>
   </div>
   <div class="icons">
-    <button class="ic" data-win="w1">
-      <svg viewBox="0 0 40 40"><path d="M2 9h13l4 4h19v22H2z" fill="#C9962F" stroke="#7A5A14" stroke-width="1.3"/><path d="M2 15h36v20H2z" fill="url(#g1)" stroke="#7A5A14" stroke-width="1.3"/><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2D684"/><stop offset="1" stop-color="#D9AB3C"/></linearGradient></defs></svg>
-      <span>01 Orca Scan plugins</span></button>
-    <button class="ic" data-win="w2">
-      <svg viewBox="0 0 40 40"><path d="M2 9h13l4 4h19v22H2z" fill="#C9962F" stroke="#7A5A14" stroke-width="1.3"/><path d="M2 15h36v20H2z" fill="#E6C669" stroke="#7A5A14" stroke-width="1.3"/></svg>
-      <span>02 Design system</span></button>
-    <button class="ic" data-win="w3">
-      <svg viewBox="0 0 40 40"><path d="M2 9h13l4 4h19v22H2z" fill="#C9962F" stroke="#7A5A14" stroke-width="1.3"/><path d="M2 15h36v20H2z" fill="#E6C669" stroke="#7A5A14" stroke-width="1.3"/></svg>
-      <span>03 Jewellery orders</span></button>
-    <button class="ic" data-win="w8">
-      <svg viewBox="0 0 40 40"><path d="M2 9h13l4 4h19v22H2z" fill="#C9962F" stroke="#7A5A14" stroke-width="1.3"/><path d="M2 15h36v20H2z" fill="#E6C669" stroke="#7A5A14" stroke-width="1.3"/></svg>
-      <span>04 Crypto remittance</span></button>
+    <button class="ic" data-win="wb">
+      <svg viewBox="0 0 40 40"><path d="M2 9h13l4 4h19v22H2z" fill="#C9962F" stroke="#7A5A14" stroke-width="1.3"/><path d="M2 15h36v20H2z" fill="url(#gcs)" stroke="#7A5A14" stroke-width="1.3"/><defs><linearGradient id="gcs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2D684"/><stop offset="1" stop-color="#D9AB3C"/></linearGradient></defs></svg>
+      <span>Case studies</span></button>
     <button class="ic" data-win="w4">
       <svg viewBox="0 0 40 40"><defs><linearGradient id="sedg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F7FB"/><stop offset="1" stop-color="#C3CEDC"/></linearGradient></defs><rect x="3" y="3" width="34" height="34" rx="6" fill="url(#sedg)" stroke="#51607A" stroke-width="1.4"/><rect x="4.4" y="4.4" width="31.2" height="31.2" rx="5" fill="none" stroke="#FFFFFF" stroke-width="1" opacity=".75"/><rect x="9" y="10" width="10" height="8" rx="1.2" fill="#B8761B"/><rect x="21" y="10" width="10" height="8" rx="1.2" fill="#A8472B"/><rect x="9" y="21" width="10" height="8" rx="1.2" fill="#55683C"/><rect x="21" y="21" width="10" height="8" rx="1.2" fill="#585675"/></svg>
       <span>Sediment</span></button>
@@ -477,25 +549,51 @@ table.spec.bin td:first-child{
       <svg viewBox="0 0 40 40"><path d="M8 2h16l8 8v28H8z" fill="#FFFDF8" stroke="#3A3631" stroke-width="1.3"/><path d="M24 2v8h8" fill="none" stroke="#3A3631" stroke-width="1.3"/><path d="M13 16h14M13 21h14M13 26h9" stroke="#9E9A8C" stroke-width="1.3"/></svg>
       <span>readme.txt</span></button>
     <button class="ic" data-win="w7">
-      <svg viewBox="0 0 40 40">
-        <rect x="4" y="6" width="32" height="21" rx="2" fill="#D8D4C6" stroke="#3A3631" stroke-width="1.3"/>
-        <rect x="7" y="9" width="26" height="15" fill="#1C6FD8"/>
-        <path d="M14 27h12l2 6H12z" fill="#C2BEB0" stroke="#3A3631" stroke-width="1.3"/>
-        <rect x="8" y="33" width="24" height="3" rx="1" fill="#D8D4C6" stroke="#3A3631" stroke-width="1.1"/>
-      </svg>
+      <svg viewBox="0 0 40 40"><rect x="3" y="6" width="34" height="28" rx="2.5" fill="#FFFDF8" stroke="#3A3631" stroke-width="1.3"/><path d="M3 8.5a2.5 2.5 0 0 1 2.5-2.5h29A2.5 2.5 0 0 1 37 8.5V13H3z" fill="#1C6FD8"/><rect x="31.3" y="8.3" width="3.4" height="3.4" rx="1" fill="#FFFFFF" opacity=".85"/><path d="M7 18h6l1.6 1.8h9.4V28H7z" fill="#C9962F" stroke="#7A5A14" stroke-width="1.1"/><path d="M7 20.6h17V28H7z" fill="#E6C669" stroke="#7A5A14" stroke-width="1.1"/><circle cx="29" cy="24.5" r="4.3" fill="none" stroke="#51607A" stroke-width="1.7"/><path d="M32.2 27.7l3.1 3.1" stroke="#51607A" stroke-width="2.1" stroke-linecap="round"/></svg>
       <span>About me</span></button>
     <button class="ic" data-win="w6">
-      <svg viewBox="0 0 40 40"><path d="M8 2h16l8 8v28H8z" fill="#FFFDF8" stroke="#3A3631" stroke-width="1.3"/><path d="M24 2v8h8" fill="none" stroke="#3A3631" stroke-width="1.3"/><text x="20" y="30" font-size="10" font-family="Tahoma" font-weight="bold" text-anchor="middle" fill="#A8472B">PDF</text></svg>
+      <svg viewBox="0 0 40 40"><defs><linearGradient id="pdfp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8E6DC"/></linearGradient><linearGradient id="pdfb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4503A"/><stop offset="1" stop-color="#A8301C"/></linearGradient></defs><path d="M7 2.5h17.5L33 11v26.5H7z" fill="url(#pdfp)" stroke="#6E6A5E" stroke-width="1.2" stroke-linejoin="round"/><path d="M24.5 2.5V11H33z" fill="#CFCBBD" stroke="#6E6A5E" stroke-width="1.2" stroke-linejoin="round"/><rect x="11" y="15" width="13" height="1.5" rx=".7" fill="#BDB9AC"/><rect x="11" y="18.5" width="17" height="1.5" rx=".7" fill="#BDB9AC"/><rect x="3" y="24" width="25" height="12" rx="2" fill="url(#pdfb)" stroke="#8A2414" stroke-width="1"/><text x="15.5" y="33.2" font-size="9.2" font-family="Tahoma,Verdana,sans-serif" font-weight="bold" text-anchor="middle" fill="#FFFFFF" letter-spacing=".4">PDF</text></svg>
       <span>CV.pdf</span></button>
     <button class="ic" data-win="wr">
       <svg viewBox="0 0 40 40"><path d="M15 7h10l1.5 4h-13z" fill="#AEB8C2" stroke="#5F6B77" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 11h22l-2.5 24h-17z" fill="#C7D0D9" stroke="#5F6B77" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 11h22l-.6 5H9.6z" fill="#E6ECF2" stroke="#5F6B77" stroke-width="1.3" stroke-linejoin="round"/><path d="M20 19l4.2 7.4h-8.4z" fill="none" stroke="#4E9A4E" stroke-width="2.4" stroke-linejoin="round"/></svg>
       <span>Recycle Bin</span></button>
   </div>
 
-  <div id="hero">
-    <h1>Carmela Farias</h1>
-    <p><span>Product Designer</span><span>Design Engineer</span></p>
+  <div id="boot">
+    <div class="mark"><i style="background:#4E93D6"></i><i style="background:#B8761B"></i><i style="background:#A8472B"></i><i style="background:#55683C"></i></div>
+    <div class="nm">Carmela Farias<sup>portfolio</sup></div>
+    <div class="rl">Product Designer &middot; Design Engineer</div>
+    <div class="bar"><i></i></div>
+    <p class="hint">Click anywhere to skip</p>
+    <p class="foot">By hand. No framework. One file.</p>
   </div>
+
+  <div id="hero" role="button" tabindex="0" title="About me">
+    <span class="mark"><i style="background:#4E93D6"></i><i style="background:#B8761B"></i><i style="background:#A8472B"></i><i style="background:#55683C"></i></span>
+    <span>
+      <h1>Carmela Farias</h1>
+      <p>Product Designer &middot; Design Engineer<s>Buenos Aires &middot; GMT&minus;3</s></p>
+    </span>
+  </div>
+
+  <!-- ── case studies browser ──────────────────────────────────── -->
+  <section class="win" id="wb" style="left:110px;top:56px;width:940px">
+    <div class="tb"><b>Case studies — Carmela Farias</b><button>–</button><button class="mx">□</button><button class="x">✕</button></div>
+    <div class="menu"><span><u>F</u>ile</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
+    <div class="wbtool">
+      <button class="wbnav" id="wbback" disabled>&#9668; Back</button>
+      <button class="wbnav" id="wbfwd" disabled>Forward &#9658;</button>
+      <span class="wblbl">Address</span>
+      <span class="wbaddr" id="wbaddr">carmelafarias.site/case-studies/</span>
+    </div>
+    <div class="body">
+      <div class="wbrow">
+        <nav class="wbside" id="wbside"><h4>Case studies</h4></nav>
+        <div class="wbdocs" id="wbdocs"></div>
+      </div>
+    </div>
+    <div class="status"><span id="wbstatus">Done</span><span>carmelafarias.site</span></div>
+  </section>
 
   <!-- ── readme ─────────────────────────────────────────────────── -->
   <section class="win open" id="w5" style="left:300px;top:46px;width:520px">
@@ -530,7 +628,7 @@ table.spec.bin td:first-child{
 
         <p style="margin-top:18px">
           <button class="xbtn" data-open="w7">About me</button>
-          <button class="xbtn" data-open="w2">Read a case study</button>
+          <button class="xbtn" data-open="wb">Read a case study</button>
           <button class="xbtn" data-open="wc">Contact</button>
         </p>
       </div>
@@ -1271,10 +1369,36 @@ table.spec.bin td:first-child{
     <div class="status"><span>Case study &middot; 2022 &mdash; 2023</span><span>Hired to test, asked to design</span></div>
   </section>
 
-  <section class="win" id="w7" style="left:150px;top:90px;width:600px">
-    <div class="tb"><b>About me — Properties</b><button>&ndash;</button><button class="mx">&#9633;</button><button class="x">&#10005;</button></div>
-    <div class="menu"><span><u>F</u>ile</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
-    <div class="body"><div class="doc">
+  <section class="win" id="w7" style="left:120px;top:70px;width:900px">
+    <div class="tb"><b>About me</b><button>&ndash;</button><button class="mx">&#9633;</button><button class="x">&#10005;</button></div>
+    <div class="menu"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
+    <div class="wbtool">
+      <button class="wbnav" data-open="wb">&#9668; Case studies</button>
+      <span class="wblbl">Address</span>
+      <span class="wbaddr">My Computer &rsaquo; Carmela Farias &rsaquo; About me</span>
+    </div>
+    <div class="body"><div class="wbrow">
+      <nav class="xptasks">
+        <div class="tk"><h5>File and Folder Tasks</h5><div class="tb2">
+          <button data-open="w6">View my CV</button>
+          <button data-open="wc">Send me an email</button>
+          <a href="https://www.linkedin.com/in/carmela-farias/" target="_blank" rel="noopener">Open LinkedIn</a>
+        </div></div>
+        <div class="tk"><h5>Other Places</h5><div class="tb2">
+          <button data-open="wb">Case studies</button>
+          <button data-open="w4">Sediment</button>
+          <button data-open="wr">Recycle Bin</button>
+          <button data-open="w5">readme.txt</button>
+        </div></div>
+        <div class="tk"><h5>Details</h5><div class="tb2"><dl>
+          <dd><b>About me</b></dd>
+          <dt>Type</dt><dd>Personal profile</dd>
+          <dt>Location</dt><dd>Buenos Aires &middot; UTC&minus;3</dd>
+          <dt>In product</dt><dd>6 years</dd>
+          <dt>Languages</dt><dd>Spanish, English</dd>
+        </dl></div></div>
+      </nav>
+      <div class="doc">
       <p class="eyebrow">About me</p>
       <h1>My first design tool was Paint. Now half my work ships as CSS</h1>
 
@@ -1324,7 +1448,7 @@ table.spec.bin td:first-child{
         whatever the quarter turns out to need.</p>
 
       <h2>Right now</h2>
-      <p>Buenos Aires, GMT&minus;3, five years in. I work with people across the UK, Europe and
+      <p>Buenos Aires, GMT&minus;3, six years in. I work with people across the UK, Europe and
         Asia, so most of my week is already asynchronous and most of my writing is in English.</p>
       <p>Away from a screen: a boat on the Paran&aacute;, where I&rsquo;m from.</p>
 
@@ -1358,8 +1482,9 @@ table.spec.bin td:first-child{
           <tr><td>AI</td><td>Claude &middot; Claude Code &middot; Figma AI &middot; v0</td></tr>
         </table>
       </div>
+      </div>
     </div></div>
-    <div class="status"><span>Carmela Farias</span><span>Buenos Aires &middot; GMT&minus;3</span></div>
+    <div class="status"><span>About me</span><span>Buenos Aires &middot; GMT&minus;3</span></div>
   </section>
 
   <section class="win" id="w6" style="left:250px;top:190px;width:470px">
@@ -1368,7 +1493,7 @@ table.spec.bin td:first-child{
     <div class="body"><div class="doc">
       <p class="eyebrow">Carmela Farias &middot; curriculum vitae</p>
       <h1>One page, the short version</h1>
-      <p>Five years on B2B SaaS: product design end to end, plus the front-end that puts it in
+      <p>Six years on B2B SaaS: product design end to end, plus the front-end that puts it in
         production. Roles, dates and tools, nothing else.</p>
       <p>The part a CV can&rsquo;t hold &mdash; why each decision went the way it did &mdash; is in
         <em>About me</em> and in the four case studies on this desktop.</p>
@@ -1377,7 +1502,7 @@ table.spec.bin td:first-child{
         <a class="xbtn" href="assets/carmela-farias-cv.pdf" download="Carmela-Farias-CV.pdf">Download</a>
       </p>
     </div></div>
-    <div class="status"><span>carmela-farias-cv.pdf</span><span>PDF &middot; 1.4 MB</span></div>
+    <div class="status"><span>carmela-farias-cv.pdf</span><span>PDF &middot; 104 KB</span></div>
   </section>
 </div>
 
@@ -1440,7 +1565,7 @@ function focusWin(w){
   }
   w.classList.remove('blur'); w.style.zIndex = ++z;
 }
-var CASE_HASH = { w1:'01', w2:'02', w3:'03', w8:'04' };
+var CASE_HASH = { wb:1, w7:1 };  // windows that open maximised
 function maxWin(w, on){
   var want = (on === undefined) ? !w.classList.contains('max') : !!on;
   if (want === w.classList.contains('max')) return;
@@ -1454,10 +1579,9 @@ function maxWin(w, on){
     w.style.left=p[0]; w.style.top=p[1]; w.style.width=p[2];
   }
 }
-function openCase(w){                     // case studies open maximised, and name the URL
+function openCase(w){                     // the browser opens maximised
   if (!CASE_HASH[w.id]) return;
   if (window.innerWidth > 900) maxWin(w, true);
-  try { history.replaceState(null, '', '#' + CASE_HASH[w.id]); } catch(e){}
 }
 function openWin(id){
   var w = document.getElementById(id);
@@ -1840,24 +1964,106 @@ function tzOff(tz,d){            // zone offset, in minutes
     if(w){ w.classList.remove('open'); sync(); }
   });
 })();
+/* ── The user tile opens About me ─────────────────────────────── */
+(function(){
+  var t = document.getElementById('hero');
+  if (!t) return;
+  function go(){ openWin('w7'); }
+  t.addEventListener('click', go);
+  t.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); }
+  });
+})();
+
+/* ── The case studies browser ─────────────────────────────────── */
+var CaseBrowser = (function(){
+  var CASES = [
+    { n:'01', from:'w1', slug:'orca-scan-plugins', name:'Orca Scan plugins', sub:'2025 · Orca Scan' },
+    { n:'02', from:'w2', slug:'design-system',     name:'Design system',     sub:'2023 — now · Orca Scan' },
+    { n:'03', from:'w3', slug:'jewellery-orders',  name:'Jewellery orders',  sub:'2025 — now · Charco' },
+    { n:'04', from:'w8', slug:'crypto-remittance', name:'Crypto remittance', sub:'2022 — 2023 · agency' }
+  ];
+  var docs = {}, side = document.getElementById('wbside'),
+      pages = document.getElementById('wbdocs'), addr = document.getElementById('wbaddr'),
+      st = document.getElementById('wbstatus'), bk = document.getElementById('wbback'),
+      fw = document.getElementById('wbfwd'), win = document.getElementById('wb');
+  var trail = [], at = -1, current = null;
+
+  CASES.forEach(function(c){
+    var src = document.getElementById(c.from);
+    if (!src) return;
+    var d = src.querySelector('.doc');
+    if (d){ d.hidden = true; pages.appendChild(d); docs[c.n] = d; }
+    var b = document.createElement('button');
+    b.innerHTML = '<b>' + c.n + ' \u00b7 ' + c.name + '</b><s>' + c.sub + '</s>';
+    b.dataset.n = c.n;
+    b.onclick = function(){ go(c.n); };
+    side.appendChild(b);
+    if (src.parentNode) src.parentNode.removeChild(src);
+  });
+
+  function paint(n, quiet){
+    var c = CASES.filter(function(x){ return x.n === n; })[0];
+    if (!c || !docs[n]) return;
+    Object.keys(docs).forEach(function(k){ docs[k].hidden = (k !== n); });
+    side.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.dataset.n === n); });
+    addr.textContent = 'carmelafarias.site/case-studies/' + c.n + '-' + c.slug;
+    st.textContent = 'Case ' + c.n + ' of 04';
+    win.querySelector('.tb b').textContent = c.name + ' \u2014 Case studies';
+    current = n;
+    if (!quiet) try { history.replaceState(null, '', '#' + n); } catch(e){}
+    docs[n].scrollTop = 0;
+    if (!quiet) sync();              // the taskbar button carries the page title
+    arrows();
+  }
+  function arrows(){ bk.disabled = at <= 0; fw.disabled = at >= trail.length - 1; }
+  function go(n){
+    if (n === current) return;
+    trail = trail.slice(0, at + 1); trail.push(n); at = trail.length - 1;
+    paint(n);
+  }
+  bk.onclick = function(){ if (at > 0){ at--; paint(trail[at]); } };
+  fw.onclick = function(){ if (at < trail.length - 1){ at++; paint(trail[at]); } };
+
+  trail = ['01']; at = 0; paint('01', true);   // a page is ready, URL untouched
+
+  return { open: function(n){
+    n = n || current || '01';
+    openWin('wb');
+    if (n !== current) go(n); else arrows();
+  }};
+})();
+
 /* ── #01…#04 open that case study on arrival ──────────────── */
 (function(){
-  var MAP = { '01':'w1', '02':'w2', '03':'w3', '04':'w8' };
   function fromHash(onLoad){
-    var id = MAP[(location.hash || '').replace('#','')];
-    if (!id) return;
-    var w = document.getElementById(id);
-    if (!w) return;
+    var n = (location.hash || '').replace('#','');
+    if (!/^0[1-4]$/.test(n)) return;
     if (onLoad){                      // arriving cold: the readme would be in the way
       var readme = document.getElementById('w5');
       if (readme) readme.classList.remove('open');
     }
-    w.classList.add('open'); w.classList.remove('min');
-    if (window.innerWidth > 900) maxWin(w, true);
-    focusWin(w); sync();
+    CaseBrowser.open(n);
   }
   fromHash(true);
   addEventListener('hashchange', function(){ fromHash(false); });
+})();
+/* ── Boot screen: once a session, and always skippable ──────────── */
+(function(){
+  var b = document.getElementById('boot');
+  if (!b) return;
+  var seen = false;
+  try { seen = sessionStorage.getItem('booted') === '1'; } catch(e){}
+  if (seen){ b.classList.add('gone'); return; }
+  try { sessionStorage.setItem('booted','1'); } catch(e){}
+  function go(){
+    if (b.classList.contains('out')) return;
+    b.classList.add('out');                       // fades into the desktop, XP style
+    setTimeout(function(){ b.classList.add('gone'); }, 800);
+    removeEventListener('keydown', go); removeEventListener('pointerdown', go);
+  }
+  addEventListener('keydown', go); addEventListener('pointerdown', go);
+  setTimeout(go, 4200);
 })();
 sync();
 </script>
