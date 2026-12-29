@@ -1,692 +1,973 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Carmela Farias</title>
-<meta name="description" content="Product designer and design engineer. I design B2B software and write the front-end that ships it.">
-<link rel="icon" href="assets/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#1C6FD8">
+<title>Carmela Farias portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Courier+Prime:wght@400;700&family=Shantell+Sans:wght@400;600&display=swap">
+
 <style>
 :root{
-  /* XP Luna — Blue */
-  --blue1:#4B96F5; --blue2:#1C6FD8; --blue3:#17458F; --bluelt:#C2DCF8;
-  --face:#ECE9D8; --frame:#1C6FD8; --hi:#FFFFFF; --sh:#9E9A8C; --dk:#5E5A4E;
-  --ink:#1D1A14; --muted:#6B6558;
-  --ochre:#B8761B; --clay:#A8472B; --moss:#55683C; --lunar:#585675;
-  --field:#FFFDF8; --line:#E0D8C4;
-  --desk:#0B4CA8;                /* desktop colour under the wallpaper */
-  --ui:Tahoma,Verdana,Geneva,sans-serif;
-  --doc:Georgia,"Times New Roman",serif;
-  --mono:"Lucida Console","DejaVu Sans Mono",monospace;
+  --paper:#F3F0E7;
+  --paper-2:#EAE5D7;
+  --ink:#1A1915;
+  --ink-2:#4A463D;
+  --ink-3:#7C766A;
+  --rule:#D7D1C1;
+  --grid:rgba(74,99,134,.085);
+  --margin-line:rgba(168,71,43,.22);
+  --accent:#A8472B;
+  --c1:#4E93D6;
+  --c2:#B8761B;
+  --c3:#A8472B;
+  --c4:#55683C;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Newsreader",Georgia,"Times New Roman",serif;
+  --label:"Courier Prime","Courier New",monospace;
+  --hand:"Shantell Sans","Caveat Brush","Segoe Script",cursive;
+  color-scheme:light;
 }
+
 *{box-sizing:border-box}
-html,body{height:100%}
+
 body{
-  margin:0;font-family:var(--ui);font-size:11px;color:var(--ink);
-  overflow:hidden;user-select:none;image-rendering:pixelated;
-  background:url("assets/wallpaper-hill.jpg") center/cover no-repeat fixed, var(--desk);
+  margin:0;
+  background-color:var(--paper);
+  background-image:
+    repeating-linear-gradient(to right, var(--grid) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(to bottom, var(--grid) 0 1px, transparent 1px 24px);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:18px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
 }
 
-/* ── XP window chrome ─────────────────────────────────────────────── */
-.win{
-  position:absolute;display:none;min-width:280px;
-  background:var(--frame);border-radius:8px 8px 3px 3px;
-  padding:0 3px 3px;box-shadow:3px 4px 14px rgb(0 0 0/.35);
+.shell{
+  display:grid;
+  grid-template-columns:286px minmax(0,1fr);
+  max-width:1240px;
+  margin:0 auto;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
 }
-.win.open{display:block}
-.tb{
-  display:flex;align-items:center;gap:7px;height:28px;padding:0 4px 0 8px;
-  border-radius:6px 6px 0 0;color:#fff;cursor:move;
-  background:linear-gradient(180deg,var(--blue1) 0,var(--blue2) 48%,var(--blue3) 100%);
-  box-shadow:inset 0 1px 0 rgb(255 255 255/.5);
-}
-.win.blur .tb{background:linear-gradient(180deg,#9DB4DF,#7F99C9 52%,#6E88BA)}
-.tb b{flex:1;font-size:12px;text-shadow:1px 1px 1px rgb(0 0 0/.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tb button{
-  width:21px;height:19px;border:1px solid rgb(255 255 255/.7);border-radius:3px;
-  color:#fff;font:bold 11px/1 var(--ui);cursor:pointer;
-  background:linear-gradient(180deg,rgb(255 255 255/.45),rgb(255 255 255/.05));
-}
-.tb button.x{background:linear-gradient(180deg,#E08A63,#C04A26 55%,#A33C1C)}
-.tb button:active{filter:brightness(.85)}
-.menu{display:flex;gap:15px;padding:4px 10px;background:var(--face);font-size:11px;border-bottom:1px solid var(--line)}
-.menu u{text-decoration:underline}
-.body{background:var(--face);padding:4px}
 
-/* ── the document inside: this is the part that must read well ─────── */
-.doc{
-  background:var(--field);border:1px solid var(--sh);
-  padding:26px 30px;overflow:auto;max-height:62vh;
-  font-family:var(--doc);font-size:15px;line-height:1.62;color:#2A2520;
-  user-select:text;
+/* ---------- left rail ---------- */
+.rail{
+  position:sticky;
+  top:0;
+  align-self:start;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  padding-block:44px 32px;
+  padding-right:34px;
+  border-right:1px solid var(--rule);
+  box-shadow:1px 0 0 0 var(--margin-line);
+  min-width:0;
 }
-.win.max .doc{
-  max-height:calc(100vh - 150px);
-  padding-top:40px;
-  padding-left:max(30px,calc(50% - 36ch));
-  padding-right:max(30px,calc(50% - 36ch));
-}
-.win.max .doc>*{max-width:72ch}
-.doc>*{max-width:62ch}
-.doc .eyebrow{
-  font-family:var(--ui);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--clay);margin:0 0 10px;
-}
-.doc h1{font-size:27px;line-height:1.16;margin:0 0 14px;font-weight:normal;letter-spacing:-.01em}
-.doc h2{font-size:18px;line-height:1.25;margin:30px 0 9px;font-weight:bold}
-.doc p{margin:0 0 13px}
-.doc em{color:var(--clay);font-style:italic}
-.doc code{font-family:var(--mono);font-size:13px;background:#F2EEE2;padding:1px 4px}
-.doc blockquote{
-  margin:20px 0;padding:0 0 0 18px;border-left:3px solid var(--ochre);
-  font-size:17px;line-height:1.38;color:#443D33;
-}
-.doc figure{margin:20px 0;max-width:100%}
-.doc figure img{display:block;width:100%;border:1px solid var(--sh);image-rendering:auto}
-.doc figcaption{
-  font-family:var(--ui);font-size:10.5px;color:var(--muted);margin-top:7px;line-height:1.45;
-}
-.doc .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.doc .facts{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:1px;
-  background:var(--line);border:1px solid var(--line);margin:20px 0;max-width:100%;
-}
-.doc .facts div{background:var(--field);padding:11px 12px}
-.doc .facts b{display:block;font-family:var(--ui);font-size:20px;color:var(--ochre)}
-.doc .facts span{font-family:var(--ui);font-size:10px;color:var(--muted);line-height:1.35;display:block;margin-top:3px}
 
-table.spec{width:100%;border-collapse:collapse;max-width:none}
-table.spec th{
-  text-align:left;padding:14px 10px 5px;font-size:11px;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--clay);border-bottom:1px solid var(--clay);
+.avatar{
+  width:92px;
+  height:92px;
+  border-radius:8px;
+  overflow:hidden;
+  background:var(--paper-2);
+  border:1px solid var(--rule);
+  margin-bottom:22px;
+  flex:none;
 }
-table.spec tr:first-child th{padding-top:0}
-table.spec td{padding:7px 10px;border-bottom:1px dotted var(--line);vertical-align:top}
-table.spec td:first-child{width:9.5rem;color:var(--muted);white-space:nowrap}
-table.spec b{font-weight:bold}
-table.spec.sm td{width:auto;color:var(--ink);white-space:normal;padding:6px 0;font-size:13px}
-.facts-tbl{font-family:var(--ui);font-size:12px;line-height:1.55;margin-top:6px}
-table.spec.idx td:first-child{white-space:nowrap;width:1%;padding-right:16px}
-table.spec s{display:block;text-decoration:none;color:var(--muted);margin-top:3px;line-height:1.5}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
 
-.doc .ev{margin:22px 0;max-width:none}
-.doc .ev>figcaption{margin-top:9px}
-.doc .greys{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--sh)}
-.doc .greys div{padding:46px 8px 9px;text-align:center}
-.doc .greys code{background:rgb(255 255 255/.9);font-size:11px;padding:2px 5px}
-.doc pre.cs{
-  margin:0;padding:13px 15px;background:#241F1A;color:#D9D2C4;overflow:auto;
-  font-family:var(--mono);font-size:12px;line-height:1.7;
+.greet{
+  font-family:var(--display);
+  font-optical-sizing:auto;
+  font-style:italic;
+  font-weight:400;
+  font-size:21px;
+  color:var(--ink-2);
+  margin:0 0 16px;
 }
-.doc pre.cs b{color:#E0A033;font-weight:normal}
-.doc pre.cs s{color:#C4705A;text-decoration:none}
-.doc pre.cs i{color:#7E8C6A;font-style:normal}
-.doc .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.doc .cols h4{margin:0 0 6px;font:bold 10px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.doc .figma{
-  width:270px;background:#2C2C2C;color:#CFCFCF;border:1px solid #1A1A1A;
-  font-family:var(--ui);font-size:11.5px;user-select:none;
+
+.rail h1{
+  font-family:var(--display);
+  font-optical-sizing:auto;
+  font-weight:600;
+  font-size:30px;
+  line-height:1.08;
+  letter-spacing:-.015em;
+  margin:0 0 10px;
 }
-.doc .figma .fh{
+.rail .role{
+  font-family:var(--label);
+  font-size:11.5px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--ink-2);
+  line-height:1.7;
+  margin:0 0 30px;
+}
+
+nav ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+nav a{
+  display:flex;
+  gap:12px;
+  font-family:var(--label);
+  font-size:12.5px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--ink-2);
+  text-decoration:none;
+  padding:5px 0;
+  transition:color .15s;
+}
+nav a .n{color:var(--ink-3);font-variant-numeric:tabular-nums}
+nav a:hover{color:var(--ink)}
+nav a[aria-current="true"],nav a[aria-current="true"] .n{color:var(--accent)}
+
+.rail .spacer{flex:1;min-height:24px}
+.rail .meta{font-family:var(--label);font-size:11.5px;line-height:1.85;color:var(--ink-3);letter-spacing:.02em}
+.rail .meta a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule)}
+.rail .meta a:hover{color:var(--accent);border-color:var(--accent)}
+.rail .meta .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:4px 14px}
+
+/* ---------- main ---------- */
+main{padding-block:44px 120px;padding-left:46px;padding-right:46px;min-width:0}
+section{scroll-margin-top:36px}
+
+.eyebrow{
+  font-family:var(--label);
+  font-size:11.5px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--ink-3);
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin:0 0 30px;
+}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--rule)}
+
+.lede{
+  font-family:var(--display);
+  font-optical-sizing:auto;
+  font-weight:400;
+  font-size:clamp(31px,5vw,58px);
+  line-height:1.14;
+  letter-spacing:-.02em;
+  text-wrap:balance;
+  margin:0 0 30px;
+  max-width:20ch;
+  margin-inline:auto;
+}
+.lede em{font-style:italic;color:var(--accent)}
+.intro-body{max-width:56ch;color:var(--ink-2);margin:0 auto;font-size:18.5px}
+
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:34px 0 0;padding:0;list-style:none}
+.pills li{
+  font-family:var(--label);
+  font-size:11.5px;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--ink-2);
+  border:1px solid var(--rule);
+  border-radius:999px;
+  padding:6px 13px;
+  background:rgba(255,255,255,.45);
+}
+/* scroll drives each pill, so no transition here: the frame sets the value */
+.pills.scrolly li{opacity:0;will-change:opacity,transform}
+
+.divider{display:none}
+/* one rule between sections, the one that carries the label */
+main section + section{margin-top:78px}
+
+/* ---------- the staged opening ---------- */
+.stage{position:relative}
+.stage.js{height:620vh}
+
+.stage-sticky{
+  display:grid;
+  place-items:center;
+  gap:70px;
+  padding-block:90px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+.stage.js .stage-sticky{
+  position:sticky;top:0;
+  height:100svh;
+  gap:0;padding-block:0;
+  overflow:hidden;
+}
+
+.layer{width:100%;max-width:min(94vw,860px);text-align:center}
+.stage.js .layer{grid-area:1/1;will-change:opacity,filter,transform}
+.stage.js .layer-name{will-change:opacity,filter,transform}
+.stage.js .step{will-change:opacity,filter,transform}
+
+.stage.js .layer-name{opacity:0}
+.stage.js .step{opacity:0}
+.stage.js.ready .layer-name{
+  opacity:1;
+  transition:opacity 1s cubic-bezier(.2,.75,.25,1) .15s, transform 1s cubic-bezier(.2,.75,.25,1) .15s;
+}
+
+.stage-gap{height:0}
+/* the sheet below overlaps the last screen of the stage, so it is already
+   coming up while the header blurs away and the screen is never empty */
+.stage.js ~ .shell{margin-top:-68vh}
+.layer-name h1{
+  font-family:var(--hand);font-weight:600;
+  font-size:clamp(36px,7.2vw,94px);line-height:1.16;letter-spacing:-.005em;
+  margin:0;text-wrap:balance;
+  padding-bottom:.08em;
+}
+.cover-roles{
+  font-family:var(--label);font-size:clamp(9.5px,1.25vw,12.5px);
+  letter-spacing:.24em;text-transform:uppercase;color:var(--ink-2);
+  margin:20px 0 0;
+}
+
+.cue{
+  position:absolute;left:50%;bottom:34px;transform:translateX(-50%);
+  z-index:3;text-decoration:none;cursor:pointer;
+  font-family:var(--label);font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ink-2);
+  display:flex;flex-direction:column;align-items:center;gap:13px;
+  opacity:0;transition:opacity .8s ease 1s,color .22s ease;
+}
+.stage.ready .cue{opacity:1}
+.cue:hover,.cue:focus-visible{color:var(--accent)}
+.cue .ring{
+  width:48px;height:48px;border-radius:50%;
+  border:1px solid var(--ink-3);
+  display:grid;place-items:center;
+  animation:cuebob 2.3s ease-in-out infinite;
+  transition:border-color .22s ease,background .22s ease;
+}
+.cue .ring svg{width:16px;height:16px;display:block}
+.cue:hover .ring,.cue:focus-visible .ring{border-color:var(--accent);background:rgba(168,71,43,.08)}
+@keyframes cuebob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+@media (max-width:760px){
+  .stage.js{height:480vh}
+  .stage-gap{height:0}
+  .stage.js ~ .shell{margin-top:-42vh}
+  /* title, paragraph and tags all sit on the same measure */
+  .lede{max-width:none}
+  .intro-body{max-width:none}
+  .layer{max-width:100%}
+  .pills{gap:7px}
+}
+
+/* ---------- motion ---------- */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+.case .shot{overflow:hidden}
+.case .shot img{transition:transform .5s ease}
+.case:hover .shot img{transform:scale(1.025)}
+.case h3{transition:color .2s ease}
+
+/* ---------- work ---------- */
+.case{
+  display:grid;
+  grid-template-columns:62px minmax(0,1fr);
+  gap:0 24px;
+  padding-block:38px;
+  border-bottom:1px solid var(--rule);
+  text-decoration:none;
+  color:inherit;
+}
+.case .idx{
+  font-family:var(--label);
+  font-size:12px;
+  letter-spacing:.08em;
+  color:var(--ink-3);
+  padding-top:5px;
+  font-variant-numeric:tabular-nums;
+}
+.case .body{min-width:0}
+.case .kicker{
+  font-family:var(--label);
+  font-size:11px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--ink-3);
+  margin:0 0 9px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+}
+.case .kicker .dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.case h3{
+  font-family:var(--display);
+  font-optical-sizing:auto;
+  font-weight:600;
+  font-size:clamp(21px,2.5vw,27px);
+  line-height:1.2;
+  letter-spacing:-.012em;
+  margin:0 0 10px;
+}
+.case:hover h3{color:var(--accent)}
+.case .hook{margin:0 0 14px;color:var(--ink-2);max-width:none}
+.case .figures{
+  display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 20px;padding:0;list-style:none;
+  font-family:var(--label);font-size:11.5px;letter-spacing:.04em;color:var(--ink-2);
+}
+.case .figures b{font-weight:700;color:var(--ink)}
+
+/* one frame, same shape for every case */
+.shot{
+  display:block;
+  width:100%;
+  max-width:620px;
+  aspect-ratio:4/3;
+  border:1px solid var(--rule);
+  border-radius:8px;
+  background:var(--paper-2);
+  padding:10px;
+  margin:0 0 16px;
+}
+.shot img{
+  width:100%;height:100%;display:block;
+  object-fit:cover;
+  object-position:center top;
+  border-radius:4px;
+}
+.shot.centred img{object-position:center center}
+
+.gap{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  text-align:center;
+  width:100%;
+  aspect-ratio:4/3;
+  border:1px dashed var(--margin-line);
+  border-radius:8px;
+  background:repeating-linear-gradient(45deg, rgba(168,71,43,.045) 0 10px, transparent 10px 20px);
+  color:var(--accent);
+  font-family:var(--label);
+  font-size:12px;
+  letter-spacing:.06em;
+  padding:24px;
+  margin:0 0 16px;
+}
+.gap small{color:var(--ink-3);letter-spacing:.02em;max-width:40ch;line-height:1.6}
+
+.case .more{
+  font-family:var(--label);font-size:12px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--accent);
+}
+.cap{
+  display:block;margin:-6px 0 18px;
+  font-family:var(--label);font-size:11.5px;line-height:1.75;
+  letter-spacing:.02em;color:var(--ink-3);
+}
+.cap b{color:var(--ink-2);font-weight:700}
+
+/* ---------- earlier web strip ---------- */
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:4px}
+.strip figure{margin:0}
+.strip .slot{
+  width:100%;aspect-ratio:4/3;border:1px dashed var(--margin-line);border-radius:8px;
+  background:repeating-linear-gradient(45deg, rgba(168,71,43,.045) 0 10px, transparent 10px 20px);
+  display:grid;place-items:center;color:var(--accent);
+  font-family:var(--label);font-size:10px;letter-spacing:.05em;text-align:center;padding:10px;
+}
+.strip figcaption{
+  font-family:var(--label);font-size:11px;letter-spacing:.04em;
+  color:var(--ink-2);margin-top:9px;line-height:1.5;
+}
+.strip figcaption span{display:block;color:var(--ink-3)}
+
+/* ---------- about ---------- */
+.about p{max-width:none;margin:0 0 18px;color:var(--ink-2)}
+.about p:first-of-type{color:var(--ink)}
+.about a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--margin-line)}
+
+/* ---------- experience ---------- */
+.exp{width:100%;border-collapse:collapse;font-size:16.5px}
+.exp td{border-top:1px solid var(--rule);padding:14px 0;vertical-align:baseline}
+.exp tr:last-child td{border-bottom:1px solid var(--rule)}
+.exp .yr{
+  font-family:var(--label);font-size:11.5px;letter-spacing:.04em;color:var(--ink-3);
+  white-space:nowrap;padding-right:24px;width:1%;font-variant-numeric:tabular-nums;
+}
+.exp .what strong{font-weight:500;font-family:var(--display);font-size:18px}
+.exp .what span{display:block;color:var(--ink-3);font-size:15px;max-width:none}
+.exp .pending td{background:rgba(168,71,43,.05)}
+.exp .pending .what span.note-sp,.exp .pending .yr{color:var(--accent)}
+.exp .pending .what span.note-sp{margin-top:6px}
+.exp .pending .what span.note-sp{font-family:var(--label);font-size:12px;letter-spacing:.03em}
+
+.roles{list-style:none;margin:7px 0 10px;padding:0}
+.roles li{
+  display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;
+  padding:3px 0 3px 17px;position:relative;
+}
+.roles li::before{
+  content:"";position:absolute;left:3px;top:.62em;
+  width:5px;height:5px;border-radius:50%;background:var(--ink-3);
+}
+.roles li:first-child::before{background:var(--accent)}
+.roles .r{font-family:var(--display);font-size:16.5px;font-weight:500;color:var(--ink)}
+.roles .ry{font-family:var(--label);font-size:11px;color:var(--ink-3);letter-spacing:.03em;font-variant-numeric:tabular-nums}
+
+/* ---------- contact ---------- */
+.contact a.big{
+  font-family:var(--display);font-optical-sizing:auto;font-weight:400;
+  font-size:clamp(23px,3vw,32px);color:var(--ink);text-decoration:none;
+  border-bottom:2px solid var(--margin-line);letter-spacing:-.01em;
+}
+.contact a.big:hover{color:var(--accent);border-color:var(--accent)}
+.contact p{color:var(--ink-2);max-width:none}
+
+.note{
+  margin-top:72px;padding:18px 20px;border:1px dashed var(--margin-line);
+  background:rgba(168,71,43,.045);font-family:var(--label);font-size:12.5px;
+  line-height:1.75;color:var(--ink-2);letter-spacing:.01em;
+}
+.note b{color:var(--accent)}
+.note ul{margin:8px 0 0;padding-left:18px}
+.note li{margin:4px 0}
+
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+
+  /* the left rail turns into a bar that stays with you down the page */
+  .rail{
+    position:sticky;top:0;z-index:20;
+    height:auto;align-self:start;
+    background:var(--paper);
+    border-right:0;box-shadow:none;
+    border-bottom:1px solid var(--rule);
+    padding:0;padding-block:9px 7px;
+    flex-direction:row;align-items:center;
+  }
+  .rail .avatar,.rail .greet,.rail h1,.rail .role,.rail .spacer,.rail .meta{display:none}
+  .rail nav{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+  .rail nav::-webkit-scrollbar{display:none}
+  nav ol{flex-direction:row;flex-wrap:nowrap;gap:0 18px}
+  nav a{padding:4px 0;white-space:nowrap}
+  nav a .n{display:none}
+  section{scroll-margin-top:54px}
+  html{scroll-padding-top:54px}
+  main{padding-left:0;padding-right:0;padding-block:34px 90px}
+  .case{grid-template-columns:minmax(0,1fr);gap:0}
+  .case .idx{padding-top:0;margin-bottom:8px}
+  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+html{scroll-behavior:smooth}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1!important;transform:none!important}
+  .cover-mid .inner{opacity:1;transform:none}
+  .cue{opacity:1}
+  .cue .ring{animation:none}
+}
+
+/* ---------- case pages ---------- */
+.casepage{display:none}
+body.oncase #home{display:none}
+body.oncase .casepage.on{display:block}
+
+.casetop{
+  position:sticky;top:0;z-index:5;
+  background:var(--paper);
+  border-bottom:1px solid var(--rule);
+}
+.casetop .inner{
+  max-width:1240px;margin:0 auto;
+  padding-block:16px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;
+}
+.casetop a{
+  font-family:var(--label);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);text-decoration:none;
+}
+.casetop a:hover{color:var(--ink)}
+.casetop .who{font-family:var(--label);font-size:11.5px;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase}
+
+.casebody{
+  max-width:1240px;margin:0 auto;
+  padding-block:52px 130px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  /* a centred column of text, with figures allowed to break out to full width */
+  display:grid;
+  grid-template-columns:1fr min(860px, 100%) 1fr;
+}
+.casebody>*{grid-column:2;min-width:0}
+.casebody .eyebrow{margin-bottom:20px}
+.casebody h1{
+  font-family:var(--display);font-optical-sizing:auto;font-weight:600;
+  font-size:clamp(30px,4.4vw,50px);line-height:1.12;letter-spacing:-.02em;
+  margin:0 0 26px;
+}
+.casebody h2{
+  font-family:var(--display);font-optical-sizing:auto;font-weight:600;
+  font-size:clamp(20px,2.4vw,26px);line-height:1.25;letter-spacing:-.012em;
+  margin:46px 0 14px;text-wrap:balance;
+}
+.casebody h4{
+  font-family:var(--label);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 7px;font-weight:700;
+}
+.casebody p{margin:0 0 17px}
+.casebody ul{margin:0 0 17px;padding-left:20px}
+.casebody li{margin:5px 0}
+.casebody hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+.casebody a{color:var(--accent)}
+.casebody code{
+  font-family:var(--label);font-size:.88em;
+  background:rgba(168,71,43,.07);padding:1px 5px;border-radius:3px;
+}
+
+.casebody figure,.casebody .ev{margin:30px 0;max-width:none}
+.casebody figure img{
+  display:block;width:100%;
+  border:1px solid var(--rule);border-radius:8px;background:var(--paper-2);
+}
+.casebody figcaption{
+  font-family:var(--label);font-size:11.5px;line-height:1.7;
+  letter-spacing:.02em;color:var(--ink-3);margin-top:10px;
+}
+.casebody blockquote{
+  margin:26px 0;padding:0 0 0 20px;border-left:3px solid var(--accent);
+  font-family:var(--display);font-optical-sizing:auto;font-style:italic;font-weight:400;
+  font-size:21px;line-height:1.4;color:var(--ink);
+}
+
+.casebody .pair,.casebody .cols{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:none;
+}
+.casebody .facts{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:1px;background:var(--rule);border:1px solid var(--rule);
+  margin:26px 0;max-width:none;
+}
+.casebody .facts div{background:var(--paper);padding:14px 15px}
+.casebody .facts b{
+  display:block;font-family:var(--display);font-optical-sizing:auto;
+  font-size:26px;font-weight:600;color:var(--accent);line-height:1.1;
+}
+.casebody .facts span{
+  display:block;margin-top:5px;font-family:var(--label);font-size:10.5px;
+  line-height:1.45;color:var(--ink-3);letter-spacing:.03em;
+}
+
+.casebody pre{max-width:none;overflow-x:auto}
+.casebody pre.cs{
+  margin:0;padding:16px 18px;border-radius:8px;
+  background:#241F1A;color:#D9D2C4;
+  font-family:var(--label);font-size:12.5px;line-height:1.75;
+}
+.casebody pre.cs b{color:#E0A033;font-weight:400}
+.casebody pre.cs s{color:#C4705A;text-decoration:none}
+.casebody pre.cs i{color:#7E8C6A;font-style:normal}
+
+.casebody table.spec{width:100%;border-collapse:collapse;max-width:none;margin:22px 0;font-size:16px}
+.casebody table.spec th{
+  text-align:left;padding:14px 10px 6px;
+  font-family:var(--label);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);border-bottom:1px solid var(--rule);
+}
+.casebody table.spec tr:first-child th{padding-top:0}
+.casebody table.spec td{padding:9px 10px;border-bottom:1px dotted var(--rule);vertical-align:top}
+
+.casebody .figma{
+  width:270px;max-width:100%;background:#2C2C2C;color:#CFCFCF;
+  border:1px solid #1A1A1A;border-radius:6px;overflow:hidden;
+  font-family:var(--label);font-size:11.5px;
+}
+.casebody .figma .fh{
   display:flex;align-items:center;justify-content:space-between;
   padding:9px 11px 7px;color:#E8E8E8;font-size:12px;
 }
-.doc .figma .fh em{font-style:normal;color:#8C8C8C;font-size:13px;letter-spacing:.18em}
-.doc .figma ul{list-style:none;margin:0;padding:0 5px 8px}
-.doc .figma li{
-  display:flex;align-items:center;gap:7px;padding:5px 7px;border-radius:4px;
-  white-space:nowrap;overflow:hidden;
-}
-.doc .figma li.on{background:#3A3A3A;color:#fff}
-.doc .figma li b{flex:1;font-weight:normal;overflow:hidden;text-overflow:ellipsis}
-.doc .figma li u{text-decoration:none;color:#5FBF7F;font-family:var(--mono);font-size:10.5px}
-.doc .figma li.hd{color:#8C8C8C;font-size:10.5px;padding-top:12px}
-.doc .figma hr{border:0;border-top:1px solid #3D3D3D;margin:7px 7px}
+.casebody .figma .fh em{font-style:normal;color:#8C8C8C;letter-spacing:.18em}
+.casebody .figma ul{list-style:none;margin:0;padding:0 5px 10px}
+.casebody .figma li{padding:3px 8px;margin:0}
+.casebody .figma li.hd{color:#8C8C8C;font-size:10.5px;padding-top:12px}
+.casebody .figma li.on{background:#0D99FF;color:#fff;border-radius:3px}
 
-a.xbtn{display:inline-block;text-decoration:none;line-height:24px}
-.xbtn{
-  font:11px/1 var(--ui);color:var(--ink);cursor:pointer;padding:7px 14px;margin:0 6px 6px 0;
-  border:1px solid var(--sh);border-radius:3px;
-  background:linear-gradient(180deg,#FFFFFF,#EDEADF 48%,#DCD7C6);
-  box-shadow:inset 0 1px 0 #fff;
-}
-.xbtn:hover{border-color:var(--blue2)}
-.xbtn:active{background:linear-gradient(180deg,#DCD7C6,#EDEADF);box-shadow:none}
+.casebody .greys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);max-width:none}
+.casebody .greys div{padding:46px 8px 10px;text-align:center}
+.casebody .greys code{background:rgba(255,255,255,.9);font-size:11px;padding:2px 5px}
 
-.win.min{display:none}
-#tasks .t.off{background:linear-gradient(180deg,#3F86E8,#1A58C4);opacity:.85}
-
-.m-only{display:none}
-.status{display:flex;gap:3px;margin-top:4px}
-.status span{
-  flex:1;padding:3px 8px;font-size:10.5px;color:var(--muted);
-  background:var(--face);border:1px solid var(--sh);border-top-color:#fff;
+@media (max-width:760px){
+  .casebody .pair,.casebody .cols{grid-template-columns:minmax(0,1fr)}
+  .casebody .greys{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-.status span:last-child{flex:0 0 auto}
-
-/* ── desktop ──────────────────────────────────────────────────────── */
-#desk{position:absolute;inset:0 0 38px 0;padding:16px}
-.icons{display:grid;grid-template-columns:repeat(auto-fill,104px);gap:6px;align-content:start}
-.ic{width:104px;padding:9px 4px;display:grid;gap:7px;justify-items:center;cursor:pointer;background:none;border:1px dotted transparent}
-.ic:hover{background:rgb(255 255 255/.14);border-color:rgb(255 255 255/.5)}
-.ic.on{background:rgb(91 104 48/.5);border-color:rgb(255 255 255/.75)}
-.ic svg{width:58px;height:58px;filter:drop-shadow(1px 2px 3px rgb(0 0 0/.45))}
-.ic span{color:#fff;font-size:11px;line-height:1.28;word-break:break-word;
-  text-shadow:0 1px 2px rgb(0 0 0/.95), 0 0 6px rgb(0 0 0/.75), 1px 1px 0 rgb(0 0 0/.55), -1px 1px 0 rgb(0 0 0/.55)}
-
-/* ── World clock ──────────────────────────────────────────────────── */
-#clocks{
-  position:absolute;right:16px;top:16px;width:186px;
-  background:var(--frame);border-radius:6px 6px 3px 3px;padding:0 3px 3px;
-  box-shadow:2px 3px 10px rgb(0 0 0/.3);
-}
-#clocks .ch{cursor:move;
-  height:21px;display:flex;align-items:center;padding:0 7px;
-  font:bold 10px/1 var(--ui);letter-spacing:.11em;text-transform:uppercase;
-  color:#fff;text-shadow:1px 1px 1px rgb(0 0 0/.45);
-}
-#clocks ul{
-  list-style:none;margin:0;padding:5px 9px;
-  background:var(--field);border:1px solid var(--sh);
-  box-shadow:inset 1px 1px 0 rgb(0 0 0/.08);
-}
-#clocks li{display:flex;align-items:baseline;gap:7px;padding:4px 0;font-size:11px;color:var(--ink)}
-#clocks li+li{border-top:1px dotted #DED6C2}
-#clocks b{flex:1;font-weight:normal;white-space:nowrap}
-#clocks time{font-variant-numeric:tabular-nums;font-weight:bold}
-#clocks s{text-decoration:none;color:var(--muted);font-size:10px;width:24px;text-align:right}
-#clocks li.me b{font-weight:bold}
-#clocks li.me time{color:var(--clay)}
-@media (max-width:900px){
-  #clocks{position:static;width:auto;max-width:248px;margin:16px 0 0;box-shadow:none}
-}
-/* ── Taskbar sits above the windows ───────────────────────────────── */
-.wbtool{display:flex;align-items:center;gap:6px;padding:5px 7px;background:var(--face);border-bottom:1px solid var(--line);font-size:11px}
-.wbnav{border:1px solid transparent;border-radius:3px;background:none;cursor:pointer;font:11px/1 var(--ui);color:var(--ink);padding:4px 8px}
-.wbnav:hover:not(:disabled){border-color:var(--blue1);background:var(--bluelt)}
-.wbnav:disabled{color:#A4A090;cursor:default}
-.wblbl{color:var(--muted);margin-left:6px}
-.wbaddr{flex:1;min-width:0;padding:4px 8px;background:#fff;border:1px solid var(--sh);font:11px/1.3 var(--ui);color:#2A2520;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wbrow{display:flex;gap:4px;align-items:stretch}
-.wbside{flex:0 0 184px;background:linear-gradient(180deg,#EAF2FD,#D5E4F7);border:1px solid var(--sh);padding:9px;overflow:auto}
-.wbside h4{margin:0 0 8px;font:700 10px/1 var(--ui);letter-spacing:.13em;text-transform:uppercase;color:var(--blue3)}
-.wbside button{display:block;width:100%;text-align:left;border:1px solid transparent;border-radius:3px;background:none;cursor:pointer;padding:7px 8px;margin-bottom:2px;font:11px/1.35 var(--ui);color:#1B3C6E}
-.wbside button:hover{background:rgb(255 255 255/.75);border-color:#A9C6EA}
-.wbside button.on{background:var(--blue2);border-color:var(--blue3);color:#fff;font-weight:700}
-.wbside button s{display:block;text-decoration:none;opacity:.72;font-size:10px;margin-top:2px}
-.wbside button.on s{opacity:.9}
-.wbdocs{flex:1;min-width:0;display:flex}
-.wbrow>.doc{flex:1;min-width:0}
-/* with a side pane the window is narrower, so the centring needs its own sums */
-.win.max .wbrow>.doc,.win.max .wbdocs>.doc{padding-inline:max(36px,calc(50% - 41ch))}
-/* the address row adds a strip, so the document gets that much less */
-.win.max .wbrow>.doc,.win.max .wbdocs>.doc,.win.max .xptasks,.win.max .wbside{max-height:calc(100vh - 196px)}
-.win.max .wbrow>.doc>*,.win.max .wbdocs>.doc>*{max-width:82ch}
-.xptasks{flex:0 0 198px;background:linear-gradient(180deg,#7FA6E8,#A8C4EE);border:1px solid var(--sh);padding:9px;overflow:auto}
-.tk{margin-bottom:9px;border-radius:5px;overflow:hidden;box-shadow:0 1px 2px rgb(0 0 0/.14)}
-.tk h5{margin:0;padding:5px 9px;font:700 10.5px/1.3 var(--ui);color:#15428B;background:linear-gradient(90deg,#F0F5FD,#C9DCF6)}
-.tk .tb2{background:rgb(255 255 255/.86);padding:7px 9px}
-.tk button,.tk a{display:block;width:100%;text-align:left;border:0;background:none;cursor:pointer;padding:3px 0 3px 15px;font:11px/1.4 var(--ui);color:#1B4F9C;text-decoration:none;position:relative}
-.tk button::before,.tk a::before{content:"";position:absolute;left:3px;top:7px;width:6px;height:6px;border-radius:1px;background:var(--blue2)}
-.tk button:hover,.tk a:hover{text-decoration:underline;color:#0B3B82}
-.tk dl{margin:0;font:11px/1.45 var(--ui);color:#2A2520}
-.tk dt{color:var(--muted);font-size:10px}
-.tk dd{margin:0 0 6px}
-@media (max-width:900px){ .xptasks{flex:none} }
-.wbdocs .doc{flex:1;min-width:0}
-@media (max-width:900px){.wbrow{flex-direction:column}.wbside{flex:none}.wblbl,.wbaddr{display:none}}
-
-#boot{
-  position:fixed;inset:0;z-index:99999;background:#000;color:#fff;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
-  font-family:var(--ui);cursor:pointer;
-  opacity:1;transition:opacity .75s ease;
-}
-#boot.out{opacity:0;pointer-events:none}
-#boot.out .mark,#boot.out .nm,#boot.out .rl,#boot.out .bar{
-  opacity:0;transform:translateY(-7px);
-}
-#boot .mark,#boot .nm,#boot .rl,#boot .bar{transition:opacity .4s ease, transform .4s ease}
-#boot.gone{display:none}
-#boot .mark{
-  width:74px;height:74px;display:grid;grid-template-columns:1fr 1fr;gap:5px;
-  transform:rotate(-8deg);margin-bottom:26px;
-}
-#boot .mark i{border-radius:4px;box-shadow:0 2px 10px rgb(0 0 0/.6)}
-#boot .nm{font-size:40px;font-weight:700;letter-spacing:.01em;line-height:1}
-#boot .nm sup{font-size:17px;font-weight:700;color:#E0683C;margin-left:5px;top:-.75em;position:relative}
-#boot .rl{font-size:13px;font-style:italic;opacity:.78;margin-top:9px;letter-spacing:.04em}
-#boot .bar{
-  width:178px;height:17px;margin-top:34px;border:2px solid #C8CCD4;border-radius:9px;
-  overflow:hidden;position:relative;background:#000;
-}
-#boot .bar i{
-  position:absolute;top:2px;left:0;width:46px;height:9px;border-radius:3px;
-  background:repeating-linear-gradient(90deg,#3C78E0 0 12px,transparent 12px 16px);
-  animation:bootslide 2s linear infinite;
-}
-@keyframes bootslide{from{left:-50px}to{left:178px}}
-#boot .hint{position:absolute;left:28px;bottom:26px;font-size:11px;opacity:.6;line-height:1.5}
-#boot .foot{position:absolute;right:28px;bottom:26px;font-size:12px;font-weight:700;opacity:.8}
-@media (prefers-reduced-motion:reduce){
-  #boot .bar i{animation:none;left:60px}
-  #boot,#boot .mark,#boot .nm,#boot .rl,#boot .bar{transition:none}
-}
-
-/* the user tile, the way XP names a person */
-#hero{
-  position:absolute;left:30px;top:46%;transform:translateY(-50%);
-  display:flex;align-items:center;gap:15px;cursor:pointer;
-  padding:13px 22px 13px 14px;border-radius:5px;
-  background:rgb(10 24 48/.32);border:1px solid rgb(255 255 255/.26);
-  box-shadow:0 3px 14px rgb(0 0 0/.3);
-  transition:background .12s, border-color .12s;
-}
-#hero:hover,#hero:focus-visible{
-  background:rgb(20 58 120/.52);border-color:rgb(255 255 255/.62);outline:none;
-}
-#hero .mark{
-  flex:none;width:56px;height:56px;display:grid;grid-template-columns:1fr 1fr;gap:4px;
-  padding:5px;background:#fff;border:1px solid rgb(0 0 0/.3);border-radius:3px;
-  box-shadow:0 1px 4px rgb(0 0 0/.35);
-}
-#hero .mark i{border-radius:2px}
-#hero h1{
-  margin:0;font:700 clamp(21px,2.3vw,30px)/1.1 var(--ui);
-  letter-spacing:.01em;color:#fff;text-shadow:0 2px 6px rgb(0 0 0/.55);
-}
-#hero p{margin:5px 0 0;font:12px/1.45 var(--ui);color:#EAF1FB;text-shadow:0 1px 4px rgb(0 0 0/.6)}
-#hero p s{display:block;text-decoration:none;opacity:.8;font-size:11px;margin-top:2px}
-
-#bar{z-index:9000}
-
-/* ── Start menu ───────────────────────────────────────────────────── */
-#smenu{
-  position:absolute;left:0;bottom:38px;width:250px;z-index:9100;display:none;
-  background:var(--face);border:1px solid var(--dk);border-bottom:0;
-  border-radius:7px 7px 0 0;box-shadow:3px -3px 14px rgb(0 0 0/.38);overflow:hidden;
-}
-#smenu.on{display:block}
-#smenu .hd{
-  padding:10px 13px;color:#fff;
-  background:linear-gradient(180deg,#4396F2 0,#0C5BD6 58%,#0A4CB0 100%);
-  text-shadow:1px 1px 1px rgb(0 0 0/.4);
-  box-shadow:inset 0 1px 0 rgb(255 255 255/.4);
-}
-#smenu .hd b{display:block;font-size:13px;letter-spacing:.01em}
-#smenu .hd span{font-size:10px;opacity:.88}
-#smenu ul{list-style:none;margin:0;padding:5px 0;background:var(--field)}
-#smenu button{
-  display:block;width:100%;text-align:left;border:0;background:none;cursor:pointer;
-  font:11px/1.35 var(--ui);color:var(--ink);padding:7px 13px;
-}
-#smenu button:hover{background:var(--blue3);color:#fff}
-#smenu button em{display:block;font-style:normal;color:var(--muted);font-size:10px;margin-top:1px}
-#smenu button:hover em{color:#E8ECD8}
-#smenu hr{border:0;border-top:1px solid var(--line);margin:4px 11px}
-#start.on{filter:brightness(.88)}
-
-/* ── Sediment ─────────────────────────────────────────────────────── */
-.sdrop{
-  border:2px dashed var(--sh);background:rgb(255 255 255/.55);
-  padding:22px 18px;text-align:center;font-family:var(--ui);
-}
-.sdrop.over{border-color:var(--blue2);background:#EDF4FD}
-.sdrop p{margin:0 0 10px}
-.sdrop .sm{font-size:10px;line-height:1.55;color:var(--muted)}
-.starea{
-  width:100%;height:150px;margin-top:12px;box-sizing:border-box;
-  font:12px/1.55 var(--mono);color:var(--ink);
-  background:var(--field);border:1px solid var(--sh);padding:9px 10px;resize:vertical;
-}
-.sh{
-  font:bold 10px/1 var(--ui);letter-spacing:.13em;text-transform:uppercase;
-  color:var(--clay);margin:22px 0 8px;
-}
-.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line)}
-.sgrid div{background:var(--field);padding:10px 12px}
-.sgrid b{display:block;font:bold 19px/1 var(--ui);color:var(--ochre)}
-.sgrid span{display:block;margin-top:4px;font:10px/1.35 var(--ui);color:var(--muted)}
-.scap{font:10px/1.65 var(--ui);color:var(--muted);margin:9px 0 0;max-width:none}
-.scap code{font-size:10px;background:#F2EEE2;padding:1px 3px}
-.spairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
-.spair{display:flex;align-items:center;border:1px solid var(--sh);background:var(--field);overflow:hidden}
-.spair>span{width:28px;height:28px;flex:none}
-.spair code{flex:1;min-width:0;font:10.5px/1 var(--mono);padding-left:8px;background:none}
-.spair i{font:10px/1 var(--ui);font-style:normal;color:var(--muted);padding:0 8px;white-space:nowrap}
-.sline{font:10px/1.6 var(--ui);color:var(--muted);margin:0 0 4px}
-.sact{margin:10px 0 0}
-.ssrc{border:1px solid var(--sh);background:var(--field);margin-top:4px}
-.ssrc-h{
-  display:flex;align-items:center;gap:12px;flex-wrap:nowrap;
-  padding:10px 12px;background:#F1EFE5;font-family:var(--ui);
-}
-.ssrc-t{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px}
-.ssrc-t b{
-  font-size:12px;color:var(--ink);
-  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-}
-.ssrc-t span{flex:none;font-size:10px;color:var(--muted);white-space:nowrap}
-.ssrc-b{flex:none;display:flex;gap:7px;white-space:nowrap}
-.sskip{margin:0;padding:8px 12px;font:10px/1.55 var(--ui);color:var(--muted);
-  border-top:1px solid var(--line)}
-.sfl{border-top:1px solid var(--line)}
-.sskip code{font-size:10px;background:#F2EEE2;padding:1px 3px}
-.sfl{list-style:none;margin:0;padding:4px 0;max-height:190px;overflow:auto}
-.sfl li{display:flex;gap:10px;padding:3px 12px;align-items:baseline}
-.sfl li:nth-child(odd){background:#FAF8F1}
-.sfl code{flex:1;min-width:0;font:10.5px/1.5 var(--mono);background:none;
-  word-break:break-all;color:var(--ink)}
-.sfl i{font:10px/1.5 var(--ui);font-style:normal;color:var(--muted);white-space:nowrap}
-
-/* ── Recycle bin ──────────────────────────────────────────────────── */
-table.spec.bin td:first-child{
-  width:15rem;font-family:var(--mono);font-size:11.5px;color:var(--ink);
-}
-
-/* ── Drop-down menus ──────────────────────────────────────────────── */
-.menu span{cursor:default;position:relative}
-.menu span.op{background:var(--blue3);color:#fff}
-.drop{
-  position:absolute;min-width:168px;z-index:9999;
-  background:var(--face);border:1px solid var(--dk);
-  box-shadow:2px 2px 0 rgb(0 0 0/.22);padding:2px;
-  font:11px/1 var(--ui);color:var(--ink);
-}
-.drop button{
-  display:block;width:100%;text-align:left;border:0;background:none;
-  font:11px/1 var(--ui);color:inherit;padding:5px 9px;cursor:pointer;
-}
-.drop button:hover{background:var(--blue3);color:#fff}
-.drop button[disabled]{color:var(--sh);cursor:default}
-.drop button[disabled]:hover{background:none;color:var(--sh)}
-.drop hr{border:0;border-top:1px solid var(--line);margin:3px 2px}
-
-/* ── Print and save as PDF ────────────────────────────────────────── */
-@page{margin:16mm 18mm}
-@media print{
-  html,body{background:#fff !important;height:auto !important;overflow:visible !important}
-  body{image-rendering:auto}
-  #bar,.drop{display:none !important}
-  #desk{position:static !important;inset:auto !important;padding:0 !important}
-  .icons,#clocks{display:none !important}
-  .win{display:none !important}
-  .win.printing{
-    display:block !important;position:static !important;
-    width:auto !important;max-width:none !important;
-    background:none !important;border:0 !important;border-radius:0 !important;
-    box-shadow:none !important;padding:0 !important;
+@media (max-width:760px){
+  /* measured at 390px: the label sizes read small on a phone, so they come up,
+     and the side gutter goes from 16 to 20 */
+  .shell,.stage-sticky,.casebody,.casetop .inner{
+    padding-left:max(20px, env(safe-area-inset-left, 0px));
+    padding-right:max(20px, env(safe-area-inset-right, 0px));
   }
-  .win.printing .tb,.win.printing .menu,.win.printing .status{display:none !important}
-  .win.printing .body{padding:0 !important}
-  .win.printing .doc{
-    max-height:none !important;overflow:visible !important;
-    border:0 !important;background:#fff !important;padding:0 !important;
-    font-size:11.5pt;line-height:1.55;
+  .lede{font-size:clamp(34px,8.6vw,58px);line-height:1.17}
+  .intro-body{font-size:19px}
+  .greet{font-size:22px}
+  .pills li{font-size:12.5px;padding:7px 14px}
+  .case h3{font-size:23px}
+  .eyebrow,.cap,.case .figures,.case .more,
+  .casebody figcaption,.casebody h4,.strip figcaption{font-size:12.5px}
+  .exp .yr,.roles .ry{font-size:12.5px}
+  .exp .what span{font-size:16px}
+  .casebody p,.casebody li{font-size:18px}
+  .casebody h2{font-size:22px}
+  .rail nav a{font-size:13px;letter-spacing:.04em}
+  /* the bar scrolls sideways, so the last item fades instead of being chopped */
+  .rail nav{
+    -webkit-mask-image:linear-gradient(to right,#000 86%,transparent 100%);
+    mask-image:linear-gradient(to right,#000 86%,transparent 100%);
   }
-  .win.printing .doc>*{max-width:none !important}
-  .win.printing .doc p,.win.printing .doc blockquote,
-  .win.printing .doc h1,.win.printing .doc h2{max-width:34em}
-  .win.printing .doc figcaption{max-width:40em}
-  .win.printing .doc h2{break-after:avoid}
-  .win.printing .doc figure,.win.printing .doc blockquote{break-inside:avoid}
+  /* the metadata line ran to three lines on a phone */
+  .case .kicker{font-size:11.5px;letter-spacing:.03em;line-height:1.45;gap:6px}
+  .eyebrow{letter-spacing:.1em}
 }
-
-/* ── taskbar ──────────────────────────────────────────────────────── */
-#bar{
-  position:absolute;left:0;right:0;bottom:0;height:38px;display:flex;align-items:center;gap:7px;
-  padding:0 7px 0 0;
-  background:linear-gradient(180deg,#4B9BF5 0,#1C64DD 9%,#0E51C2 88%,#3B86E8 100%);
-  box-shadow:inset 0 1px 0 rgb(255 255 255/.45);
+/* ---------- earlier work: thumbnail that opens full size ---------- */
+.strip .shot-img{
+  width:100%;aspect-ratio:4/3;display:block;
+  object-fit:cover;object-position:center top;
+  border:1px solid var(--rule);border-radius:8px;background:var(--paper-2);
+  cursor:zoom-in;transition:transform .35s ease;
 }
-#start{
-  display:flex;align-items:center;gap:7px;height:32px;padding:0 20px 0 11px;margin:3px 0 3px 0;
-  border:0;border-radius:0 11px 11px 0;cursor:pointer;
-  font:italic bold 14px/1 var(--ui);color:#fff;text-shadow:1px 1px 2px rgb(0 0 0/.5);
-  background:linear-gradient(180deg,#7CC054 0,#4A9B2E 46%,#357D1F 100%);
-  box-shadow:inset 0 1px 0 rgb(255 255 255/.45);
+.strip figure:hover .shot-img{transform:scale(1.02)}
+
+.lightbox{
+  position:fixed;inset:0;z-index:100;
+  background:rgba(26,25,21,.93);
+  overflow:auto;-webkit-overflow-scrolling:touch;
+  padding:30px max(16px, env(safe-area-inset-left, 0px)) 60px;
 }
-#start i{width:17px;height:17px;border-radius:3px;font-style:normal;background:conic-gradient(var(--ochre) 0 25%,var(--moss) 0 50%,var(--clay) 0 75%,#4E93D6 0)}
-#tasks{flex:1;display:flex;gap:4px;overflow:hidden}
-#tasks .t{
-  max-width:180px;height:26px;padding:0 11px;border:0;border-radius:3px;cursor:pointer;
-  font:11px/1 var(--ui);color:#fff;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  background:linear-gradient(180deg,#5AA1F2,#2167D6);box-shadow:inset 0 1px 0 rgb(255 255 255/.35);
+.lightbox img{
+  display:block;width:min(880px,100%);margin:0 auto;
+  border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5);
 }
-#clock{padding:0 12px;font-size:11px;color:#fff;font-variant-numeric:tabular-nums;text-shadow:1px 1px 1px rgb(0 0 0/.4)}
-
-/* ── Phone: the desktop is home, one window at a time ─────────────── */
-@media (max-width:900px){
-  /* whole scene above the taskbar, so nothing is cropped */
-  body{overflow:hidden;height:100%}
-
-  /* home screen */
-  #desk{position:absolute;inset:0 0 38px 0;padding:12px;overflow:hidden}
-  .icons{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:2px}
-  .ic{width:auto;padding:9px 2px;min-height:44px}      /* 44px: a thumb */
-  .ic svg{width:34px;height:34px}
-  .ic span{font-size:12px}
-  #clocks{position:absolute;left:auto;top:auto;right:12px;bottom:12px;
-          width:auto;max-width:248px;margin:0;box-shadow:2px 3px 10px rgb(0 0 0/.3)}
-
-  #bar{position:fixed;z-index:9000}
-
-  /* one window at a time */
-  .win{
-    position:fixed!important;inset:0 0 38px 0!important;
-    width:auto!important;margin:0;padding:0;
-    border-radius:0;box-shadow:none;overflow:auto;z-index:8000!important;
-  }
-  .win.min{display:none!important}
-  .tb{position:sticky;top:0;z-index:2;height:44px;border-radius:0;cursor:default;padding:0 6px 0 12px}
-  .tb b{font-size:14px}
-  .tb button{display:none}
-  .tb button.x{display:block;width:44px;height:34px;font-size:15px}   /* back */
-  .menu{position:sticky;top:44px;z-index:2}
-  .body{padding:0}
-  .doc{max-height:none;overflow:visible;border:0;padding:20px 16px 40px;font-size:16px}
-  .doc .pair,.doc .cols,.sgrid,.spairs{grid-template-columns:1fr}
-  .doc pre.cs{overflow-x:auto}
-
-  /* the bin reserves 15rem for the filename; stack instead */
-  table.spec.bin tr{display:block;padding:10px 0;border-bottom:1px dotted var(--line)}
-  table.spec.bin tr:last-child{border-bottom:0}
-  table.spec.bin td{display:block;width:auto;border:0;padding:0}
-  table.spec.bin td:first-child{margin-bottom:5px}
-
-  /* four columns do not fit a phone: label each number and stack */
-  table.spec.cmp tr.hd{display:none}
-  table.spec.cmp tr{display:block;padding:10px 0;border-bottom:1px dotted var(--line)}
-  table.spec.cmp tr:last-child{border-bottom:0}
-  table.spec.cmp td{display:flex;gap:10px;width:auto;border:0;padding:1px 0}
-  table.spec.cmp td::before{content:attr(data-l);color:var(--muted);flex:0 0 10rem}
-  table.spec.cmp td:first-child{display:block;margin-bottom:6px}
-  .ssrc-h{flex-wrap:wrap}
-  .ssrc-b{width:100%}
-  .d-only{display:none}
-  .m-only{display:inline}
-  p.m-only{display:block !important}
-  p.d-only{display:none !important}
+.lightbox .lb-cap{
+  width:min(880px,100%);margin:14px auto 0;
+  font-family:var(--label);font-size:12px;letter-spacing:.05em;
+  color:rgba(243,240,231,.72);
 }
-
-/* ── Aspect ratio, not width, picks the wallpaper ─────────────────── */
-
-/* narrower than the 1.6:1 scene: show it whole, not cropped */
-@media (max-aspect-ratio:31/20){
-  body{background:var(--desk)}
+.lb-close{
+  position:fixed;top:12px;right:14px;z-index:2;
+  width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(243,240,231,.35);background:rgba(26,25,21,.6);
+  color:#F3F0E7;font-size:21px;line-height:1;cursor:pointer;
 }
-
-/* phone shape: the 320x700 portrait canvas */
-@media (max-aspect-ratio:5/8){
-  body{background:var(--desk)}
-  #hero{position:static;transform:none;margin:28px 0 0;align-self:start}
-}
+.lb-close:hover{background:rgba(243,240,231,.16)}
 </style>
-</head>
-<body>
 
+<div id="home">
+<section class="stage" id="stage">
+  <div class="stage-sticky">
 
-<div id="desk">
-  <div id="clocks">
-    <div class="ch">World clock</div>
-    <ul>
-      <li class="me"><b>Buenos Aires</b><time data-tz="America/Argentina/Buenos_Aires">--:--</time><s></s></li>
-      <li><b>Madrid</b><time data-tz="Europe/Madrid">--:--</time><s></s></li>
-      <li><b>London</b><time data-tz="Europe/London">--:--</time><s></s></li>
-      <li><b>San Francisco</b><time data-tz="America/Los_Angeles">--:--</time><s></s></li>
-    </ul>
-  </div>
-  <div class="icons">
-    <button class="ic" data-win="wb">
-      <svg viewBox="0 0 40 40"><path d="M2 9h13l4 4h19v22H2z" fill="#C9962F" stroke="#7A5A14" stroke-width="1.3"/><path d="M2 15h36v20H2z" fill="url(#gcs)" stroke="#7A5A14" stroke-width="1.3"/><defs><linearGradient id="gcs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2D684"/><stop offset="1" stop-color="#D9AB3C"/></linearGradient></defs></svg>
-      <span>Case studies</span></button>
-    <button class="ic" data-win="w4">
-      <svg viewBox="0 0 40 40"><defs><linearGradient id="sedg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F7FB"/><stop offset="1" stop-color="#C3CEDC"/></linearGradient></defs><rect x="3" y="3" width="34" height="34" rx="6" fill="url(#sedg)" stroke="#51607A" stroke-width="1.4"/><rect x="4.4" y="4.4" width="31.2" height="31.2" rx="5" fill="none" stroke="#FFFFFF" stroke-width="1" opacity=".75"/><rect x="9" y="10" width="10" height="8" rx="1.2" fill="#B8761B"/><rect x="21" y="10" width="10" height="8" rx="1.2" fill="#A8472B"/><rect x="9" y="21" width="10" height="8" rx="1.2" fill="#55683C"/><rect x="21" y="21" width="10" height="8" rx="1.2" fill="#585675"/></svg>
-      <span>Sediment</span></button>
-    <button class="ic" data-win="w5">
-      <svg viewBox="0 0 40 40"><path d="M8 2h16l8 8v28H8z" fill="#FFFDF8" stroke="#3A3631" stroke-width="1.3"/><path d="M24 2v8h8" fill="none" stroke="#3A3631" stroke-width="1.3"/><path d="M13 16h14M13 21h14M13 26h9" stroke="#9E9A8C" stroke-width="1.3"/></svg>
-      <span>readme.txt</span></button>
-    <button class="ic" data-win="w7">
-      <svg viewBox="0 0 40 40"><rect x="3" y="6" width="34" height="28" rx="2.5" fill="#FFFDF8" stroke="#3A3631" stroke-width="1.3"/><path d="M3 8.5a2.5 2.5 0 0 1 2.5-2.5h29A2.5 2.5 0 0 1 37 8.5V13H3z" fill="#1C6FD8"/><rect x="31.3" y="8.3" width="3.4" height="3.4" rx="1" fill="#FFFFFF" opacity=".85"/><path d="M7 18h6l1.6 1.8h9.4V28H7z" fill="#C9962F" stroke="#7A5A14" stroke-width="1.1"/><path d="M7 20.6h17V28H7z" fill="#E6C669" stroke="#7A5A14" stroke-width="1.1"/><circle cx="29" cy="24.5" r="4.3" fill="none" stroke="#51607A" stroke-width="1.7"/><path d="M32.2 27.7l3.1 3.1" stroke="#51607A" stroke-width="2.1" stroke-linecap="round"/></svg>
-      <span>About me</span></button>
-    <button class="ic" data-win="w6">
-      <svg viewBox="0 0 40 40"><defs><linearGradient id="pdfp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8E6DC"/></linearGradient><linearGradient id="pdfb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4503A"/><stop offset="1" stop-color="#A8301C"/></linearGradient></defs><path d="M7 2.5h17.5L33 11v26.5H7z" fill="url(#pdfp)" stroke="#6E6A5E" stroke-width="1.2" stroke-linejoin="round"/><path d="M24.5 2.5V11H33z" fill="#CFCBBD" stroke="#6E6A5E" stroke-width="1.2" stroke-linejoin="round"/><rect x="11" y="15" width="13" height="1.5" rx=".7" fill="#BDB9AC"/><rect x="11" y="18.5" width="17" height="1.5" rx=".7" fill="#BDB9AC"/><rect x="3" y="24" width="25" height="12" rx="2" fill="url(#pdfb)" stroke="#8A2414" stroke-width="1"/><text x="15.5" y="33.2" font-size="9.2" font-family="Tahoma,Verdana,sans-serif" font-weight="bold" text-anchor="middle" fill="#FFFFFF" letter-spacing=".4">PDF</text></svg>
-      <span>CV.pdf</span></button>
-    <button class="ic" data-win="wr">
-      <svg viewBox="0 0 40 40"><path d="M15 7h10l1.5 4h-13z" fill="#AEB8C2" stroke="#5F6B77" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 11h22l-2.5 24h-17z" fill="#C7D0D9" stroke="#5F6B77" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 11h22l-.6 5H9.6z" fill="#E6ECF2" stroke="#5F6B77" stroke-width="1.3" stroke-linejoin="round"/><path d="M20 19l4.2 7.4h-8.4z" fill="none" stroke="#4E9A4E" stroke-width="2.4" stroke-linejoin="round"/></svg>
-      <span>Recycle Bin</span></button>
-  </div>
-
-  <div id="boot">
-    <div class="mark"><i style="background:#4E93D6"></i><i style="background:#B8761B"></i><i style="background:#A8472B"></i><i style="background:#55683C"></i></div>
-    <div class="nm">Carmela Farias<sup>portfolio</sup></div>
-    <div class="rl">Product Designer &middot; Design Engineer</div>
-    <div class="bar"><i></i></div>
-    <p class="hint">Click anywhere to skip</p>
-    <p class="foot">By hand. No framework. One file.</p>
-  </div>
-
-  <div id="hero" role="button" tabindex="0" title="About me">
-    <span class="mark"><i style="background:#4E93D6"></i><i style="background:#B8761B"></i><i style="background:#A8472B"></i><i style="background:#55683C"></i></span>
-    <span>
+    <div class="layer layer-name">
       <h1>Carmela Farias</h1>
-      <p>Product Designer &middot; Design Engineer<s>Buenos Aires &middot; GMT&minus;3</s></p>
-    </span>
+      <p class="cover-roles">Product Designer &nbsp;·&nbsp; Design Engineer</p>
+    </div>
+
+    <div class="layer layer-bio" id="intro">
+      <p class="greet step" data-step="1">Hi, I'm Carmela.</p>
+      <h2 class="lede step" data-step="2">I design data-heavy B2B products, and I write the front-end <em>myself</em>.</h2>
+      <p class="intro-body step" data-step="3">I've spent the last six years on inventory and traceability tools, CRMs, and apps that move money. They're the kind of screen somebody has open all day at work. I design them, I build the interface in CSS, and I look after the design system underneath. It lives in the code, not only in Figma.</p>
+      <ul class="pills step" data-step="4">
+        <li>Product design</li>
+        <li>B2B SaaS</li>
+        <li>Design systems</li>
+        <li>Data-dense UI</li>
+        <li>Front-end, CSS</li>
+        <li>Research</li>
+      </ul>
+    </div>
+
+    <a class="cue" href="#work" aria-label="Scroll down">
+      <span>Scroll</span>
+      <span class="ring" aria-hidden="true">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 2.5v11"></path><path d="M3.4 9.2 8 13.8l4.6-4.6"></path>
+        </svg>
+      </span>
+    </a>
+
   </div>
+</section>
 
-  <!-- ── case studies browser ──────────────────────────────────── -->
-  <section class="win" id="wb" style="left:110px;top:56px;width:940px">
-    <div class="tb"><b>Case studies — Carmela Farias</b><button>–</button><button class="mx">□</button><button class="x">✕</button></div>
-    <div class="menu"><span><u>F</u>ile</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
-    <div class="wbtool">
-      <button class="wbnav" id="wbback" disabled>&#9668; Back</button>
-      <button class="wbnav" id="wbfwd" disabled>Forward &#9658;</button>
-      <span class="wblbl">Address</span>
-      <span class="wbaddr" id="wbaddr">carmelafarias.site/case-studies/</span>
-    </div>
-    <div class="body">
-      <div class="wbrow">
-        <nav class="wbside" id="wbside"><h4>Case studies</h4></nav>
-        <div class="wbdocs" id="wbdocs"></div>
+<div class="stage-gap" aria-hidden="true"></div>
+
+<div class="shell">
+
+  <aside class="rail">
+    <div class="avatar"><img src="assets/carmela.png" alt="Illustrated portrait of Carmela Farias."></div>
+    <h1>Carmela<br>Farias</h1>
+    <p class="role">Product designer<br>Design engineer</p>
+
+    <nav aria-label="Sections">
+      <ol>
+        <li><a href="#work"><span class="n">01</span><span>Selected work</span></a></li>
+        <li><a href="#about"><span class="n">02</span><span>About</span></a></li>
+        <li><a href="#experience"><span class="n">03</span><span>Experience</span></a></li>
+        <li><a href="#earlier"><span class="n">04</span><span>Earlier web work</span></a></li>
+        <li><a href="#contact"><span class="n">05</span><span>Contact</span></a></li>
+      </ol>
+    </nav>
+
+    <div class="spacer"></div>
+
+    <div class="meta">
+      Buenos Aires, Argentina<br>
+      Remote, UTC&minus;3
+      <div class="links">
+        <a href="mailto:carmelafarias@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/carmela-farias/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="assets/carmela-farias-cv.pdf" target="_blank" rel="noopener">CV</a>
+        <a href="https://github.com/carmela-farias" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
-    <div class="status"><span id="wbstatus">Done</span><span>carmelafarias.site</span></div>
-  </section>
+  </aside>
 
-  <!-- ── readme ─────────────────────────────────────────────────── -->
-  <section class="win open" id="w5" style="left:300px;top:46px;width:520px">
-    <div class="tb"><b>readme.txt</b><button>–</button><button class="mx">□</button><button class="x">✕</button></div>
-    <div class="menu"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>H</u>elp</span></div>
-    <div class="body">
-      <div class="doc">
-        <p class="eyebrow">readme.txt</p>
-        <h1>Everything on this desktop opens</h1>
+  <main>
 
-        <p>I&rsquo;m Carmela. I design B2B software and write the front-end that ships it.
-          This portfolio is built the same way &mdash; by hand, no framework, one file.</p>
+    <section id="work">
+      <p class="eyebrow">Selected work</p>
 
-        <p class="d-only"><b>Click a folder</b> to read a case study. Windows drag, maximise
-          and minimise, the icons stay where you drop them, and <em>File &rsaquo; Save as PDF</em>
-          turns any case study into a document you can keep.</p>
-        <p class="m-only" style="display:none"><b>Tap a folder</b> to read a case study. The
-          <b>&#10005;</b> up there closes it and puts you back on the desktop.</p>
+      <a class="case" href="#caso-plugins">
+        <div class="idx">01</div>
+        <div class="body">
+          <p class="kicker"><span class="dot" style="background:var(--c1)"></span> 2025 · Orca Scan · Design, and the first code I shipped</p>
+          <h3>The first time I shipped code instead of a file</h3>
+          <p class="hook">Two plugins that put Orca Scan inside Figma and inside Canva. I designed them both, and building the first one is how I learned to ship code.</p>
+          <ul class="figures">
+            <li><b>8,000</b> users on Canva</li>
+            <li><b>971</b> on Figma</li>
+            <li><b>7 weeks</b> for the second build</li>
+          </ul>
+          <span class="shot"><img src="assets/covers/01-plugins-b.png" alt="The Orca Scan plugin panel open in Figma, with the QR code it generated placed on the canvas beside it."></span>
+          <span class="more">Read the case study &rarr;</span>
+        </div>
+      </a>
 
-        <table class="spec sm idx">
-          <tr><td><b>01 &middot; 02 &middot; 03 &middot; 04</b></td>
-              <td>Four case studies. Two from Orca Scan, one from the jewellery workshop I run
-                with a friend, one from an agency project in Central America.</td></tr>
-          <tr><td><b>Sediment</b></td>
-              <td>Not a screenshot &mdash; a working tool. Drop a stylesheet on it and it counts
-                how much disorder has piled up in it. Runs in your browser; nothing is uploaded.</td></tr>
-          <tr><td><b>About me</b></td>
-              <td>The longer version, and the CV.</td></tr>
-          <tr><td><b>Recycle Bin</b></td>
-              <td>Things I built and then deleted, with the reason.</td></tr>
-        </table>
+      <a class="case" href="#caso-design-system">
+        <div class="idx">02</div>
+        <div class="body">
+          <p class="kicker"><span class="dot" style="background:var(--c2)"></span> 2023 &mdash; now · Orca Scan · Design system, in Figma and in the code</p>
+          <h3>Making the design system and the code agree</h3>
+          <p class="hook">A design system that lives in the codebase, not only in Figma. I maintain it, and I make sure the team actually uses it.</p>
+          <ul class="figures">
+            <li><b>103</b> tokens</li>
+            <li><b>2,081</b> uses</li>
+            <li><b>80</b> files maintained</li>
+          </ul>
+          <span class="shot"><img src="assets/covers/02-design-system.png" alt="A reconstruction of the token sheet, beside the output of a tool that flags raw values left in the CSS."></span>
+          <span class="cap"><b>Reconstruction.</b> The design system itself is under NDA. The structure and the logic here are faithful to the real one. The variable names and the values are not.</span>
+          <span class="more">Read the case study &rarr;</span>
+        </div>
+      </a>
 
-        <p style="margin-top:18px">
-          <button class="xbtn" data-open="w7">About me</button>
-          <button class="xbtn" data-open="wb">Read a case study</button>
-          <button class="xbtn" data-open="wc">Contact</button>
-        </p>
+      <a class="case" href="#caso-remittance">
+        <div class="idx">03</div>
+        <div class="body">
+          <p class="kicker"><span class="dot" style="background:var(--c3)"></span> 2022 &mdash; 2023 · Central American fintech, through an agency · QA lead, then design</p>
+          <h3>I was hired to test it. I ended up designing it.</h3>
+          <p class="hook">A crypto remittance app for people sending money home to Guatemala, often without a bank account anywhere in the chain. It had already launched, and it was losing people.</p>
+          <span class="shot"><img src="assets/covers/04-remittance.png" alt="The remittance app: the balance screen showing quetzales with the dollar and bitcoin equivalent, beside the screen where you choose which currency to withdraw."></span>
+          <span class="more">Read the case study &rarr;</span>
+        </div>
+      </a>
+
+      <a class="case" href="#caso-charco">
+        <div class="idx">04</div>
+        <div class="body">
+          <p class="kicker"><span class="dot" style="background:var(--c4)"></span> 2025 &mdash; now · Charco · Research, design and front-end</p>
+          <h3>Replacing the spreadsheet that ran our jewellery brand</h3>
+          <p class="hook">Charco is a jewellery brand I run with a friend from industrial design school. For six months the whole thing lived in one Excel file that only I could read.</p>
+          <span class="shot"><img src="assets/covers/03-charco.png" alt="The orders view of the Charco tool: each order as a card with a photo of the piece, the material, who it is for and when it is due."></span>
+          <span class="more">Read the case study &rarr;</span>
+        </div>
+      </a>
+    </section>
+
+    <section id="about" class="about">
+      <p class="eyebrow">About</p>
+      <p>I studied industrial design and ended up designing software, which turned out to be the same job with a different material.</p>
+      <p>I design the screens and then I write the CSS that ships them. That's the part I like. It means the thing I drew ends up on screen the way I drew it, and when it doesn't, I can go in and fix it myself.</p>
+      <p>I read code well enough to follow what the engineers are discussing and to ask when I lose the thread. Then I take the same problem back to design in words that work there. Moving between those two conversations is a good part of what I do.</p>
+      <p>I spent three years as a digital nomad before coming back to Argentina, which I did on purpose. I like slow Sundays, my friends close by, and a house that's mine to decorate. I still travel every chance I get, and I always come back.</p>
+      <p>This site is written by hand, one file, no framework. There is also <a href="xp/">a version of it built as a Windows XP desktop</a>, which is where I put the front-end I wanted to try.</p>
+    </section>
+
+    <section id="experience">
+      <p class="eyebrow">Experience</p>
+      <table class="exp">
+        <tbody>
+          <tr>
+            <td class="yr">Jun 2023 &mdash; now</td>
+            <td class="what"><strong>Orca Scan</strong>
+              <ol class="roles">
+                <li><span class="r">UX Developer</span><span class="ry">Jun 2025 &mdash; now</span></li>
+                <li><span class="r">UX Designer</span><span class="ry">Jun 2023 &mdash; Jun 2025</span></li>
+              </ol>
+              <span>Design system, product design and the CSS that ships it. Remote.</span></td>
+          </tr>
+          <tr>
+            <td class="yr">Feb 2022 &mdash; Jun 2023</td>
+            <td class="what"><strong>Singular Agency</strong>
+              <ol class="roles">
+                <li><span class="r">Product Designer</span><span class="ry">Jan 2023 &mdash; Jun 2023</span></li>
+                <li><span class="r">QA Lead</span><span class="ry">Oct 2022 &mdash; Jan 2023</span></li>
+              </ol>
+              <span>Joined on manual QA. A client asked me to take over the design on their project, so I did both for a while. Remote.</span></td>
+          </tr>
+          <tr>
+            <td class="yr">Jul &mdash; Dec 2022</td>
+            <td class="what"><strong>Design Thinking Instructor, Digital House</strong><span>130+ students. Built the course content. Remote.</span></td>
+          </tr>
+          <tr>
+            <td class="yr">Jan 2019 &mdash; Dec 2022</td>
+            <td class="what"><strong>Product Designer, freelance</strong><span>My own clients, mostly sales landing pages, in Spanish.</span></td>
+          </tr>
+          <tr>
+            <td class="yr">2017 &mdash; 2023</td>
+            <td class="what"><strong>Design and digital communications, public institutions</strong><span>Before product design, six years in digital communication. Websites, social media and graphics for public programmes and institutions, and from 2019 I led the digital communication team for the mayor of Paraná, a provincial capital in Argentina.</span></td>
+          </tr>
+          <tr>
+            <td class="yr">2013 &mdash; 2020</td>
+            <td class="what"><strong>B.Des Industrial Design</strong><span>Universidad Nacional del Litoral, Santa Fe, Argentina.</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="earlier">
+      <p class="eyebrow">Earlier web work</p>
+      <p style="color:var(--ink-2);margin:0 0 28px">Alongside that, I ran my own clients, mostly in Spanish, mostly owners who had never commissioned a website before. That is where I learned to ask what the business needed instead of building what the client asked for.</p>
+      <div class="strip">
+        <figure>
+          <img class="shot-img" src="assets/earlier/juan-manuel-bilat.jpg" loading="lazy"
+               alt="The Juan Manuel Bilat home page: the musician playing, over a dark layout with his story and his tour below."
+               data-cap="Juan Manuel Bilat &middot; home page">
+          <figcaption>Juan Manuel Bilat <span>Bio and portfolio &middot; musician</span></figcaption>
+        </figure>
+        <figure>
+          <img class="shot-img" src="assets/earlier/viviendas-sion.jpg" loading="lazy"
+               alt="The Viviendas Sion home page: a prefabricated house over the headline, the three services, and the featured models below."
+               data-cap="Viviendas Sion &middot; home page">
+          <figcaption>Viviendas Sion <span>Marketing site &middot; prefabricated housing</span></figcaption>
+        </figure>
+        <figure>
+          <img class="shot-img" src="assets/earlier/dolcentina.jpg" loading="lazy"
+               alt="The Dolcentina home page: the shop header, the brands it carries, and the product grid below."
+               data-cap="Dolcentina &middot; home page">
+          <figcaption>Dolcentina <span>Ecommerce &middot; Argentine food in Italy</span></figcaption>
+        </figure>
+        <figure>
+          <img class="shot-img" src="assets/earlier/adan-bahl.jpg" loading="lazy"
+               alt="A page from the Adán Bahl site: a full-height portrait on the left, the biography text and its section links on the right."
+               data-cap="Adán Bahl &middot; biography page">
+          <figcaption>Adán Bahl <span>Bio site &middot; mayor of Paraná</span></figcaption>
+        </figure>
       </div>
-      <div class="status"><span>Ready</span><span>Ln 1, Col 1</span></div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ── case study 01 ──────────────────────────────────────────── -->
-  <section class="win" id="w1" style="left:110px;top:70px;width:720px">
-    <div class="tb"><b>01 Orca Scan plugins — case study</b><button>–</button><button class="mx">□</button><button class="x">✕</button></div>
-    <div class="menu"><span><u>F</u>ile</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
-    <div class="body">
-      <div class="doc">
-        <p class="eyebrow">2025 · Orca Scan · Design and code, end to end</p>
-        <h1>Putting Orca Scan where designers already work</h1>
+    <section id="contact" class="contact">
+      <p class="eyebrow">Contact</p>
+      <p style="margin:0 0 20px">If you got this far, write to me. I'd like to hear what you're building.</p>
+      <p><a class="big" href="mailto:carmelafarias@gmail.com">carmelafarias@gmail.com</a></p>
+      <p style="margin-top:22px">Buenos Aires, Argentina. I work remote, on UTC&minus;3, with teams in Europe and the United States.</p>
+      <p class="links" style="margin-top:18px">
+        <a href="https://www.linkedin.com/in/carmela-farias/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;·&nbsp;
+        <a href="https://github.com/carmela-farias" target="_blank" rel="noopener">GitHub</a> &nbsp;·&nbsp;
+        <a href="assets/carmela-farias-cv.pdf" target="_blank" rel="noopener">Download my CV</a>
+      </p>
+    </section>
 
-        <h2>Nobody had decided where we belonged</h2>
-        <p>Orca Scan helps operations teams in manufacturing, healthcare and logistics manage
-          barcode data. The product worked. But the data kept walking out of it — exported,
+  </main>
+</div>
+
+</div><!-- /#home -->
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" type="button" aria-label="Close">&times;</button>
+  <img id="lb-img" src="" alt="">
+  <p class="lb-cap" id="lb-cap"></p>
+</div>
+
+
+<article class="casepage" id="caso-plugins">
+  <div class="casetop"><div class="inner"><a href="#work">&larr; All work</a><span class="who">Carmela Farias &middot; Product designer, design engineer</span></div></div>
+  <div class="casebody">
+<p class="eyebrow">2025 · Orca Scan · Design, and the first code I shipped</p>
+        <h1>The first time I shipped code instead of a file</h1>
+
+        <h2>Where things stood</h2>
+        <p>Orca Scan helps operations teams in manufacturing, healthcare and logistics keep
+          track of barcode data. People used it, and then the data walked out of it. Exported,
           pasted, re-imported somewhere else to finish the job.</p>
-        <p>That isn't a growth problem, it's a boundary problem. Nobody had decided where Orca
-          Scan was supposed to exist, so it existed wherever a customer happened to drag it.</p>
-        <p>In 2025 the company answered it properly: a marketplace of connectors, built for the
-          places the data was already going. Slack, Figma, Canva, and an MCP server. Each team
-          proposed the platforms it knew. <strong>I'm the designer. I proposed Figma and
-          Canva.</strong></p>
+        <p>That is not a growth problem. It is a question nobody had answered yet: where is this
+          product supposed to live?</p>
+        <p>Orca Scan already had integrations for the places the data was going. Spreadsheets,
+          databases, dashboards, and an MCP server so an AI assistant can reach the data
+          directly. Most of that is API work.</p>
+        <p>In 2025 the company brought them together as a marketplace. Orca Scan builds the
+          integrations that live in it. It is not open to outside developers yet. That is the
+          direction rather than where it stands today.</p>
+        <p>Two of the places people were taking the data were design tools, and that part was
+          not covered. Each team proposed the platforms it knew well. <strong>I am the designer,
+          so I proposed Figma and Canva.</strong></p>
 
-        <h2>Deciding what belongs in a panel</h2>
-        <p>No spec, no ticket, no handoff waiting at the other end. I designed the panel first,
-          then made the decision that shaped everything after it: the plugin would <em>be</em>
-          Orca Scan, not a plugin that resembles it. Built from the product's own components
-          instead of redrawn to match.</p>
-        <p>To reuse those components I had to understand how they are built — how a form
-          renders, what <code>pure-select</code> expects back, which variables the stylesheet
-          reads. The plugin ships its own <code>variables.css</code> because the product has
-          one. A panel this small still earns a token layer.</p>
+        <h2>What was different about it</h2>
+        <p>There was no spec and no ticket. There was also nobody waiting at the other end to
+          hand the design to.</p>
+        <p>So I designed the panel, and then I built it. That part was new. I write CSS every
+          day and I read the code around it well enough to follow what the engineers are
+          discussing. I had never shipped something that runs on its own.</p>
+
+        <h2>The plugin should be Orca Scan, not something that looks like it</h2>
+        <p>I made that decision early and the rest followed from it. The panel is built from the
+          product's own components. It is not redrawn to match them.</p>
+        <p>To do that I had to understand how those components work. How a form renders, what a
+          select expects back, which variables the stylesheet reads. The plugin ships its own
+          <code>variables.css</code>, because the product has one. A panel this small still
+          earns a token layer.</p>
+        <p>Three features did not make it in. A panel is a small room, and deciding what stays
+          out of it is most of the design.</p>
 
         <figure>
           <img src="assets/plugins/figma-insert.png" alt="The Figma plugin panel beside the vector barcode it inserted." loading="lazy">
-          <figcaption>Orca Scan's interface running inside Figma, and the vector node it drops onto the canvas.</figcaption>
+          <figcaption>Orca Scan's interface running inside Figma, and the vector it drops onto
+            the canvas.</figcaption>
         </figure>
 
-        <h2>The version that wasn't really mine</h2>
-        <p>The first working version ran, which is the trap. I had generated most of it. Figma's
-          tooling assumes TypeScript, I had written plain JavaScript, and it was structured the
-          way AI writes when nobody has told it what the codebase is for: confident, verbose,
-          and owned by no one.</p>
-        <p>A developer spent most of a morning with me. We cleaned it up and worked out how to
-          ship it properly in vanilla JS instead of starting over.</p>
-        <blockquote>Code that runs and code that belongs in a codebase are not the same artifact.</blockquote>
-        <p>That morning cost the team real time. After it, I stopped shipping anything I couldn't
-          explain out loud.</p>
+        <h2>The first version ran, and that was the trap</h2>
+        <p>I wrote most of it with AI, and it worked on the first try. Figma's tooling expects
+          TypeScript and I had written plain JavaScript. The structure was the kind you get when
+          nobody has told the model what the codebase is for.</p>
+        <p>A developer sat with me for a morning. We worked out how to ship it properly in
+          vanilla JavaScript instead of starting over.</p>
+        <blockquote>Code that runs and code that belongs in a codebase are not the same
+          thing.</blockquote>
+        <p>That morning is the part of this project I still think about. Since then I don't ship
+          anything I can't explain out loud.</p>
 
-        <h2>Canva: the opposite problem</h2>
-        <p>Canva's platform had already made the decisions I had to make on Figma — a starter
-          kit, an SDK, and a component library that <em>is</em> Canva's interface. There is
-          nothing to design. All the work moves to one question: how should this behave.</p>
-        <p>So the second plugin took weeks where the first took months.</p>
+        <h2>Canva had already answered the question</h2>
+        <p>Canva's platform came with a starter kit, an SDK, and a component library that is
+          Canva's own interface. There was nothing to design. Every decision moved to one
+          question: how should this behave?</p>
+        <p>The first plugin took months. The second took seven weeks.</p>
+        <p>Those numbers need a date on them. This was 2025. I was a designer who had just
+          started shipping code, and the tools for generating it were still early. After that
+          morning with the developer I was also writing as much of it myself as I could, because
+          the point was to learn it rather than to get it done.</p>
+        <p>Seven weeks is what that cost me then. It would not cost that now.</p>
 
         <figure>
           <div class="pair">
@@ -694,10 +975,11 @@ table.spec.bin td:first-child{
             <img src="assets/plugins/canva-panel.png" alt="The panel inside Canva." loading="lazy">
           </div>
           <figcaption>Two answers to the same question: who should a plugin look like? On Figma I
-            brought Orca Scan's design system in. On Canva the platform's own library is the answer.</figcaption>
+            brought Orca Scan's design system in. On Canva the platform's own library is the
+            answer.</figcaption>
         </figure>
 
-        <h2>Results</h2>
+        <h2>What changed</h2>
         <div class="facts">
           <div><b>8K</b><span>users on Canva</span></div>
           <div><b>971</b><span>users on Figma</span></div>
@@ -705,180 +987,61 @@ table.spec.bin td:first-child{
           <div><b>$0</b><span>spent acquiring them</span></div>
         </div>
 
+        <h2>What the numbers say, and what they don't</h2>
+        <p>Canva has around eight times the installs of Figma. My reading is that the person who
+          needs a barcode is the person designing the thing it goes on. A label, a box, a product
+          sheet. In Figma most people are designing interfaces, and an interface almost never
+          needs a real barcode in it.</p>
+        <p>That is worth knowing beyond this project. We had assumed the audience was designers.
+          The audience is closer to whoever is about to send something to print.</p>
+        <p>Nobody was paid to find any of these users. The marketplaces are the distribution.
+          That is the argument for living inside the tool instead of asking people to come to
+          yours.</p>
+        <p>544 people use it in a month, out of roughly nine thousand installs. I don't read that
+          as a retention problem. You need a barcode on a Tuesday and then not again for weeks.
+          Monthly actives is probably the wrong measure for a tool like this, and I don't have a
+          better one yet.</p>
+
         <figure class="ev">
-          <img src="assets/plugins/figma-listing.png" alt="The plugin's page in the Figma Community" loading="lazy">
-          <figcaption>Published, not a prototype. Anyone can install it, which is the only version
-            of &ldquo;shipped&rdquo; that counts.</figcaption>
+          <img src="assets/plugins/figma-listing.png" alt="The plugin's page in the Figma Community." loading="lazy">
+          <figcaption>Published, not a prototype. Anyone can install it, which is the only
+            version of &ldquo;shipped&rdquo; that counts.</figcaption>
         </figure>
 
-        <h2>The same decision, three times</h2>
-        <p>Where should the product exist. What belongs in the panel — three features cut. How
-          should the code be structured, so that someone who isn't me can own it.</p>
-        <p>None of those are drawing problems. They're decisions about what goes where — and by
-          the time the second plugin shipped, that was most of what I had actually done.</p>
-      </div>
-      <div class="status"><span>Case study · 2025</span><span>8,971 users</span></div>
-    </div>
-  </section>
+        <p>Both are live, and you can open them yourself:
+          <a href="https://www.figma.com/community/plugin/1521873019299435632/barcode-and-qr-code-generator-orca-scan" target="_blank" rel="noopener">Barcode &amp; QR Code Generator on Figma Community</a>
+          and
+          <a href="https://www.canva.com/apps/AAG12MtD9ko/barcodes-by-orca" target="_blank" rel="noopener">Barcodes by Orca on the Canva Apps Marketplace</a>.</p>
 
-  <!-- ── Sediment ───────────────────────────────────────────────── -->
-  <section class="win" id="w4" style="left:380px;top:170px;width:580px">
-    <div class="tb"><b>Sediment</b><button>–</button><button class="mx">□</button><button class="x">✕</button></div>
-    <div class="menu"><span><u>F</u>ile</span><span><u>A</u>nalyse</span><span><u>H</u>elp</span></div>
-    <div class="body"><div class="doc">
-      <p class="eyebrow">Sediment &middot; it counts what a stylesheet turned into</p>
-      <h1>How much disorder is in there?</h1>
-      <p>Point it at a stylesheet and it counts the colours, the near-duplicates nobody can
-        tell apart, the type, the spacing, the radii and how much of it goes through a token.</p>
-      <div id="sdrop" class="sdrop">
-        <p><b>Drop .css files or a whole folder here</b></p>
-        <p class="sm">Nothing is uploaded. It reads the files in your browser, makes no network
-          request of any kind, and works with the wifi off.<br>Which is the only way anyone
-          would run it on an employer&rsquo;s codebase.</p>
-        <p>
-          <button class="xbtn" id="sfiles">Choose files&hellip;</button>
-          <button class="xbtn" id="sdir">Choose folder&hellip;</button>
-          <button class="xbtn" id="spaste">Paste CSS&hellip;</button>
-        </p>
-        <input type="file" id="sinput" accept=".css,text/css" multiple hidden>
-        <input type="file" id="sinputd" webkitdirectory directory multiple hidden>
-      </div>
-      <div id="spastebox" hidden>
-        <textarea id="starea" class="starea" spellcheck="false"
-          placeholder="Paste a stylesheet here, then press Analyse"></textarea>
-        <p class="sact">
-          <button class="xbtn" id="srun">Analyse</button>
-          <button class="xbtn" id="scancel">Cancel</button>
-        </p>
-      </div>
-      <div id="ssrc" class="ssrc" hidden></div>
-      <div id="sout"></div>
-    </div></div>
-    <div class="status"><span id="sstat">Ready</span><span>runs locally</span></div>
-  </section>
+        <h2>What I took from it</h2>
+        <p>Where should the product exist. What belongs in the panel. How should the code be
+          structured, so that someone who isn't me can own it later.</p>
+        <p>None of those are drawing problems, and none of them are engineering problems either.
+          They sit in between, and that is the part of the work I want more of.</p>
+        <p>What I would still like to know is how people use it once it is installed. I have the
+          install numbers and the monthly actives. I don't have a picture of what somebody does
+          in the thirty seconds after the panel opens.</p>
+  </div>
+</article>
 
-  <section class="win" id="w2" style="left:130px;top:80px;width:720px">
-    <div class="tb"><b>02 Design system — case study</b><button>–</button><button class="mx">□</button><button class="x">✕</button></div>
-    <div class="menu"><span><u>F</u>ile</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
-    <div class="body">
-      <div class="doc">
-        <p class="eyebrow">2023 — now · Orca Scan · I maintain the design system across the web app, the mobile app and the website</p>
+<article class="casepage" id="caso-design-system">
+  <div class="casetop"><div class="inner"><a href="#work">&larr; All work</a><span class="who">Carmela Farias &middot; Product designer, design engineer</span></div></div>
+  <div class="casebody">
+<p class="eyebrow">2023 — now · Orca Scan · Design system, in Figma and in the code</p>
         <h1>Making the design system and the code agree</h1>
 
-        <p>The system has 103 tokens, used 2,081 times across the 80 stylesheets I maintain.
-          Three years ago nobody here could have told you either number. That is the actual
-          change.</p>
-        <p>I took it over at the end of 2023. It had been built by our design lead, who was the
-          only designer for years and covered brand, graphics, video and UX at the same time. It
-          fit the product we had then. Then the product grew and the system started running
-          behind.</p>
+        <p>I heard that a lot in my first year. Not as obstruction — as a real answer from
+          people who knew the codebase while I didn&rsquo;t. Design and engineering simply
+          didn&rsquo;t share a language yet, so the conversation stopped there and we moved on.</p>
+        <p>Three years later nobody says it to me, and the reason is mostly bookkeeping.</p>
 
-        <blockquote>The system lived in Figma. The product lived in CSS. Nothing checked that the
-          two agreed.</blockquote>
-
-        <p>They drifted, and nobody could say by how much. A developer opening a Figma file
-          couldn&rsquo;t tell which frames were safe to build from. I couldn&rsquo;t tell which
-          tokens had reached the code.</p>
-
-        <h2>I defined the scales from the code, not from Figma</h2>
-        <p>The obvious way to set a radius scale is to pick four nice numbers. I did the
-          opposite. I pulled every <code>border-radius</code> out of the product and looked at
-          what people had actually been reaching for. The values cluster, and the clusters
-          became the scale. Then the same for spacing, shadows, type and colour.</p>
-        <p>A scale invented in Figma gets ignored. A scale that describes what people were
-          already doing gets adopted, because it mostly agrees with them.</p>
-
-        <figure class="ev">
-          <div class="cols">
-            <div><h4>33 unique radii in the code</h4>
-<pre class="cs"><s>1px  2px  2px  3px  4px
-4px  5px  6px  6px  7px
-8px  8px  9px  10px 11px
-12px 12px 14px 16px …</s></pre></div>
-            <div><h4>The four I named</h4>
-<pre class="cs"><b>--border-radius-small</b>:       <i>2px</i>;
-<b>--border-radius-medium</b>:      <i>4px</i>;
-<b>--border-radius-large</b>:       <i>8px</i>;
-<b>--border-radius-extra-large</b>: <i>12px</i>;</pre></div>
-          </div>
-          <figcaption>The scale isn&rsquo;t invented, it&rsquo;s the clusters that were already
-            there. Which is why nobody argued with it.</figcaption>
-        </figure>
-
-        <h2>Then I built something to count it</h2>
-        <p>Counting by hand doesn&rsquo;t scale, so I wrote a tool that reads a stylesheet and
-          reports what is in there. It&rsquo;s on this desktop; you can run it on your own
-          CSS.</p>
-
-        <div class="facts">
-          <div><b>110</b><span>actual colours, written 156 different ways</span></div>
-          <div><b>115</b><span>pairs under 2% apart</span></div>
-          <div><b>77</b><span>unique spacing values</span></div>
-          <div><b>33</b><span>radii · 19 shadows</span></div>
-        </div>
-
-        <figure class="ev">
-          <div class="greys">
-            <div style="background:#1b2024"><code>#1b2024</code></div>
-            <div style="background:#1b2125"><code>#1b2125</code></div>
-            <div style="background:#1d2022"><code>#1d2022</code></div>
-            <div style="background:#1e1e1e"><code>#1e1e1e</code></div>
-          </div>
-          <figcaption>Four greys, live at the same time, that nobody can tell apart. The system
-            has four greys that are meant to exist: background, input, foreground, placeholder.
-            These are not those.</figcaption>
-        </figure>
-
-        <p>My favourite finding was two spellings of the same token, one with an extra space
-          inside the brackets, used thirteen times between them. Even tokens fragment when nobody
-          counts.</p>
-        <p>Icons were recoloured with chained CSS <code>filter</code> rules, hue-rotate and
-          brightness stacked until they landed near the right colour. It rendered wrong in some
-          browsers and slightly wrong in others, which is why nobody had reported it. Moving the
-          set to <code>mask</code> killed the bugs and let an icon take its colour from a token
-          like everything else.</p>
-
-        <figure class="ev">
-          <div class="cols">
-            <div><h4>Before</h4>
-<pre class="cs">.icon {
-  <s>filter: brightness(0) saturate(100%)
-          invert(62%) sepia(41%)
-          saturate(748%) hue-rotate(2deg)
-          brightness(91%) contrast(89%);</s>
-}</pre></div>
-            <div><h4>After</h4>
-<pre class="cs">.icon {
-  <b>mask-image</b>: <i>var(--icon)</i>;
-  <b>background</b>: <i>var(--color-accent)</i>;
-}</pre></div>
-          </div>
-          <figcaption>The filter stack on the left is a guess that happens to land near the
-            right colour. The two lines on the right are the colour, taken from a token, and
-            they render the same in every browser.</figcaption>
-        </figure>
-
-        <h2>The fixes that weren&rsquo;t code fixes</h2>
-        <p>A few hundred hardcoded hexes taught me something I still believe about
-          stylesheets.</p>
-
-        <blockquote>A hardcoded value is almost never laziness. It&rsquo;s a decision that
-          didn&rsquo;t get made when it was needed, so someone picked something to keep moving
-          and it stayed.</blockquote>
-
-        <p>The fix isn&rsquo;t tidying. It&rsquo;s finding the decision that got skipped and
-          making it.</p>
-        <p>The banners were the clearest case. There were several types and no written rule
-          about which meant what, so whether something was a warning or a notice depended on who
-          built the screen. I couldn&rsquo;t fix that in a stylesheet. I had to ask support,
-          marketing, the developers and the founder what we were trying to tell a customer in
-          each case, and then write it down.</p>
-        <p>The Figma files were the same kind of problem. One file called <em>UI</em> held three
-          products. I split it into three and put the status into every page name: backlog, in
-          progress, blocked, needs updating, ready for dev, deployed, plus a graveyard for things
-          we killed. Figma&rsquo;s own <em>Ready for dev</em> marks a frame as finished and stops
-          there. This covers the rest of the life, in the page name, so you read the state of the
-          product down the sidebar.</p>
+        <h2>The first thing I did was rename some files</h2>
+        <p>When I joined, the team&rsquo;s Figma work lived in one file called <em>UI</em>. Web
+          app, mobile app and website, all in the same place. It had grown that way because it
+          had always worked.</p>
+        <p>I split it into three files, one per surface. Then I encoded a status into every
+          page name, so anyone opening the file could see what was safe to build from without
+          asking anybody.</p>
 
         <figure class="ev">
           <div class="figma">
@@ -907,23 +1070,168 @@ table.spec.bin td:first-child{
               <li><b>🚀 (DEPLOYED) Breakpoints</b></li>
             </ul>
           </div>
-          <figcaption>The convention, with the real page names swapped out. A developer can tell
-            what is safe to build from without asking anybody.</figcaption>
+          <figcaption>The convention, with the real page names swapped out. Backlog, WIP,
+            blocked, ready for dev, deployed — plus a Graveyard for things we killed, so they
+            stop being reopened. A developer can tell what is safe to build from without asking
+            anybody.</figcaption>
         </figure>
 
-        <h2>Why I learned the front-end</h2>
-        <p>Early on, a developer and I spent whole days sitting together on responsive
-          breakpoints. He explained a CSS concept, I decided what the layout should do, he typed
-          it. It worked, and it cost two people a day to move one screen.</p>
-        <p>A design system in a Figma library is a proposal. The stylesheet is what ships, and I
-          couldn&rsquo;t keep borrowing someone else&rsquo;s hands to change it. I practised on
-          the plugins, where nothing I broke could reach the product.</p>
-        <p>Now I check the system in both directions: variables in the code that aren&rsquo;t in
-          the system, and tokens in the system that never reached the code. Then I close the gap
-          myself. We&rsquo;re building dashboards right now, two developers on the backend and me
-          on the CSS, and nothing gets rebuilt from a screenshot in between.</p>
+        <p>Figma&rsquo;s own <em>Ready for dev</em> marks a frame as finished and stops there.
+          This does the rest of the life cycle — backlog, in progress, blocked, needs updating,
+          ready, deployed — and it does it in the page name, so you read the state of the whole
+          product down the sidebar without opening a single frame.</p>
+        <p>Nobody asked me to build it. It was my first year and I couldn&rsquo;t find anything.</p>
 
-        <h2>What the numbers say</h2>
+        <h2>The system had an author before me</h2>
+        <p>It was built by our design lead — for years the only designer at Orca Scan, covering
+          brand, graphic, audiovisual and UX at once. It was right for the product we had then.</p>
+        <p>Then the product grew. More surfaces, more people shipping, more screens a week, and
+          the system started running behind it. That happens to every system that is actually
+          being used; it isn&rsquo;t neglect, it&rsquo;s scale. I took it over at the end of
+          2023, and the job was to make it hold at the new size.</p>
+
+        <h2>I built the scales from what was already there</h2>
+        <p>The obvious way to define a radius scale is to invent four nice numbers. I did the
+          opposite: I went into the code first, pulled every <code>border-radius</code> in the
+          product, and looked at what the team had actually been reaching for. The real values
+          cluster. Those clusters became the scale.</p>
+        <figure class="ev">
+          <div class="cols">
+            <div><h4>33 unique radii in the code</h4>
+<pre class="cs"><s>1px  2px  2px  3px  4px
+4px  5px  6px  6px  7px
+8px  8px  9px  10px 11px
+12px 12px 14px 16px …</s></pre></div>
+            <div><h4>The four I named</h4>
+<pre class="cs"><b>--border-radius-small</b>:       <i>2px</i>;
+<b>--border-radius-medium</b>:      <i>4px</i>;
+<b>--border-radius-large</b>:       <i>8px</i>;
+<b>--border-radius-extra-large</b>: <i>12px</i>;</pre></div>
+          </div>
+          <figcaption>The scale isn&rsquo;t invented, it&rsquo;s the clusters that were already
+            there. Which is why nobody argued with it.</figcaption>
+        </figure>
+
+        <p>Then the same for spacing, shadows, type and colour. <strong>Count what exists, find
+          the middle of it, name that.</strong> A scale invented in Figma gets ignored; a scale
+          that describes what people were already doing gets adopted, because it mostly agrees
+          with them.</p>
+        <p>I eventually built a tool to count it properly — the one sitting on this desktop.
+          Run across the web app&rsquo;s compiled stylesheet, everything the browser
+          receives, it found:</p>
+
+        <div class="facts">
+          <div><b>110</b><span>actual colours, written 156 different ways</span></div>
+          <div><b>115</b><span>pairs under 2% apart</span></div>
+          <div><b>77</b><span>unique spacing values</span></div>
+          <div><b>33</b><span>radii · 19 shadows</span></div>
+        </div>
+
+        <p>The mobile app is a separate codebase with the same story: 99 colours written 140
+          ways, 60 spacing values, 27 radii. Two surfaces, one system — which is the part that
+          makes this hard. A token is cheap. Keeping two codebases agreeing on it is the job.</p>
+
+        <figure class="ev">
+          <div class="greys">
+            <div style="background:#1b2024"><code>#1b2024</code></div>
+            <div style="background:#1b2125"><code>#1b2125</code></div>
+            <div style="background:#1d2022"><code>#1d2022</code></div>
+            <div style="background:#1e1e1e"><code>#1e1e1e</code></div>
+          </div>
+          <figcaption>Four of them side by side. Different values, live at the same time, and
+            nobody can tell them apart — including me. The system has four greys that are meant
+            to exist: background, input, foreground, placeholder. These are not those. These are
+            the kind that accumulate when a decision gets postponed.</figcaption>
+        </figure>
+
+        <p>And my favourite finding: <code>var(--font-family-headers)</code> and
+          <code>var( --font-family-headers)</code>, one extra space, used thirteen times. Even
+          tokens fragment when nobody is counting.</p>
+
+        <h2>The colour sweep</h2>
+        <p>The first real pass was every hardcoded hex across all three surfaces &mdash; web app,
+          mobile app and the website. Find it, decide which token it should have been, replace
+          it. Same for the border values that had been typed in by hand.</p>
+        <p>Doing that for a few hundred values taught me the thing I now believe about
+          stylesheets in general:</p>
+
+        <blockquote>A hardcoded value is almost never laziness. It&rsquo;s a design decision that
+          didn&rsquo;t get made at the moment it was needed &mdash; so somebody picked something
+          to keep moving, and it stayed.</blockquote>
+
+        <p>Which changes what the fix is. It isn&rsquo;t tidying. It&rsquo;s going back to find
+          the decision that was skipped, making it, and then putting it somewhere it can be
+          reused instead of re-guessed.</p>
+
+        <h2>The icon set, which was a bug nobody had filed</h2>
+        <p>Icons were recoloured with chained CSS <code>filter</code> rules — hue-rotates and
+          brightness values stacked until they landed near the right colour. It rendered wrong
+          in some browsers and only <em>slightly</em> wrong in others, which is why it had never
+          been reported.</p>
+        <figure class="ev">
+          <div class="cols">
+            <div><h4>Before</h4>
+<pre class="cs">.icon {
+  <s>filter: brightness(0) saturate(100%)
+          invert(62%) sepia(41%)
+          saturate(748%) hue-rotate(2deg)
+          brightness(91%) contrast(89%);</s>
+}</pre></div>
+            <div><h4>After</h4>
+<pre class="cs">.icon {
+  <b>mask-image</b>: <i>var(--icon)</i>;
+  <b>background</b>: <i>var(--color-accent)</i>;
+}</pre></div>
+          </div>
+          <figcaption>The filter stack on the left is a guess that happens to land near the
+            right colour. The two lines on the right are the colour, taken from a token, and
+            they render the same in every browser.</figcaption>
+        </figure>
+
+        <p>Migrating the set killed the rendering bugs, and an icon could finally take its
+          colour from a token like everything else.</p>
+
+        <h2>Banners, which weren&rsquo;t a code problem</h2>
+        <p>There were several banner types and no written rule about which meant what. Whether
+          something was a warning or a notice depended on who built that screen.</p>
+        <p>I couldn&rsquo;t fix that in a stylesheet. I had to go and ask — support, marketing,
+          the developers, the founder — what we were actually trying to tell a customer in each
+          case, and only then write it down. <strong>That part doesn&rsquo;t look like design
+          work and it is most of the job.</strong></p>
+
+        <h2>Why I learned the front-end</h2>
+        <p>Early on, a developer and I would spend entire days sitting together on responsive
+          breakpoints. He explained a CSS concept, I decided what the layout should do, he typed
+          it, we looked again. It worked. It also cost two people a day to move one screen, and
+          most of that day was him teaching me.</p>
+        <p>That is the actual reason I learned to write it &mdash; not ambition, arithmetic. A
+          design system that lives in a Figma library is a proposal; the stylesheet is what
+          ships, and I couldn&rsquo;t keep borrowing someone else&rsquo;s hands to change it.</p>
+        <p>The plugins were where I practised, because nothing I broke there could reach the
+          product. The breakpoints are defined now and I want to go much further with them, but
+          that is next year&rsquo;s work.</p>
+
+        <h2>Now that I&rsquo;m on both sides</h2>
+        <p>Since I took on front-end as well, I can check the system in both directions: find
+          variables in the code that aren&rsquo;t in the design system, and tokens in the design
+          system that never made it into the code. Then close the gap with small CSS changes
+          until the two actually match.</p>
+        <p>I also put the design system into Claude, so anyone at Orca Scan can ask it what a
+          token is or which component to use instead of hunting through a Figma file.</p>
+        <p>The practical effect is that the interface layer stopped being a translation step.
+          We&rsquo;re building dashboards right now: two developers on the backend, me on the
+          CSS. They hand off at the logic, I take it from there, and nothing gets rebuilt from a
+          screenshot in between.</p>
+        <p>CSS is a specialty, and it isn&rsquo;t theirs &mdash; the same way the query layer
+          isn&rsquo;t mine. Yesterday a piece of interface work sat inside a developer&rsquo;s
+          ticket and took him a day; it would have taken me an hour or two. That isn&rsquo;t a
+          comment on him. It&rsquo;s the whole argument for putting the work where the practice
+          already is.</p>
+
+        <h2>What it looks like now</h2>
+        <p>I ran the same tool again this week, and this time split it by who owns the code.
+          The stylesheets I maintain and the component libraries I don&rsquo;t have become two
+          different places.</p>
 
         <figure class="ev">
           <div><h4>Same tool, December 2026</h4>
@@ -942,32 +1250,36 @@ table.spec.bin td:first-child{
             pairs, 82 tokens used 1,250 times.</figcaption>
         </figure>
 
-        <p>The near&#8209;duplicates are the finding I care about most, because they are the ones
-          nobody can see. Most of the ones left are not in my stylesheets any more.</p>
-        <p>The number I didn&rsquo;t have three years ago is the one on the right. Defining a
-          token is a proposal. That ratio is the only evidence anyone took it.</p>
+        <p>The near&#8209;duplicates were the finding I cared about most, because they are the
+          ones nobody can see. Most of the ones left are not in my stylesheets any more.</p>
+        <p>But the number I didn&rsquo;t have three years ago is the one on the right. <strong>A
+          hundred tokens, used two thousand times.</strong> Defining a token is a proposal.
+          That ratio is the only evidence anyone took it.</p>
         <p>What I can&rsquo;t give you is a clean before and after. The first count ran across
-          the compiled bundle, which mixes all three layers. This one separates them. Same tool,
-          different question, so the two numbers don&rsquo;t subtract.</p>
+          the compiled bundle, which mixes all three layers together; this one separates them.
+          Same tool, different question, so the two numbers don&rsquo;t subtract.</p>
 
-        <h2>What is still open</h2>
-        <p>Shadows are tokenised and reached past anyway: 25 distinct ones in my own stylesheets.
-          Spacing was never tokenised in the code and sits at 71 values. New icons still arrive
-          with <code>filter</code> instead of <code>mask</code>.</p>
-        <p>None of that is a code problem. A token nobody knows about is the same as no token.
-          The next piece of work is sitting down with the developers and walking through what
-          exists and why.</p>
-        <p>Some of the order is still in my head, too. A new person would need me to walk them
-          through it once, which means the system isn&rsquo;t finished.</p>
-      </div>
-      <div class="status"><span>Case study · 2023 — now</span><span>103 tokens &middot; 2,081 uses</span></div>
-    </div>
-  </section>
-  <section class="win" id="w3" style="left:210px;top:110px;width:720px">
-    <div class="tb"><b>03 Jewellery orders — case study</b><button>–</button><button class="mx">□</button><button class="x">✕</button></div>
-    <div class="menu"><span><u>F</u>ile</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
-    <div class="body"><div class="doc">
-      <p class="eyebrow">2025 &mdash; now &middot; a two-person jewellery venture &middot; research, design and front-end</p>
+        <h2>What is still wrong</h2>
+        <p>The same measurement says where it isn&rsquo;t working. Shadows are tokenised and
+          reached past: 25 distinct ones in my own stylesheets. Spacing was never tokenised in
+          the code at all, and sits at 71 values. New icons still arrive with <code>filter</code>
+          instead of <code>mask</code> sometimes.</p>
+        <p>None of that is a code problem. <strong>A token nobody knows about is the same as no
+          token.</strong> The next piece of work isn&rsquo;t a commit, it&rsquo;s sitting
+          down with the developers and walking through what exists and why. And some of the order
+          is still in my head: a new person would need me to walk them through it once, which
+          means the system isn&rsquo;t finished.</p>
+        <p>But that work now has a target and a way to check it. The component libraries have
+          twelve tokens and sixty&#8209;one near&#8209;duplicate pairs. My stylesheets have a
+          hundred and three, and twenty&#8209;four. The job is to make the first look like the
+          second, and for the first time I can tell whether it worked.</p>
+  </div>
+</article>
+
+<article class="casepage" id="caso-charco">
+  <div class="casetop"><div class="inner"><a href="#work">&larr; All work</a><span class="who">Carmela Farias &middot; Product designer, design engineer</span></div></div>
+  <div class="casebody">
+<p class="eyebrow">2025 &mdash; now &middot; a two-person jewellery venture &middot; research, design and front-end</p>
       <h1>We make jewellery on the side. I turned it into an app</h1>
 
       <p>I like having a project of my own running next to work. This one started in December
@@ -1157,15 +1469,13 @@ table.spec.bin td:first-child{
         turn out to be the wrong shape once we have sold more. That part I am counting on. Having
         built it myself is what keeps the distance between noticing something and changing it
         short enough to be worth doing.</p>
-    </div></div>
-    <div class="status"><span>Case study &middot; 2025 &mdash; now</span><span>Two users, two surfaces</span></div>
-  </section>
-  <!-- ── case study 04 ──────────────────────────── -->
-  <section class="win" id="w8" style="left:170px;top:120px;width:720px">
-    <div class="tb"><b>04 Crypto remittance — case study</b><button>–</button><button class="mx">□</button><button class="x">✕</button></div>
-    <div class="menu"><span><u>F</u>ile</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
-    <div class="body"><div class="doc">
-      <p class="eyebrow">2022 &mdash; 2023 &middot; a Central American fintech, through an agency &middot; QA lead, then design</p>
+  </div>
+</article>
+
+<article class="casepage" id="caso-remittance">
+  <div class="casetop"><div class="inner"><a href="#work">&larr; All work</a><span class="who">Carmela Farias &middot; Product designer, design engineer</span></div></div>
+  <div class="casebody">
+<p class="eyebrow">2022 &mdash; 2023 &middot; a Central American fintech, through an agency &middot; QA lead, then design</p>
       <h1>I was hired to test it. I ended up designing it.</h1>
 
       <p>A Bitcoin remittance app for Central America. People working in the United States send
@@ -1316,708 +1626,219 @@ table.spec.bin td:first-child{
         I treated that as a lack of discipline. Here it turned out to be the job. Nobody handed me
         the design role because I asked. The testing document had already become a design document,
         and someone noticed.</p>
-    </div></div>
-    <div class="status"><span>Case study &middot; 2022 &mdash; 2023</span><span>Hired to test, asked to design</span></div>
-  </section>
-
-  <section class="win" id="w7" style="left:120px;top:70px;width:900px">
-    <div class="tb"><b>About me</b><button>&ndash;</button><button class="mx">&#9633;</button><button class="x">&#10005;</button></div>
-    <div class="menu"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
-    <div class="wbtool">
-      <button class="wbnav" data-open="wb">&#9668; Case studies</button>
-      <span class="wblbl">Address</span>
-      <span class="wbaddr">My Computer &rsaquo; Carmela Farias &rsaquo; About me</span>
-    </div>
-    <div class="body"><div class="wbrow">
-      <nav class="xptasks">
-        <div class="tk"><h5>File and Folder Tasks</h5><div class="tb2">
-          <button data-open="w6">View my CV</button>
-          <button data-open="wc">Send me an email</button>
-          <a href="https://www.linkedin.com/in/carmela-farias/" target="_blank" rel="noopener">Open LinkedIn</a>
-        </div></div>
-        <div class="tk"><h5>Other Places</h5><div class="tb2">
-          <button data-open="wb">Case studies</button>
-          <button data-open="w4">Sediment</button>
-          <button data-open="wr">Recycle Bin</button>
-          <button data-open="w5">readme.txt</button>
-        </div></div>
-        <div class="tk"><h5>Details</h5><div class="tb2"><dl>
-          <dd><b>About me</b></dd>
-          <dt>Type</dt><dd>Personal profile</dd>
-          <dt>Location</dt><dd>Buenos Aires &middot; UTC&minus;3</dd>
-          <dt>In product</dt><dd>6 years</dd>
-          <dt>Languages</dt><dd>Spanish, English</dd>
-        </dl></div></div>
-      </nav>
-      <div class="doc">
-      <p class="eyebrow">About me</p>
-      <h1>My first design tool was Paint. Now half my work ships as CSS</h1>
-
-      <p>In between there was Corel, a degree in industrial design, and the slow realisation that
-        the file is not the product.</p>
-
-      <p>I design B2B software, and I write part of the front-end that ships it. Research, flows,
-        interface, stylesheet &mdash; not all of it, and not on my own. I sit inside a development
-        team, so a morning is usually some CSS and a few questions from other people about
-        something else entirely.</p>
-
-      <h2>What a technical drawing taught me about a handover</h2>
-      <p>In industrial design you learn to draw at a level of detail that leaves the factory
-        nothing to ask. Every measurement, every material, every edge. Whatever you leave
-        ambiguous comes back as a part that doesn&rsquo;t fit.</p>
-      <p>A design file works the same way. Hand one over half-finished and what reaches production
-        is half-finished too, or wrong in a way nobody catches until it&rsquo;s live. So I finish
-        the file before I hand it over.</p>
-
-      <h2>Most of my job happens between teams</h2>
-      <p>A ticket arrives with no design on it and the developer working it comes to ask what the
-        interface should do. A designer wants a second opinion on whether the variables behind her
-        screen are the right ones. A morning goes on a new feature, with the developers and the
-        founder in the room. Over a week the questions come from most directions, and plenty of
-        them aren&rsquo;t design questions yet.</p>
-      <p>None of that is me deciding &mdash; decisions get made with the team. But when I design
-        something like a dashboard I stay in it past the layout, down to how the metric is
-        actually calculated, because that is the part that decides whether the screen can exist
-        at all.</p>
-
-      <h2>I learn something, then I go and build with it</h2>
-      <p>I took a JavaScript course, and the Figma plugin was the first real thing I built with it
-        &mdash; published in the Community, not an exercise. The Canva plugin came after.
-        Sediment, the stylesheet tool, is on this desktop and you can run it. And the orders app
-        for the jewellery workshop I run with a friend, which also has its brand and its
-        catalogue, because that part I already knew how to do.</p>
-      <p>The role has changed shape every year I&rsquo;ve been doing this, and I&rsquo;d rather it
-        kept doing that.</p>
-
-      <h2>What sitting with developers changed</h2>
-      <p>I don&rsquo;t write back ends or application logic. What I picked up instead, from a few
-        years inside a development team, is the vocabulary: I can follow a conversation about a
-        component or a constraint and ask the question that matters, and then take the same thing
-        to my design lead or to strategy in words that are useful to them.</p>
-      <p>That translation is most of what I&rsquo;m there for, and it&rsquo;s why the role keeps
-        collecting pieces &mdash; some front-end, some research, some design system, some of
-        whatever the quarter turns out to need.</p>
-
-      <h2>Right now</h2>
-      <p>Buenos Aires, GMT&minus;3, six years in. I work with people across the UK, Europe and
-        Asia, so most of my week is already asynchronous and most of my writing is in English.</p>
-      <p>Away from a screen: a boat on the Paran&aacute;, where I&rsquo;m from.</p>
-
-      <h2>The facts, if you need them</h2>
-      <div class="facts-tbl">
-      <table class="spec">
-          <tr><th colspan="2">General</th></tr>
-          <tr><td>Registered to</td><td>Carmela Farias</td></tr>
-          <tr><td>Role</td><td>UX Developer &mdash; design and front-end</td></tr>
-          <tr><td>Location</td><td>Buenos Aires, Argentina &middot; UTC&minus;3</td></tr>
-          <tr><td>Languages</td><td>Spanish (native) &middot; English (professional)</td></tr>
-
-          <tr><th colspan="2">Experience</th></tr>
-          <tr><td>2023 &mdash; now</td><td><b>Orca Scan</b> &mdash; UX Developer<br>
-            <s>B2B SaaS for barcode data. UX end to end, the design system, and the front-end
-            layer the team never hired for.</s></td></tr>
-          <tr><td>2022 &mdash; 2023</td><td><b>Singular Agency</b> &mdash; Product Designer<br>
-            <s>Joined as QA lead, was asked by the client to take over design mid-engagement.
-            Owned a crypto remittance app end to end: onboarding, transfers, KYC, dashboard.</s></td></tr>
-          <tr><td>2022</td><td><b>Digital House</b> &mdash; Design Thinking instructor<br>
-            <s>Taught research, ideation and prototyping to 130+ students.</s></td></tr>
-          <tr><td>2019 &mdash; 2022</td><td><b>Freelance</b> &mdash; Product Designer<br>
-            <s>E-commerce, construction and local business clients.</s></td></tr>
-          <tr><td>2013 &mdash; 2020</td><td><b>B.Des Industrial Design</b><br>
-            <s>Universidad Nacional del Litoral, Santa Fe.</s></td></tr>
-
-          <tr><th colspan="2">Installed components</th></tr>
-          <tr><td>Design</td><td>Figma (libraries, tokens, variables) &middot; Adobe CS &middot; Miro</td></tr>
-          <tr><td>Front-end</td><td>HTML &middot; CSS &middot; JavaScript &middot; Git &middot; cascade layers &middot; design tokens</td></tr>
-          <tr><td>Research</td><td>Hotjar &middot; Grafana &middot; Canny &middot; usability testing</td></tr>
-          <tr><td>AI</td><td>Claude &middot; Claude Code &middot; Figma AI &middot; v0</td></tr>
-        </table>
-      </div>
-      </div>
-    </div></div>
-    <div class="status"><span>About me</span><span>Buenos Aires &middot; GMT&minus;3</span></div>
-  </section>
-
-  <section class="win" id="w6" style="left:250px;top:190px;width:470px">
-    <div class="tb"><b>CV.pdf</b><button>–</button><button class="mx">□</button><button class="x">✕</button></div>
-    <div class="menu"><span><u>F</u>ile</span><span><u>H</u>elp</span></div>
-    <div class="body"><div class="doc">
-      <p class="eyebrow">Carmela Farias &middot; curriculum vitae</p>
-      <h1>One page, the short version</h1>
-      <p>Six years on B2B SaaS: product design end to end, plus the front-end that puts it in
-        production. Roles, dates and tools, nothing else.</p>
-      <p>The part a CV can&rsquo;t hold &mdash; why each decision went the way it did &mdash; is in
-        <em>About me</em> and in the four case studies on this desktop.</p>
-      <p style="margin-top:20px">
-        <a class="xbtn" href="assets/carmela-farias-cv.pdf" target="_blank" rel="noopener">Open the PDF</a>
-        <a class="xbtn" href="assets/carmela-farias-cv.pdf" download="Carmela-Farias-CV.pdf">Download</a>
-      </p>
-    </div></div>
-    <div class="status"><span>carmela-farias-cv.pdf</span><span>PDF &middot; 104 KB</span></div>
-  </section>
-</div>
-
-<section class="win" id="wc" style="left:300px;top:150px;width:430px">
-    <div class="tb"><b>Contact</b><button>&ndash;</button><button class="mx">&square;</button><button class="x">&#10005;</button></div>
-    <div class="menu"><span><u>F</u>ile</span><span><u>H</u>elp</span></div>
-    <div class="body"><div class="doc">
-      <p class="eyebrow">Carmela Farias &middot; Buenos Aires, Argentina</p>
-      <h1>Say hello</h1>
-      <p>The fastest way to reach me is email. I read everything and I answer.</p>
-      <table class="spec">
-        <tr><td>Email</td><td><a href="mailto:carmelafarias@gmail.com">carmelafarias@gmail.com</a>
-          <button class="xbtn cp" data-copy="carmelafarias@gmail.com">Copy</button></td></tr>
-        <tr><td>LinkedIn</td><td><a href="https://www.linkedin.com/in/carmela-farias/" target="_blank" rel="noopener">linkedin.com/in/carmela-farias</a></td></tr>
-        <tr><td>Time zone</td><td>GMT&minus;3 &mdash; overlapping with London until about 6pm, and with San Francisco from 1pm</td></tr>
-      </table>
-      <p>If you&rsquo;re hiring: the CV is on the desktop, and every case study here can be
-        saved as a PDF from <em>File &rsaquo; Save as PDF</em>.</p>
-    </div></div>
-    <div class="status"><span>Ready</span><span>GMT&minus;3</span></div>
-  </section>
-  <section class="win" id="wr" style="left:250px;top:110px;width:560px">
-    <div class="tb"><b>Recycle Bin</b><button>&ndash;</button><button class="mx">&square;</button><button class="x">&#10005;</button></div>
-    <div class="menu"><span><u>F</u>ile</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
-    <div class="body"><div class="doc">
-      <p class="eyebrow">4 objects &middot; none of them by accident</p>
-      <h1>Things I threw out</h1>
-      <p>Everything in here got built far enough to judge, and then deleted. The file
-        doesn&rsquo;t matter. The reason does.</p>
-      <table class="spec bin">
-        <tr><td>design-system-playground.html</td>
-            <td>Sliders that rebuilt the site&rsquo;s type, colour and texture live, so a visitor
-              could mix their own.<s>Deleted: it demonstrated a toy, not a practice.</s></td></tr>
-        <tr><td>dark-mode.css</td>
-            <td>Built because portfolios have one.<s>Deleted: I don&rsquo;t use dark mode, and it
-              looked like I didn&rsquo;t.</s></td></tr>
-        <tr><td>bliss.jpg</td>
-            <td>The real Windows XP hill behind this desktop.<s>Deleted: it&rsquo;s a photograph
-              Microsoft licensed, not mine to publish. The one out there now is drawn.</s></td></tr>
-        <tr><td>front-end-dev.txt</td>
-            <td>The job title I use at work.<s>Deleted: accurate, and it undersells the half
-              where the decisions get made.</s></td></tr>
-      </table>
-    </div></div>
-    <div class="status"><span>4 objects</span><span>0 bytes recoverable</span></div>
-  </section>
-  <div id="bar">
-  <button id="start"><i></i>start</button>
-  <div id="tasks"></div>
-  <div id="clock">--:--</div>
-</div>
+  </div>
+</article>
 
 <script>
-var z = 10;
-function focusWin(w){
-  document.querySelectorAll('.win').forEach(function(x){ x.classList.add('blur'); });
-  if (z > 8000) {            // taskbar is at 9000, renumber before we reach it
-    z = 10;
-    document.querySelectorAll('.win').forEach(function(x){ x.style.zIndex = ++z; });
-  }
-  w.classList.remove('blur'); w.style.zIndex = ++z;
-}
-var CASE_HASH = { wb:1, w7:1 };  // windows that open maximised
-function maxWin(w, on){
-  var want = (on === undefined) ? !w.classList.contains('max') : !!on;
-  if (want === w.classList.contains('max')) return;
-  if (want){
-    w.classList.add('max');
-    w.dataset.p = [w.style.left,w.style.top,w.style.width].join('|');
-    w.style.left='8px'; w.style.top='8px'; w.style.width='calc(100vw - 16px)';
-  } else {
-    w.classList.remove('max');
-    var p = (w.dataset.p||'').split('|');
-    w.style.left=p[0]; w.style.top=p[1]; w.style.width=p[2];
-  }
-}
-function openCase(w){                     // the browser opens maximised
-  if (!CASE_HASH[w.id]) return;
-  if (window.innerWidth > 900) maxWin(w, true);
-}
-function openWin(id){
-  var w = document.getElementById(id);
-  w.classList.add('open'); w.classList.remove('min'); openCase(w); focusWin(w); sync();
-}
-function sync(){
-  var t = document.getElementById('tasks'); t.innerHTML = '';
-  document.querySelectorAll('.win.open').forEach(function(w){
-    var b = document.createElement('button');
-    b.className = 't' + (w.classList.contains('min') ? ' off' : '');
-    b.textContent = w.querySelector('.tb b').textContent;
-    b.onclick = function(){
-      if (w.classList.contains('min')) { w.classList.remove('min'); focusWin(w); }
-      else if (!w.classList.contains('blur')) { w.classList.add('min'); }
-      else { focusWin(w); }
-      sync();
-    };
-    t.appendChild(b);
-  });
-}
-document.querySelectorAll('[data-open]').forEach(function(b){
-  b.addEventListener('click', function(){ openWin(b.dataset.open); });
-});
-document.querySelectorAll('.ic').forEach(function(ic){
-  function open(){
-    var w = document.getElementById(ic.dataset.win);
-    w.classList.add('open'); openCase(w); focusWin(w); sync();
-  }
-  ic.addEventListener('click', function(){
-    document.querySelectorAll('.ic').forEach(function(o){ o.classList.remove('on'); });
-    ic.classList.add('on');
-    open();
-  });
-  ic.addEventListener('dblclick', open);
-});
-document.querySelectorAll('.win').forEach(function(w){
-  w.addEventListener('mousedown', function(){ focusWin(w); });
-  w.querySelector('.x').onclick = function(e){ e.stopPropagation(); w.classList.remove('open'); sync(); };
-  var mn = w.querySelector('.tb button:first-of-type');
-  if (mn && !mn.classList.contains('mx') && !mn.classList.contains('x'))
-    mn.onclick = function(e){ e.stopPropagation(); w.classList.add('min'); sync(); };
-  var mx = w.querySelector('.mx');
-  if (mx) mx.onclick = function(e){ e.stopPropagation(); maxWin(w); };
-  var tb = w.querySelector('.tb'), drag=null;
-  tb.addEventListener('mousedown', function(e){
-    if (e.target.closest('button') || w.classList.contains('max')) return;
-    drag = { x:e.clientX - w.offsetLeft, y:e.clientY - w.offsetTop }; e.preventDefault();
-  });
-  window.addEventListener('mousemove', function(e){
-    if(!drag) return;
-    w.style.left = Math.max(0, e.clientX-drag.x)+'px';
-    w.style.top  = Math.max(0, e.clientY-drag.y)+'px';
-  });
-  window.addEventListener('mouseup', function(){ drag=null; });
-});
-var HOME='America/Argentina/Buenos_Aires';
-function hhmm(tz,d){
-  return new Intl.DateTimeFormat('en-GB',
-    {timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d);
-}
-function tzOff(tz,d){            // zone offset, in minutes
-  var o={};
-  new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',
-    year:'numeric',month:'2-digit',day:'2-digit',
-    hour:'2-digit',minute:'2-digit',second:'2-digit'})
-    .formatToParts(d).forEach(function(p){ o[p.type]=p.value; });
-  var asUTC=Date.UTC(+o.year,+o.month-1,+o.day,+o.hour,+o.minute,+o.second);
-  return Math.round((asUTC-d.getTime())/60000);
-}
-(function tick(){
-  var d=new Date();
-  document.getElementById('clock').textContent=hhmm(HOME,d);
-  var base=tzOff(HOME,d);
-  Array.prototype.forEach.call(document.querySelectorAll('#clocks time'),function(el){
-    var tz=el.getAttribute('data-tz');
-    el.textContent=hhmm(tz,d);
-    var s=el.parentNode.querySelector('s');
-    if(!s) return;
-    var h=Math.round((tzOff(tz,d)-base)/60);
-    s.textContent = h===0 ? '\u2014' : (h>0?'+':'\u2212')+Math.abs(h);
-  });
-  setTimeout(tick,20000);
-})();
-/* ── On a phone the desktop is the home screen ────────────── */
 (function(){
-  if (window.innerWidth > 900) return;
-  var w = document.getElementById('w5');
-  if (w) w.classList.remove('open');      // so the final sync() leaves it out
-})();
-/* ── Readme opens centred ───────────────────────────── */
-(function(){
-  var w = document.getElementById('w5');
-  if(!w) return;
-  w.addEventListener('pointerdown', function(){ w.dataset.moved='1'; });
-  function centrar(){
-    if (window.innerWidth <= 900) return;        // narrow screens stack
-    if (w.dataset.moved) return;                 // already moved by hand, leave it
-    if (w.classList.contains('max')) return;
-    var vw = window.innerWidth, vh = window.innerHeight;
-    var ww = w.offsetWidth, wh = w.offsetHeight;
-    var top = Math.round((vh - 28 - wh) / 2) - 24;   // 28 = taskbar
-    var left = Math.min(vw - ww - 16, Math.max(470, Math.round(vw * 0.42)));
-    w.style.left = Math.max(16, left) + 'px';
-    w.style.top  = Math.max(104, Math.min(top, vh - 28 - 120)) + 'px';
-  }
-  centrar();
-  addEventListener('resize', centrar);
-})();
-/* ── Draggable desktop ───────────────────────────────────────────── */
-(function(){
-  if (window.innerWidth <= 900) return;          // narrow screens stack, no dragging
-  var desk   = document.getElementById('desk'),
-      icons  = document.querySelector('.icons'),
-      clocks = document.getElementById('clocks'),
-      list   = Array.prototype.slice.call(document.querySelectorAll('.ic')),
-      dz = 1, KEY = 'cf-desk-v1';
-
-  function box(){ return desk.getBoundingClientRect(); }
-
-  var d = box();
-  var at = list.map(function(el){
-    var b = el.getBoundingClientRect();
-    return [Math.round(b.left-d.left), Math.round(b.top-d.top)];
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav a[href^="#"]'));
+  var map = {}, targets = [];
+  links.forEach(function(a){
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el){ map[el.id] = a; targets.push(el); }
   });
-  var cb = clocks.getBoundingClientRect();
-  list.forEach(function(el,i){
-    el.style.position='absolute'; el.style.touchAction='none';
-    el.style.left=at[i][0]+'px'; el.style.top=at[i][1]+'px';
-  });
-  icons.style.height='0';
+  if (!targets.length || !('IntersectionObserver' in window)) return;
 
-  // a slot grid, like a real desktop
-  var OX = at.length ? at[0][0] : 16, OY = at.length ? at[0][1] : 16;
-  var SW = (at.length>1 && at[1][0]>at[0][0]) ? at[1][0]-at[0][0] : 94;
-  var SH = 4; list.forEach(function(el){ SH=Math.max(SH, el.offsetHeight); }); SH += 6;
-  function slotOf(el){
-    return Math.max(0,Math.round((parseInt(el.style.left,10)-OX)/SW)) + ',' +
-           Math.max(0,Math.round((parseInt(el.style.top ,10)-OY)/SH));
+  var visible = {};
+  function paint(){
+    var best = null;
+    targets.forEach(function(el){
+      if (visible[el.id] && (best === null || el.offsetTop < best.offsetTop)) best = el;
+    });
+    links.forEach(function(a){ a.removeAttribute('aria-current'); });
+    if (best) map[best.id].setAttribute('aria-current','true');
   }
-  list.forEach(function(el){ el.dataset.slot = slotOf(el); });
 
-  function placeOnGrid(el){
-    var d = box();
-    var col = Math.max(0, Math.round((parseInt(el.style.left,10)-OX)/SW));
-    var row = Math.max(0, Math.round((parseInt(el.style.top ,10)-OY)/SH));
-    var maxRow = Math.max(0, Math.floor((d.height-OY-SH)/SH));
-    var maxCol = Math.max(0, Math.floor((d.width -OX-SW)/SW));
-    var taken = {};
-    list.forEach(function(o){ if(o!==el) taken[o.dataset.slot]=1; });
-    var guard = 0;
-    while(taken[col+','+row] && guard++ < 400){
-      row++;
-      if(row>maxRow){ row=0; col++; if(col>maxCol) col=0; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ visible[e.target.id] = e.isIntersecting; });
+    paint();
+  }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+
+  targets.forEach(function(el){ io.observe(el); });
+})();
+
+/* The opening sequence. Scroll drives it, one step at a time.
+   Every hidden state is set from here, so with no JS the page reads as plain stacked blocks. */
+(function(){
+  var stage = document.getElementById('stage');
+  if (!stage) return;
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+
+  stage.classList.add('js');
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){ stage.classList.add('ready'); });
+  });
+
+  var name  = stage.querySelector('.layer-name');
+  var cue   = stage.querySelector('.cue');
+  var pills = stage.querySelector('.pills');
+  var steps = Array.prototype.slice.call(stage.querySelectorAll('.step'));
+  var bio   = stage.querySelector('.layer-bio');
+  var pillItems = pills ? Array.prototype.slice.call(pills.children) : [];
+  if (pills) pills.classList.add('scrolly');
+
+  // where each step starts and ends, as a fraction of the stage scroll
+  var WINDOWS = [[0.17,0.28],[0.30,0.44],[0.46,0.60],[0.56,0.60]];
+  var PILLS_FROM = 0.58, PILLS_TO = 0.84, PILL_DUR = 0.09;
+  var BIO_OUT = [0.86, 1.0];
+  var NAME_OUT = [0.05,0.17];
+  var CUE_OUT  = [0.01,0.09];
+
+  function clamp(n){ return n < 0 ? 0 : n > 1 ? 1 : n; }
+  function seg(p, a, b){ return clamp((p - a) / (b - a)); }
+  // a little overshoot, so each one lands with a hop instead of sliding in
+  function hop(x){ var c = 2.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }
+
+  var ticking = false, last = -1;
+
+  function paint(){
+    ticking = false;
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    var run = stage.offsetHeight - window.innerHeight;
+    var p = clamp(y / (run > 0 ? run : 1));
+    if (p === last) return;
+    last = p;
+
+    if (name){
+      var n = 1 - seg(p, NAME_OUT[0], NAME_OUT[1]);
+      name.style.opacity = n.toFixed(3);
+      name.style.filter = n < 1 ? 'blur(' + ((1 - n) * (1 - n) * 18).toFixed(2) + 'px)' : 'none';
+      name.style.transform = 'scale(' + (1 - (1 - n) * 0.06).toFixed(4) + ')';
+      name.style.pointerEvents = n < 0.05 ? 'none' : '';
     }
-    el.dataset.slot = col+','+row;
-    el.style.left = (OX + col*SW)+'px';
-    el.style.top  = (OY + row*SH)+'px';
-  }
 
-  clocks.style.left=Math.round(cb.left-d.left)+'px';
-  clocks.style.top =Math.round(cb.top -d.top )+'px';
-  clocks.style.right='auto'; clocks.style.touchAction='none';
+    if (cue) cue.style.opacity = (1 - seg(p, CUE_OUT[0], CUE_OUT[1])).toFixed(3);
 
-  function save(){
-    try{
-      localStorage.setItem(KEY, JSON.stringify({
-        i: list.map(function(el){ return [parseInt(el.style.left,10), parseInt(el.style.top,10)]; }),
-        c: [parseInt(clocks.style.left,10), parseInt(clocks.style.top,10)]
-      }));
-    }catch(e){}
-  }
-  function restore(){
-    try{
-      var o = JSON.parse(localStorage.getItem(KEY)||'null');
-      if(!o) return;
-      if(o.i && o.i.length===list.length) list.forEach(function(el,i){
-        el.style.left=o.i[i][0]+'px'; el.style.top=o.i[i][1]+'px';
-      });
-      if(o.c){ clocks.style.left=o.c[0]+'px'; clocks.style.top=o.c[1]+'px'; }
-      list.forEach(function(el){ el.dataset.slot = slotOf(el); });
-    }catch(e){}
-  }
-
-  function grab(el, handle){
-    var h = handle || el, st = null;
-    h.addEventListener('pointerdown', function(e){
-      if(e.button) return;
-      var b = el.getBoundingClientRect();
-      st = {dx:e.clientX-b.left, dy:e.clientY-b.top, x0:e.clientX, y0:e.clientY, m:false};
-      el.style.zIndex = ++dz;
-      try{ h.setPointerCapture(e.pointerId); }catch(_){}
-    });
-    h.addEventListener('pointermove', function(e){
-      if(!st) return;
-      if(!st.m && Math.abs(e.clientX-st.x0)+Math.abs(e.clientY-st.y0) < 4) return;
-      st.m = true; e.preventDefault();
-      var d = box();
-      el.style.left = Math.max(0, Math.min(d.width  - el.offsetWidth,  e.clientX-d.left-st.dx))+'px';
-      el.style.top  = Math.max(0, Math.min(d.height - el.offsetHeight, e.clientY-d.top -st.dy))+'px';
-    });
-    function end(){
-      if(!st) return;
-      var moved = st.m; st = null;
-      if(moved){
-        el.dataset.drg = '1';
-        setTimeout(function(){ delete el.dataset.drg; }, 260);
-        if(el.classList.contains('ic')) placeOnGrid(el);
-        save();
-      }
+    // once the pills have landed the whole block leaves, so the sheet below
+    // arrives into an empty stage instead of replacing a full one
+    if (bio){
+      var o = 1 - seg(p, BIO_OUT[0], BIO_OUT[1]);
+      bio.style.opacity = o.toFixed(3);
+      bio.style.filter = o < 1 ? 'blur(' + ((1 - o) * (1 - o) * 14).toFixed(2) + 'px)' : 'none';
+      bio.style.transform = 'translateY(' + (-(1 - o) * 44).toFixed(1) + 'px) scale(' + (1 - (1 - o) * 0.04).toFixed(4) + ')';
+      bio.style.pointerEvents = o < 0.05 ? 'none' : '';
     }
-    h.addEventListener('pointerup', end);
-    h.addEventListener('pointercancel', end);
-  }
 
-  list.forEach(function(el){
-    grab(el);
-    ['click','dblclick'].forEach(function(ev){
-      el.addEventListener(ev, function(e){ if(el.dataset.drg) e.stopPropagation(); }, true);
-    });
-  });
-  grab(clocks, clocks.querySelector('.ch'));
-  restore();
-
-  // Crossing into the phone layout: hand the icons and the clock back to the
-  // stylesheet. Inline positions from a wide window survive a resize, and off
-  // to the right of a narrow one they are simply clipped.
-  var MQ = matchMedia('(max-width:900px)');
-  function soltar(){
-    list.forEach(function(el){ el.style.position=''; el.style.left=''; el.style.top=''; });
-    clocks.style.left=''; clocks.style.top='';
-    icons.style.height='';
-  }
-  function tomar(){
-    list.forEach(function(el,i){
-      el.style.position='absolute'; el.style.left=at[i][0]+'px'; el.style.top=at[i][1]+'px';
-    });
-    clocks.style.left=Math.round(cb.left-d.left)+'px';
-    clocks.style.top =Math.round(cb.top -d.top )+'px';
-    icons.style.height='0';
-    restore();
-  }
-  function ajustar(){ if (MQ.matches) soltar(); else tomar(); }
-  ajustar();
-  if (MQ.addEventListener) MQ.addEventListener('change', ajustar);
-  else MQ.addListener(ajustar);
-  window.resetDesk = function(){ try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); };
-})();
-/* ── Working menus ───────────────────────────────────────────────── */
-(function(){
-  var open=null;
-  function shut(){
-    if(!open) return;
-    open.el.remove(); open.sp.classList.remove('op'); open=null;
-  }
-  document.addEventListener('mousedown',function(e){
-    if(!e.target.closest('.drop') && !e.target.closest('.menu span')) shut();
-  });
-
-  function printWin(w){
-    document.querySelectorAll('.win').forEach(function(x){ x.classList.remove('printing'); });
-    w.classList.add('printing');
-    var done=function(){ w.classList.remove('printing'); window.removeEventListener('afterprint',done); };
-    window.addEventListener('afterprint',done);
-    setTimeout(function(){ window.print(); },30);
-    setTimeout(done,4000);
-  }
-
-  var ITEMS={
-    'file': function(w){ return [
-      ['Save as PDF…', function(){ printWin(w); }],
-      ['Print…',       function(){ printWin(w); }],
-      null,
-      ['Close',             function(){ w.classList.remove('open'); sync(); }]
-    ];},
-    'help': function(w){ return [
-      ['Contact Carmela…', function(){ openWin('wc'); }],
-      null,
-      ['About this desktop',    function(){ openWin('w5'); }]
-    ];},
-    'edit': function(w){ return [['Select all', function(){
-        var d=w.querySelector('.doc'); if(!d) return;
-        var r=document.createRange(); r.selectNodeContents(d);
-        var s=getSelection(); s.removeAllRanges(); s.addRange(r);
-      }]];},
-    'view': function(w){ return [
-      ['Larger text',  function(){ step(w, 1); }],
-      ['Smaller text', function(){ step(w,-1); }],
-      null,
-      ['Reset',        function(){ setSize(w,15); }]
-    ];},
-    'analyse': function(w){ return [
-      ['Choose files…',  function(){ if(hasSed()) Sediment.pickFiles(); }],
-      ['Choose folder…', function(){ if(hasSed()) Sediment.pickDir();   }],
-      null,
-      ['Paste CSS…',     function(){ if(hasSed()) Sediment.paste();     }]
-    ];}
-  };
-  function hasSed(){ return typeof Sediment!=='undefined' && Sediment.pickFiles; }
-  function setSize(w,px){ var d=w.querySelector('.doc'); if(d){ d.style.fontSize=px+'px'; w.dataset.fs=px; } }
-  function step(w,dir){ setSize(w, Math.max(11, Math.min(22, (+w.dataset.fs||15)+dir))); }
-
-  document.querySelectorAll('.menu span').forEach(function(sp){
-    sp.addEventListener('mousedown',function(e){
-      e.preventDefault(); e.stopPropagation();
-      var was = open && open.sp===sp;
-      shut(); if(was) return;
-      var w = sp.closest('.win');
-      var key = sp.textContent.trim().toLowerCase();
-      var make = ITEMS[key]; if(!make) return;
-      var d=document.createElement('div'); d.className='drop';
-      make(w).forEach(function(it){
-        if(!it){ d.appendChild(document.createElement('hr')); return; }
-        var b=document.createElement('button');
-        b.textContent=it[0];
-        if(!it[1]) b.disabled=true;
-        else b.onclick=function(){ shut(); it[1](); };
-        d.appendChild(b);
-      });
-      var r=sp.getBoundingClientRect();
-      d.style.left=r.left+'px'; d.style.top=(r.bottom+1)+'px';
-      d.style.position='fixed';
-      document.body.appendChild(d);
-      sp.classList.add('op');
-      open={el:d, sp:sp};
-    });
-  });
-
-  document.querySelectorAll('.cp').forEach(function(b){
-    b.addEventListener('click',function(){
-      var t=b.dataset.copy, old=b.textContent;
-      function ok(){ b.textContent='Copied'; setTimeout(function(){ b.textContent=old; },1400); }
-      if(navigator.clipboard && navigator.clipboard.writeText)
-        navigator.clipboard.writeText(t).then(ok,function(){ b.textContent=t; });
-      else b.textContent=t;
-    });
-  });
-})();
-/* ── Start menu, double click to maximise, Esc ────────────────────── */
-(function(){
-  var bar=document.getElementById('bar'), btn=document.getElementById('start');
-  var m=document.createElement('div'); m.id='smenu';
-  var h='<div class="hd"><b>Carmela Farias</b><span>Design is the part I can defend. Code is the part that ships.</span></div><ul>';
-  document.querySelectorAll('.ic').forEach(function(ic){
-    h+='<li><button data-w="'+ic.dataset.win+'">'+ic.querySelector('span').textContent.trim()+'</button></li>';
-  });
-  h+='</ul><hr><ul><li><button data-w="wc">Contact<em>email and LinkedIn</em></button></li></ul>';
-  m.innerHTML=h; bar.appendChild(m);
-
-  function shutMenu(){ m.classList.remove('on'); btn.classList.remove('on'); }
-  btn.addEventListener('mousedown',function(e){
-    e.preventDefault(); e.stopPropagation();
-    var on=!m.classList.contains('on');
-    m.classList.toggle('on',on); btn.classList.toggle('on',on);
-  });
-  document.addEventListener('mousedown',function(e){
-    if(!e.target.closest('#smenu') && !e.target.closest('#start')) shutMenu();
-  });
-  m.addEventListener('click',function(e){
-    var b=e.target.closest('button[data-w]'); if(!b) return;
-    shutMenu(); openWin(b.dataset.w);
-  });
-
-  // double click the title bar to maximise
-  document.querySelectorAll('.win .tb').forEach(function(tb){
-    tb.addEventListener('dblclick',function(e){
-      if(e.target.closest('button')) return;
-      var mx=tb.parentNode.querySelector('.mx'); if(mx) mx.click();
-    });
-  });
-
-  function focused(){ return document.querySelector('.win.open:not(.blur):not(.min)'); }
-  document.addEventListener('keydown',function(e){
-    if(e.key!=='Escape') return;
-    var d=document.querySelector('.drop');
-    if(d){ d.remove();
-      document.querySelectorAll('.menu span.op').forEach(function(x){ x.classList.remove('op'); });
-      return; }
-    if(m.classList.contains('on')){ shutMenu(); return; }
-    var w=focused();
-    if(w){ w.classList.remove('open'); sync(); }
-  });
-})();
-/* ── The user tile opens About me ─────────────────────────────── */
-(function(){
-  var t = document.getElementById('hero');
-  if (!t) return;
-  function go(){ openWin('w7'); }
-  t.addEventListener('click', go);
-  t.addEventListener('keydown', function(e){
-    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); }
-  });
-})();
-
-/* ── The case studies browser ─────────────────────────────────── */
-var CaseBrowser = (function(){
-  var CASES = [
-    { n:'01', from:'w1', slug:'orca-scan-plugins', name:'Orca Scan plugins', sub:'2025 · Orca Scan' },
-    { n:'02', from:'w2', slug:'design-system',     name:'Design system',     sub:'2023 — now · Orca Scan' },
-    { n:'03', from:'w3', slug:'jewellery-orders',  name:'Jewellery orders',  sub:'2025 — now · Charco' },
-    { n:'04', from:'w8', slug:'crypto-remittance', name:'Crypto remittance', sub:'2022 — 2023 · agency' }
-  ];
-  var docs = {}, side = document.getElementById('wbside'),
-      pages = document.getElementById('wbdocs'), addr = document.getElementById('wbaddr'),
-      st = document.getElementById('wbstatus'), bk = document.getElementById('wbback'),
-      fw = document.getElementById('wbfwd'), win = document.getElementById('wb');
-  var trail = [], at = -1, current = null;
-
-  CASES.forEach(function(c){
-    var src = document.getElementById(c.from);
-    if (!src) return;
-    var d = src.querySelector('.doc');
-    if (d){ d.hidden = true; pages.appendChild(d); docs[c.n] = d; }
-    var b = document.createElement('button');
-    b.innerHTML = '<b>' + c.n + ' \u00b7 ' + c.name + '</b><s>' + c.sub + '</s>';
-    b.dataset.n = c.n;
-    b.onclick = function(){ go(c.n); };
-    side.appendChild(b);
-    if (src.parentNode) src.parentNode.removeChild(src);
-  });
-
-  function paint(n, quiet){
-    var c = CASES.filter(function(x){ return x.n === n; })[0];
-    if (!c || !docs[n]) return;
-    Object.keys(docs).forEach(function(k){ docs[k].hidden = (k !== n); });
-    side.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.dataset.n === n); });
-    addr.textContent = 'carmelafarias.site/case-studies/' + c.n + '-' + c.slug;
-    st.textContent = 'Case ' + c.n + ' of 04';
-    win.querySelector('.tb b').textContent = c.name + ' \u2014 Case studies';
-    current = n;
-    if (!quiet) try { history.replaceState(null, '', '#' + n); } catch(e){}
-    docs[n].scrollTop = 0;
-    if (!quiet) sync();              // the taskbar button carries the page title
-    arrows();
-  }
-  function arrows(){ bk.disabled = at <= 0; fw.disabled = at >= trail.length - 1; }
-  function go(n){
-    if (n === current) return;
-    trail = trail.slice(0, at + 1); trail.push(n); at = trail.length - 1;
-    paint(n);
-  }
-  bk.onclick = function(){ if (at > 0){ at--; paint(trail[at]); } };
-  fw.onclick = function(){ if (at < trail.length - 1){ at++; paint(trail[at]); } };
-
-  trail = ['01']; at = 0; paint('01', true);   // a page is ready, URL untouched
-
-  return { open: function(n){
-    n = n || current || '01';
-    openWin('wb');
-    if (n !== current) go(n); else arrows();
-  }};
-})();
-
-/* ── #01…#04 open that case study on arrival ──────────────── */
-(function(){
-  function fromHash(onLoad){
-    var n = (location.hash || '').replace('#','');
-    if (!/^0[1-4]$/.test(n)) return;
-    if (onLoad){                      // arriving cold: the readme would be in the way
-      var readme = document.getElementById('w5');
-      if (readme) readme.classList.remove('open');
+    for (var j = 0; j < pillItems.length; j++){
+      var span = pillItems.length > 1
+        ? (PILLS_TO - PILLS_FROM - PILL_DUR) / (pillItems.length - 1) : 0;
+      var a = PILLS_FROM + span * j;
+      var q = seg(p, a, a + PILL_DUR);
+      var e = hop(q);
+      pillItems[j].style.opacity = clamp(q * 2.4).toFixed(3);
+      // e overshoots past 1, so the pill rises above its spot and drops onto it
+      pillItems[j].style.transform =
+        'translateY(' + ((1 - e) * 30).toFixed(1) + 'px) scale(' + (0.7 + e * 0.3).toFixed(3) + ')';
     }
-    CaseBrowser.open(n);
+
+    for (var i = 0; i < steps.length; i++){
+      var w = WINDOWS[i] || WINDOWS[WINDOWS.length - 1];
+      var t = seg(p, w[0], w[1]);
+      var el = steps[i];
+      el.style.opacity = t.toFixed(3);
+      el.style.transform = 'translateY(' + ((1 - t) * 22).toFixed(1) + 'px)';
+      el.style.filter = (el === pills || t >= 1) ? 'none'
+        : 'blur(' + ((1 - t) * 7).toFixed(2) + 'px)';
+    }
   }
-  fromHash(true);
-  addEventListener('hashchange', function(){ fromHash(false); });
+
+  paint();
+
+  addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(paint);
+  }, { passive: true });
+
+  addEventListener('resize', function(){ last = -1; paint(); }, { passive: true });
+
+  // the cue scrolls to the end of the sequence rather than to an anchor
+  if (cue) cue.addEventListener('click', function(e){
+    e.preventDefault();
+    var run = stage.offsetHeight - window.innerHeight;
+    scrollTo({ top: Math.round(run * 0.84), behavior: 'smooth' });
+  });
 })();
-/* ── Boot screen: once a session, and always skippable ──────────── */
+
+/* scroll reveal. The class is added here, so with no JS everything is visible. */
 (function(){
-  var b = document.getElementById('boot');
-  if (!b) return;
-  var seen = false;
-  try { seen = sessionStorage.getItem('booted') === '1'; } catch(e){}
-  if (seen){ b.classList.add('gone'); return; }
-  try { sessionStorage.setItem('booted','1'); } catch(e){}
-  function go(){
-    if (b.classList.contains('out')) return;
-    b.classList.add('out');                       // fades into the desktop, XP style
-    setTimeout(function(){ b.classList.add('gone'); }, 800);
-    removeEventListener('keydown', go); removeEventListener('pointerdown', go);
-  }
-  addEventListener('keydown', go); addEventListener('pointerdown', go);
-  setTimeout(go, 4200);
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var items = document.querySelectorAll('#work .case, #earlier figure, .exp tr, .about p, #contact p');
+  if (!items.length) return;
+
+  var io = new IntersectionObserver(function(entries, obs){
+    entries.forEach(function(e){
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      obs.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+
+  Array.prototype.forEach.call(items, function(el, i){
+    el.classList.add('reveal');
+    el.style.transitionDelay = (Math.min(i, 4) * 45) + 'ms';
+    io.observe(el);
+  });
 })();
-sync();
+
+/* case pages. The hash picks the view, so each case has a link of its own. */
+(function(){
+  var cases = document.querySelectorAll('.casepage');
+  if (!cases.length) return;
+
+  function route(){
+    var id = location.hash.slice(1);
+    var el = id ? document.getElementById(id) : null;
+    var isCase = !!(el && el.classList.contains('casepage'));
+    Array.prototype.forEach.call(cases, function(c){ c.classList.remove('on'); });
+    if (isCase){
+      document.body.classList.add('oncase');
+      el.classList.add('on');
+      window.scrollTo(0, 0);
+    } else {
+      var was = document.body.classList.contains('oncase');
+      document.body.classList.remove('oncase');
+      if (was) dispatchEvent(new Event('resize'));
+    }
+  }
+
+  addEventListener('hashchange', route);
+  route();
+})();
+
+/* the earlier-work thumbnails open full size. They are images, not links. */
+(function(){
+  var lb = document.getElementById('lightbox');
+  var img = document.getElementById('lb-img');
+  var cap = document.getElementById('lb-cap');
+  if (!lb || !img) return;
+
+  function open(el){
+    img.src = el.getAttribute('src');
+    img.alt = el.getAttribute('alt') || '';
+    cap.textContent = el.getAttribute('data-cap') || '';
+    lb.hidden = false;
+    lb.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+  }
+  function close(){
+    lb.hidden = true;
+    img.removeAttribute('src');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('click', function(e){
+    var hit = e.target.closest && e.target.closest('.strip .shot-img');
+    if (hit){ e.preventDefault(); open(hit); return; }
+    if (!lb.hidden && (e.target === lb || (e.target.closest && e.target.closest('.lb-close')))) close();
+  });
+
+  addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !lb.hidden) close();
+  });
+})();
 </script>
-<script src="assets/sediment.js"></script>
-</body>
-</html>
