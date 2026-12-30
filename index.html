@@ -793,7 +793,7 @@ body.oncase .casepage.on{display:block}
         <div class="idx">03</div>
         <div class="body">
           <p class="kicker"><span class="dot" style="background:var(--c3)"></span> 2022 &mdash; 2023 · Central American fintech, through an agency · QA lead, then design</p>
-          <h3>I was hired to test it. I ended up designing it.</h3>
+          <h3>The money arrives as bitcoin and leaves as quetzales</h3>
           <p class="hook">A crypto remittance app for people sending money home to Guatemala, often without a bank account anywhere in the chain. It had already launched, and it was losing people.</p>
           <span class="shot"><img src="assets/covers/04-remittance.png" alt="The remittance app: the balance screen showing quetzales with the dollar and bitcoin equivalent, beside the screen where you choose which currency to withdraw."></span>
           <span class="more">Read the case study &rarr;</span>
@@ -857,7 +857,7 @@ body.oncase .casepage.on{display:block}
           </tr>
           <tr>
             <td class="yr">2013 &mdash; 2020</td>
-            <td class="what"><strong>B.Des Industrial Design</strong><span>Universidad Nacional del Litoral, Santa Fe, Argentina.</span></td>
+            <td class="what"><strong>BA in Industrial Design</strong><span>Universidad Nacional del Litoral, Santa Fe, Argentina.</span></td>
           </tr>
         </tbody>
       </table>
@@ -1492,50 +1492,56 @@ body.oncase .casepage.on{display:block}
   <div class="casetop"><div class="inner"><a href="#work">&larr; All work</a><span class="who">Carmela Farias &middot; Product designer, design engineer</span></div></div>
   <div class="casebody">
 <p class="eyebrow">2022 &mdash; 2023 &middot; a Central American fintech, through an agency &middot; QA lead, then design</p>
-      <h1>I was hired to test it. I ended up designing it.</h1>
+      <h1>The money arrives as bitcoin and leaves as quetzales</h1>
 
       <p>A Bitcoin remittance app for Central America. People working in the United States send
         money home to Guatemala; their family takes it out in quetzales, on a phone, often without
         a bank account anywhere in the chain. The product had already launched. It worked, and it
         was losing people.</p>
 
-      <p>I came in through Singular Agency as QA lead. Test, report, get out of the way.</p>
+      <p>I came in through Singular Agency as QA lead. Nothing went to the client until it was
+        right, and that was mine to answer for.</p>
 
-      <h2>A bug report is a design document if you write it like one</h2>
+      <p>The role didn&rsquo;t exist before I filled it. My product owner wanted someone in it
+        because work kept reaching the client that didn&rsquo;t do what the ticket had asked for. At Singular each product owner has their own developers and designers and
+        decides who goes on which project, so there was nobody sitting across all of it. So I started at
+         the ticket rather than at the build: read it, test what had been made against what it
+         asked for, and take it back to whoever it belonged to. Sometimes that was the developer,
+         sometimes the designer, sometimes the product owner who had written the ticket in the
+         first place.</p>
+
+      <h2>Testing, and how I got the design seat</h2>
       <p>A ticket can say <em>the button does nothing on step three</em>. That is true and it is
         useless. I wrote the other kind: what the person was trying to do, where the flow stopped
         making sense, and what the screen had taught them that wasn&rsquo;t so. Not as a bid for the
         design work. I can&rsquo;t look at a broken flow without thinking about how to fix it, and
         writing it down is cheaper than carrying it around.</p>
 
+      <p>Some days that was twenty reports. Each one carried how I had got there, the steps to
+        reproduce it, a screenshot, and a video or a voice note when writing it wasn&rsquo;t
+        enough.</p>
+
       <p>There was no research budget on this project. So the QA log became the research. Every
         session I ran was a usability session with a ticket number on it.</p>
 
-      <p>Halfway through the engagement their designer left, and the client asked for me by name.</p>
+      <p>Partway through the engagement their designer was promoted to product owner, and the
+        design seat on the account opened up. My product owner put my name forward for it, and the
+        client took it.</p>
 
-      <blockquote>The fastest way to be given design authority is to use it before anyone offers
-        it.</blockquote>
-
-      <h2>What was actually wrong</h2>
-      <table class="spec sm">
-        <tr><td><b>Inconsistency</b></td>
-            <td>Type, spacing and colour changed from screen to screen. In a product that moves
-              money that doesn&rsquo;t read as untidy. It reads as unreliable.</td></tr>
-        <tr><td><b>The wrong user</b></td>
-            <td>Sending and receiving were written for someone who already understood crypto.
-              Most of the people using it had never held an account of any kind.</td></tr>
-        <tr><td><b>Drop-off</b></td>
-            <td>Onboarding and the first transaction lost people at the same points every
-              time.</td></tr>
-      </table>
+      <h2>The problem: an app written for people who already knew crypto</h2>
+      <p>Sending and receiving were written for someone who already understood crypto. Most of the
+        people using the app had never held an account of any kind. Onboarding and the first
+        transaction lost them at the same points every time.</p>
+      <p>Type, spacing and colour changed from screen to screen as well. In a product that moves
+        money that doesn&rsquo;t read as untidy. It reads as unreliable.</p>
 
       <p>The analytics weren&rsquo;t mine. The client held them and brought the numbers; we
         worked from what they showed us. I couldn&rsquo;t go and check a hunch myself, which is
         why the testing I was already doing had to carry that weight.</p>
 
-      <h2>The home screen answered a question nobody had asked</h2>
-      <p>The old one led with a currency switcher and three masked balances &mdash; Bitcoin,
-        quetzales, dollars &mdash; stacked on top of each other, and no transactions at all. It was
+      <h2>The home screen: one number instead of three</h2>
+      <p>The old one led with a currency switcher and three masked balances stacked on top of each
+        other: Bitcoin, quetzales and dollars. There were no transactions on it at all. It was
         accurate. It also made you do arithmetic before you could do anything.</p>
       <p>The new one answers <em>how much do I have</em> with one number, in the currency you buy
         food in, and puts the last movements under it. The other balances didn&rsquo;t disappear.
@@ -1549,10 +1555,9 @@ body.oncase .casepage.on{display:block}
           <i>Inicio</i> and <i>Amigos</i>, <i>Envíos</i> to <i>Historial</i>.</figcaption>
       </figure>
 
-      <h2>Recharge was the moment that mattered</h2>
-      <p>Everything else in the app is rehearsal. Recharge is the first time someone puts their own
-        money in, and until they do, none of it is real to them. It was also where we were losing
-        them: too many decisions on one screen and no sense of what came next.</p>
+      <h2>Recharge: one question per screen</h2>
+      <p>Recharge is the first time someone puts their own money in. It was also where we were
+        losing them: too many decisions on one screen and no sense of what came next.</p>
       <p>I rebuilt it as a sequence that asks one thing at a time.</p>
 
       <figure class="ev">
@@ -1575,25 +1580,23 @@ body.oncase .casepage.on{display:block}
         guess.</p>
       <p>The last screen is the one I would defend hardest. A bank transfer in Guatemala usually
         clears within the hour and can take two working days, and nothing in the app can change
-        that. So the app says it, before you are left wondering. A product holding somebody&rsquo;s
-        rent money gets one chance to be wrong about a promise it made.</p>
+        that. So the app says it, before you are left wondering.</p>
 
-      <h2>The part that is about money, not screens</h2>
+      <h2>Three decisions that were about the money, not the layout</h2>
       <p>Three things on these screens are the product. None of them are layout.</p>
 
       <p><b>The balance is in quetzales. The ledger is in satoshis.</b> Every row in the history
         carries both: the amount in the currency the person thinks in, large, and the satoshi
         amount under it, small. Whoever sent it was thinking in dollars, whoever receives it is
-        thinking in quetzales, and the rail underneath is Bitcoin. Make anyone learn a unit they
-        don&rsquo;t already use and you have lost them before the first transaction. So the number
-        they came for is the big one, and the number the system runs on stays underneath it, for
-        the day they want to check.</p>
+        thinking in quetzales, and the rail underneath is Bitcoin. The number they came for is the
+        big one. The number the system runs on stays underneath it, for the day they want to
+        check.</p>
 
       <p><b>Auto-convert has a permanent place on the receive screen</b>, with its state showing,
-        rather than living in settings. This is money that is going to pay somebody&rsquo;s rent.
-        Bitcoin is the rail, not the point, and nobody receiving a remittance signed up for
-        exposure to it between Tuesday and Friday. <i>Am I holding Bitcoin right now?</i> is a
-        question that should have an answer you can see.</p>
+        rather than living in settings. This is money that is going to pay somebody&rsquo;s rent,
+        and nobody receiving a remittance signed up for exposure to Bitcoin between Tuesday and
+        Friday. <i>Am I holding Bitcoin right now?</i> is a question that should have an answer
+        you can see.</p>
 
       <p><b>Lightning or on-chain is a real choice, so it is on the screen.</b> They are not two
         names for the same thing: one is instant and nearly free and has limits, the other always
@@ -1601,7 +1604,7 @@ body.oncase .casepage.on{display:block}
         is comfortable right up until somebody&rsquo;s money takes a day longer than they expected
         and the app never said it might.</p>
 
-      <h2>What I had to design inside</h2>
+      <h2>The constraints I designed inside</h2>
       <figure class="ev">
         <div><h4>The constraints, named</h4>
         <table class="spec sm">
@@ -1621,27 +1624,63 @@ body.oncase .casepage.on{display:block}
           be written down properly.</figcaption>
       </figure>
 
-      <h2>The part I have no numbers for</h2>
-      <p>I don&rsquo;t have post-launch metrics. The engagement ended and the product carried on
-        without me, which is the ordinary shape of agency work and not something I can dress up.</p>
-      <p>Two things I can point at. The first is the file itself.</p>
+      <h2>The operator console: four clicks to find one receipt</h2>
+      <p>I asked the founders what took up their day. Approving deposits. Finding the receipt a
+        person had uploaded took four clicks, and the one they wanted was rarely the row at the
+        top.</p>
 
       <figure class="ev">
-        <img src="assets/remittance/flow.png" alt="The design file before and after: a scattered canvas on the left, flows named and grouped on the right." loading="lazy">
-        <figcaption>The same canvas. On the left, what I was handed. On the right, recharge,
-          convert and withdraw, each flow named and closed inside its own frame. That is the
-          artefact the next designer inherits, and nobody writes a ticket asking for it.</figcaption>
+        <img src="assets/remittance/admin-table.png" alt="The transactions table in the operator console, with filters open above it." loading="lazy">
+        <figcaption>User, type, currency, amount, fee, status, note and date, with a filter on
+          each one. Eight states, because rejected, failed and cancelled are three different
+          things to whoever is waiting for the money.</figcaption>
+      </figure>
+      <p>So I designed the console they work in: a dashboard of what they told me they check, and
+        a transactions table filterable on user, type, currency, amount, fee, status and date,
+        with the most recent at the top and the receipt one click from the row. I designed it and
+        it was not built while I was there. I don&rsquo;t know whether four clicks ever became
+        one.</p>
+
+      <figure class="ev">
+        <img src="assets/remittance/admin-deposits.png" alt="A bar chart of deposits waiting for approval, by day, split by currency." loading="lazy">
+        <figcaption>Deposits waiting for approval, by day, with quetzales and dollars each on
+          their own toggle.</figcaption>
       </figure>
 
-      <p>The second is that the client replaced their own designer with the person they had hired
-        to file bugs. That isn&rsquo;t a metric. It is the evidence I actually have, so it is the
-        one I am giving you.</p>
+      <h2>What shipped, and what I can&rsquo;t prove</h2>
+      <p>What shipped is the part I can name: topping up, withdrawing, converting, auto-convert
+        and sending over Lightning. I don&rsquo;t have post-launch metrics. The engagement ended and the product carried on
+        without me, which is the ordinary shape of agency work and not something I can dress up.
+        What I left instead was a file the next designer could pick up without me in the room:
+        recharge, convert and withdraw, each flow named and closed inside its own frame, the 2022
+        work separated from the 2023 work, and the states and parameters written next to the
+        screens rather than kept in my head. The handover took one conversation.</p>
+
+      <figure class="ev">
+        <img src="assets/remittance/flow-after.png" alt="The design file, with top up, convert and withdraw each named and closed inside its own frame." loading="lazy">
+        <figcaption>Top up, convert and withdraw, each flow named and closed inside its own
+          frame.</figcaption>
+      </figure>
 
       <h2>What I took from it</h2>
-      <p>I don&rsquo;t separate finding problems from thinking about solutions, and for a long time
-        I treated that as a lack of discipline. Here it turned out to be the job. Nobody handed me
-        the design role because I asked. The testing document had already become a design document,
-        and someone noticed.</p>
+      <p>This was my first fintech, and the first time I designed for money moving on Bitcoin.
+        Before it I couldn&rsquo;t have told you what a network fee is, or why somebody receiving a
+        remittance would not want to be holding bitcoin between Tuesday and Friday. It was also the
+        account that took half my week for more than a year, and some weeks more than that, so
+        there was time to learn it properly rather than from the outside.</p>
+      <p>The decision I would point at is about scope. The founder wanted the whole app redesigned
+        at once. I broke it into flows instead and proposed an order to start from: sending and
+        receiving first, because that was where the testing showed people getting lost, then the
+        home screen, then the rest. It held because the order came out of what I had watched happen
+        in testing, not out of what I preferred to draw. That was the first time I led a client
+        through a plan instead of taking the one I was given.</p>
+      <p>The other thing I learned here is about pace. I was designing further ahead than the team
+        could build, and screens were piling up that nobody had time to write. When I saw it, I
+        took it to the founders and we started going through the numbers together before I drew
+        anything, so that what I handed over was what they had decided to build next.</p>
+      <p>And going from testing the product to designing it changed how I work on one. I
+        don&rsquo;t separate finding problems from thinking about solutions, and for a long time I
+        treated that as a lack of discipline. Here it was the job.</p>
   </div>
 </article>
 
