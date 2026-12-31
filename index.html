@@ -615,6 +615,31 @@ body.oncase .casepage.on{display:block}
 .casebody .greys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);max-width:none}
 .casebody .greys div{padding:46px 8px 10px;text-align:center}
 .casebody .greys code{background:rgba(255,255,255,.9);font-size:11px;padding:2px 5px}
+  .casebody .notif{display:grid;gap:7px;font-family:var(--label);font-size:11.5px;background:#1E1E1E;border:1px solid #121212;border-radius:5px;padding:14px 13px}
+  .casebody .notif .nb{display:flex;align-items:center;gap:7px;color:#E6E6E6;
+    background:#2C2C2C;border:1px solid #1A1A1A;border-radius:3px;padding:8px 10px}
+  .casebody .notif .pill{border-radius:999px;margin:0 auto;padding:7px 15px}
+  .casebody .notif .chip{border-radius:999px;margin-right:auto;padding:4px 11px;font-size:11px}
+  .casebody .notif .acc{border-left-width:3px;border-left-style:solid}
+  .casebody .notif .ok{background:#2E4436;border-left-color:#5FA776}
+  .casebody .notif .warn{background:#4A4328;border-left-color:#D9B64A}
+  .casebody .notif .err{background:#4C3230;border-left-color:#D4756A}
+  .casebody .notif .neu{background:#2C2C2C;border-left-color:#8A8A8A}
+  .casebody .notif .flat{border-left:1px solid #1A1A1A}
+  .casebody .notif .o-grn{background:#2A9023;color:#fff;border-color:#1F6C1A}
+  .casebody .notif .o-gr2{background:#049702;color:#fff;border-color:#037301}
+  .casebody .notif .o-yel{background:#EED064;color:#241F12;border-color:#D2B24A}
+  .casebody .notif .o-red{background:#E36D5A;color:#fff;border-color:#C55742}
+  .casebody .notif .o-blk{background:#141414;color:#fff;border-color:#3C3C3C}
+  .casebody .notif .o-grn .t,.casebody .notif .o-gr2 .t,.casebody .notif .o-yel .t,
+  .casebody .notif .o-red .t,.casebody .notif .o-blk .t{color:inherit;opacity:.8}
+  .casebody .notif .ybtn{margin-left:auto;background:#EED064;color:#241F12;
+    border-radius:3px;padding:2px 9px;font-size:10.5px}
+  .casebody .notif .t{margin-left:auto;color:#949494;font-size:10.5px;white-space:nowrap}
+  .casebody .notif .btn{margin-left:auto;border:1px solid #9A9A9A;border-radius:3px;padding:1px 8px;font-size:10.5px}
+  .casebody .notif h5{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+    color:#8E8E8E;margin:13px 0 2px;font-weight:400}
+  .casebody .notif h5:first-child{margin-top:0}
 
 @media (max-width:760px){
   .casebody .pair,.casebody .cols{grid-template-columns:minmax(0,1fr)}
@@ -1207,10 +1232,46 @@ body.oncase .casepage.on{display:block}
         <h2>Banners, which weren&rsquo;t a code problem</h2>
         <p>There were several banner types and no written rule about which meant what. Whether
           something was a warning or a notice depended on who built that screen.</p>
-        <p>I couldn&rsquo;t fix that in a stylesheet. I had to go and ask — support, marketing,
-          the developers, the founder — what we were actually trying to tell a customer in each
+        <p>I couldn&rsquo;t fix that in a stylesheet. I had to go and ask support, marketing, the
+          developers and the founder what we were actually trying to tell a customer in each
           case, and only then write it down. <strong>That part didn&rsquo;t look like design work,
           and it was most of the job.</strong></p>
+
+        <p>What came out of it is one distinction. A banner describes a state and stays until
+          the state resolves. A toast confirms something you just did and leaves on a timer.
+          Placement, whether it can be dismissed and whether it has a timer at all follow from
+          which of the two it is.</p>
+
+        <figure class="ev">
+          <div class="cols">
+            <div><h4>Before</h4>
+              <div class="notif">
+                <div class="nb flat o-grn">Item copied via trigger<span class="t">&times;</span></div>
+                <div class="nb flat o-yel">Row copied via trigger<span class="t">&times;</span></div>
+                <div class="nb pill o-gr2">Row moved to Sheet B</div>
+                <div class="nb pill o-red">Please fix validation errors</div>
+                <div class="nb flat o-blk">Sheet has more than 50 rows<span class="ybtn">Upgrade</span></div>
+                <div class="nb chip o-yel">Duplicate barcode scanned</div>
+              </div>
+            </div>
+            <div><h4>After</h4>
+              <div class="notif">
+                <h5>Banner &middot; stays until resolved</h5>
+                <div class="nb acc warn">&#9888; You are close to your export limit</div>
+                <div class="nb acc err">&#9888; This sheet is paused<span class="btn">Upgrade</span></div>
+                <h5>Toast &middot; timed, confirms an action</h5>
+                <div class="nb acc ok">&#10003; Row deleted<span class="t">4s</span></div>
+                <div class="nb acc err">&times; Export failed<span class="t">6s &middot; hover pauses</span></div>
+                <div class="nb acc neu">&#9432; Scanner connected<span class="t">4s</span></div>
+              </div>
+            </div>
+          </div>
+          <figcaption>Rebuilt here, with the real copy swapped out. On the left, the same event
+            in two colours, two different greens for two successes, and three shapes. On the right, one anatomy for
+            all of them: a three-pixel accent border, an icon that carries the meaning, and body
+            text that stays neutral. The timing is part of the spec, not left to whoever builds
+            the screen.</figcaption>
+        </figure>
 
         <h2>Why I learned the front-end</h2>
         <p>Early on, a developer and I would spend entire days sitting together on responsive
