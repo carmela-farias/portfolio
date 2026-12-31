@@ -1144,8 +1144,8 @@ body.oncase .casepage.on{display:block}
         </div>
 
         <p>The mobile app is a separate codebase with the same story: 99 colours written 140
-          ways, 60 spacing values, 27 radii. Two surfaces, one system — which is the part that
-          makes this hard. A token is cheap. Keeping two codebases agreeing on it is the job.</p>
+          ways, 60 spacing values, 27 radii. Two surfaces, one system, and keeping them
+          agreeing is the part that makes this hard.</p>
 
         <figure class="ev">
           <div class="greys">
@@ -1161,19 +1161,16 @@ body.oncase .casepage.on{display:block}
         </figure>
 
         <p>And my favourite finding: <code>var(--font-family-headers)</code> and
-          <code>var( --font-family-headers)</code>, one extra space, used thirteen times. Even
-          tokens fragment when nobody is counting.</p>
+          <code>var( --font-family-headers)</code>, one extra space, used thirteen times.</p>
 
-        <h2>The colour sweep</h2>
+        <h2>The colour sweep: a few hundred hardcoded values</h2>
         <p>The first real pass was every hardcoded hex across all three surfaces &mdash; web app,
           mobile app and the website. Find it, decide which token it should have been, replace
           it. Same for the border values that had been typed in by hand.</p>
-        <p>Doing that for a few hundred values taught me the thing I now believe about
-          stylesheets in general:</p>
+        <p>Doing that for a few hundred values changed what I think a hardcoded value is.</p>
 
-        <blockquote>A hardcoded value is almost never laziness. It&rsquo;s a design decision that
-          didn&rsquo;t get made at the moment it was needed &mdash; so somebody picked something
-          to keep moving, and it stayed.</blockquote>
+        <p>It is a design decision that didn&rsquo;t get made when it was needed, so somebody
+          picked something to keep moving and it stayed.</p>
 
         <p>Which changes what the fix is. It isn&rsquo;t tidying. It&rsquo;s going back to find
           the decision that was skipped, making it, and then putting it somewhere it can be
@@ -1212,8 +1209,8 @@ body.oncase .casepage.on{display:block}
           something was a warning or a notice depended on who built that screen.</p>
         <p>I couldn&rsquo;t fix that in a stylesheet. I had to go and ask — support, marketing,
           the developers, the founder — what we were actually trying to tell a customer in each
-          case, and only then write it down. <strong>That part doesn&rsquo;t look like design
-          work and it is most of the job.</strong></p>
+          case, and only then write it down. <strong>That part didn&rsquo;t look like design work,
+          and it was most of the job.</strong></p>
 
         <h2>Why I learned the front-end</h2>
         <p>Early on, a developer and I would spend entire days sitting together on responsive
@@ -1227,7 +1224,7 @@ body.oncase .casepage.on{display:block}
           product. The breakpoints are defined now and I want to go much further with them, but
           that is next year&rsquo;s work.</p>
 
-        <h2>Now that I&rsquo;m on both sides</h2>
+        <h2>What changed once I was writing the CSS too</h2>
         <p>Since I took on front-end as well, I can check the system in both directions: find
           variables in the code that aren&rsquo;t in the design system, and tokens in the design
           system that never made it into the code. Then close the gap with small CSS changes
@@ -1242,7 +1239,7 @@ body.oncase .casepage.on{display:block}
           isn&rsquo;t mine. That is the whole argument for putting the work where the practice
           already is.</p>
 
-        <h2>What it looks like now</h2>
+        <h2>What it looks like now, split by who owns the code</h2>
         <p>I ran the same tool again this week, and this time split it by who owns the code.
           The stylesheets I maintain and the component libraries I don&rsquo;t have become two
           different places.</p>
@@ -1278,8 +1275,7 @@ body.oncase .casepage.on{display:block}
           reached past: 25 distinct ones in my own stylesheets. Spacing was never tokenised in
           the code at all, and sits at 71 values. New icons still arrive with <code>filter</code>
           instead of <code>mask</code> sometimes.</p>
-        <p>None of that is a code problem. <strong>A token nobody knows about is the same as no
-          token.</strong> The next piece of work isn&rsquo;t a commit, it&rsquo;s sitting
+        <p>None of that is a code problem. The next piece of work isn&rsquo;t a commit, it&rsquo;s sitting
           down with the developers and walking through what exists and why. And some of the order
           is still in my head: a new person would need me to walk them through it once, which
           means the system isn&rsquo;t finished.</p>
