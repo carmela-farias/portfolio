@@ -949,7 +949,7 @@ body.oncase .casepage.on{display:block}
 <p class="eyebrow">2025 · Orca Scan · Design, and the first code I shipped</p>
         <h1>The first time I shipped code instead of a file</h1>
 
-        <h2>Where things stood</h2>
+        <h2>Where the data was going</h2>
         <p>Orca Scan helps operations teams in manufacturing, healthcare and logistics keep
           track of barcode data. People used it, and then the data walked out of it. Exported,
           pasted, re-imported somewhere else to finish the job.</p>
@@ -965,7 +965,7 @@ body.oncase .casepage.on{display:block}
           not covered. Each team proposed the platforms it knew well. <strong>I am the designer,
           so I proposed Figma and Canva.</strong></p>
 
-        <h2>What was different about it</h2>
+        <h2>No spec, and nobody to hand it to</h2>
         <p>There was no spec and no ticket. There was also nobody waiting at the other end to
           hand the design to.</p>
         <p>So I designed the panel, and then I built it. That part was new. I write CSS every
@@ -979,8 +979,8 @@ body.oncase .casepage.on{display:block}
           select expects back, which variables the stylesheet reads. The plugin ships its own
           <code>variables.css</code>, because the product has one. A panel this small still
           earns a token layer.</p>
-        <p>Three features did not make it in. A panel is a small room, and deciding what stays
-          out of it is most of the design.</p>
+        <p>Three features did not make it in. Deciding which three took longer than drawing the
+          ones that stayed.</p>
 
         <figure>
           <img src="assets/plugins/figma-insert.png" alt="The Figma plugin panel beside the vector barcode it inserted." loading="lazy">
@@ -994,8 +994,7 @@ body.oncase .casepage.on{display:block}
           nobody has told the model what the codebase is for.</p>
         <p>A developer sat with me for a morning. We worked out how to ship it properly in
           vanilla JavaScript instead of starting over.</p>
-        <blockquote>Code that runs and code that belongs in a codebase are not the same
-          thing.</blockquote>
+        <p>Code that runs and code that belongs in a codebase are not the same thing.</p>
         <p>That morning is the part of this project I still think about. Since then I don't ship
           anything I can't explain out loud.</p>
 
@@ -1020,7 +1019,7 @@ body.oncase .casepage.on{display:block}
             answer.</figcaption>
         </figure>
 
-        <h2>What changed</h2>
+        <h2>8,000 installs, and nothing spent to get them</h2>
         <div class="facts">
           <div><b>8K</b><span>users on Canva</span></div>
           <div><b>971</b><span>users on Figma</span></div>
@@ -1035,9 +1034,7 @@ body.oncase .casepage.on{display:block}
           needs a real barcode in it.</p>
         <p>That is worth knowing beyond this project. We had assumed the audience was designers.
           The audience is closer to whoever is about to send something to print.</p>
-        <p>Nobody was paid to find any of these users. The marketplaces are the distribution.
-          That is the argument for living inside the tool instead of asking people to come to
-          yours.</p>
+        <p>Nobody was paid to find any of these users. The marketplaces are the distribution.</p>
         <p>544 people use it in a month, out of roughly nine thousand installs. I don't read that
           as a retention problem. You need a barcode on a Tuesday and then not again for weeks.
           Monthly actives is probably the wrong measure for a tool like this, and I don't have a
@@ -1351,7 +1348,7 @@ body.oncase .casepage.on{display:block}
   <div class="casetop"><div class="inner"><a href="#work">&larr; All work</a><span class="who">Carmela Farias &middot; Product designer, design engineer</span></div></div>
   <div class="casebody">
 <p class="eyebrow">2025 &mdash; now &middot; a two-person jewellery venture &middot; research, design and front-end</p>
-      <h1>We make jewellery on the side. I turned it into an app</h1>
+      <h1>Replacing the spreadsheet that ran our jewellery brand</h1>
 
       <p>I like having a project of my own running next to work. This one started in December
         2025: jewellery, bronze and alpaca, made by hand, with a friend from industrial design
@@ -1367,7 +1364,7 @@ body.oncase .casepage.on{display:block}
         nowhere to put a photo, so the real conversation stayed in WhatsApp and we kept going back
         into the chat to find out what a customer had actually asked for.</p>
 
-      <h2>The most dangerous user is the one who built it</h2>
+      <h2>I had designed it for one of its two users</h2>
       <p>I was an end user of my own tool, and for me it fit. So when orders kept arriving as
         messages instead of rows, the easy reading was that the sheet wasn&rsquo;t being used. The
         accurate one was that it had been designed for one of its two users, and I was her.</p>
@@ -1375,8 +1372,8 @@ body.oncase .casepage.on{display:block}
         spreadsheet had nowhere to put it. So the picture stayed in WhatsApp, and the order it
         belonged to stayed there with it. The system only ever held the leftovers.</p>
 
-      <blockquote>A tool that fits its author is not evidence that it works. It&rsquo;s the condition
-        that makes the failure hard to see.</blockquote>
+      <p>A tool that fits its author is not evidence that it works. It is the condition that
+        makes the failure hard to see.</p>
 
       <h2>Her desk is a workbench</h2>
       <p>Before changing anything I went and watched how she actually works.</p>
@@ -1441,8 +1438,8 @@ body.oncase .casepage.on{display:block}
         <img src="assets/charco/taller.png" alt="The workshop view: five order tickets in a grid, each with a number, the customer's name, a photo and the piece." loading="lazy">
         <figcaption>This month&rsquo;s tickets. Number in the corner, the customer&rsquo;s name as
           the largest thing on the card, the photo attached to the order rather than sitting in a
-          chat. An order with more than one piece carries its own count &mdash;
-          <i>0/2 hechas</i> &mdash; so she can see what is left without opening it.</figcaption>
+          chat. An order with more than one piece carries its own
+          count, <i>0/2 hechas</i>, so she can see what is left without opening it.</figcaption>
       </figure>
 
       <h2>Two surfaces, and the split is in the data</h2>
@@ -1465,10 +1462,11 @@ body.oncase .casepage.on{display:block}
         <div><h4>Access rules</h4>
 <pre class="cs">{ <b>path</b>: <s>"finanzas"</s>, <i>read</i>: <s>"owner"</s>, <i>write</i>: <s>"owner"</s> }
 { <b>path</b>: <s>"config"</s>,   <i>read</i>: <s>"view"</s>,  <i>write</i>: <s>"owner"</s> }</pre></div>
-        <figcaption>If the UI were the only thing stopping it, it wouldn&rsquo;t be stopping it.</figcaption>
+        <figcaption>The rule sits on the database, so the interface is not the only thing holding
+          the line.</figcaption>
       </figure>
 
-      <h2>The words belong to whoever presses them</h2>
+      <h2>The buttons speak in her voice, not the system&rsquo;s</h2>
       <p>The buttons in the workshop are written in her first person, not in the system&rsquo;s
         third. The button doesn&rsquo;t say <em>Mark as missing material</em>. It says
         <strong>&ldquo;Me falta material&rdquo;</strong> &mdash; I&rsquo;m out of material.</p>
@@ -1483,9 +1481,9 @@ body.oncase .casepage.on{display:block}
           voice.</figcaption>
       </figure>
 
-      <h2>What the thing actually holds</h2>
-      <p>An order knows who it is for, which channel it arrived through &mdash; almost all of them
-        are Instagram &mdash; who took it, when it was promised, and how complex it is. Each piece
+      <h2>What an order holds</h2>
+      <p>An order knows who it is for, which channel it arrived through, who took it,
+        when it was promised, and how complex it is. Almost all of them arrive through Instagram. Each piece
         inside it carries its material, its measurements, the note, the reference photos and a
         single checkbox.</p>
 
@@ -1512,6 +1510,14 @@ body.oncase .casepage.on{display:block}
         customer we already have, it asks whether this is her or someone else with the same name,
         instead of quietly picking one.</p>
 
+      <figure class="ev">
+        <img src="assets/charco/inicio.png" alt="The home screen, with cards grouping orders that are missing data, missing a deposit, late, or owed money." loading="lazy">
+        <figcaption>Names changed. Seventeen things to resolve, grouped by what is wrong with
+          them: missing contact details, in the workshop with no deposit, delivered and still
+          owed. An order with no price or no date surfaces itself here instead of waiting to be
+          found.</figcaption>
+      </figure>
+
       <h2>Shipping it fast was the constraint</h2>
       <p>This had to exist in days, not months. Nobody is paid to build it and the business
         doesn&rsquo;t pause while it gets made. That ruled a lot out, and it clarified more: the
@@ -1526,6 +1532,13 @@ body.oncase .casepage.on{display:block}
       <p>The panel came last and is the part I didn&rsquo;t expect to want. Sales by month, the
         average ticket, which pieces get ordered most, where customers came from over six months.
         None of it was a feature request. It is the question I used to answer by scrolling.</p>
+
+      <figure class="ev">
+        <img src="assets/charco/numeros.png" alt="Two panels: where customers came from over six months, and the most ordered pieces." loading="lazy">
+        <figcaption>Two of the four panels. Instagram brings more than twice what WhatsApp does,
+          and four shapes account for most of what gets ordered. The sales figures sit on the same
+          screen.</figcaption>
+      </figure>
       <p>And the loop closes: there is a <em>Descargar Excel</em> button. The spreadsheet still
         exists. It just stopped being where the work lives and became something the tool can
         produce.</p>
