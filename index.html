@@ -615,6 +615,31 @@ body.oncase .casepage.on{display:block}
 .casebody .greys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);max-width:none}
 .casebody .greys div{padding:46px 8px 10px;text-align:center}
 .casebody .greys code{background:rgba(255,255,255,.9);font-size:11px;padding:2px 5px}
+  .casebody .notif{display:grid;gap:7px;font-family:var(--label);font-size:11.5px;background:#1E1E1E;border:1px solid #121212;border-radius:5px;padding:14px 13px}
+  .casebody .notif .nb{display:flex;align-items:center;gap:7px;color:#E6E6E6;
+    background:#2C2C2C;border:1px solid #1A1A1A;border-radius:3px;padding:8px 10px}
+  .casebody .notif .pill{border-radius:999px;margin:0 auto;padding:7px 15px}
+  .casebody .notif .chip{border-radius:999px;margin-right:auto;padding:4px 11px;font-size:11px}
+  .casebody .notif .acc{border-left-width:3px;border-left-style:solid}
+  .casebody .notif .ok{background:#2E4436;border-left-color:#5FA776}
+  .casebody .notif .warn{background:#4A4328;border-left-color:#D9B64A}
+  .casebody .notif .err{background:#4C3230;border-left-color:#D4756A}
+  .casebody .notif .neu{background:#2C2C2C;border-left-color:#8A8A8A}
+  .casebody .notif .flat{border-left:1px solid #1A1A1A}
+  .casebody .notif .o-grn{background:#2A9023;color:#fff;border-color:#1F6C1A}
+  .casebody .notif .o-gr2{background:#049702;color:#fff;border-color:#037301}
+  .casebody .notif .o-yel{background:#EED064;color:#241F12;border-color:#D2B24A}
+  .casebody .notif .o-red{background:#E36D5A;color:#fff;border-color:#C55742}
+  .casebody .notif .o-blk{background:#141414;color:#fff;border-color:#3C3C3C}
+  .casebody .notif .o-grn .t,.casebody .notif .o-gr2 .t,.casebody .notif .o-yel .t,
+  .casebody .notif .o-red .t,.casebody .notif .o-blk .t{color:inherit;opacity:.8}
+  .casebody .notif .ybtn{margin-left:auto;background:#EED064;color:#241F12;
+    border-radius:3px;padding:2px 9px;font-size:10.5px}
+  .casebody .notif .t{margin-left:auto;color:#949494;font-size:10.5px;white-space:nowrap}
+  .casebody .notif .btn{margin-left:auto;border:1px solid #9A9A9A;border-radius:3px;padding:1px 8px;font-size:10.5px}
+  .casebody .notif h5{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+    color:#8E8E8E;margin:13px 0 2px;font-weight:400}
+  .casebody .notif h5:first-child{margin-top:0}
 
 @media (max-width:760px){
   .casebody .pair,.casebody .cols{grid-template-columns:minmax(0,1fr)}
@@ -924,7 +949,7 @@ body.oncase .casepage.on{display:block}
 <p class="eyebrow">2025 · Orca Scan · Design, and the first code I shipped</p>
         <h1>The first time I shipped code instead of a file</h1>
 
-        <h2>Where things stood</h2>
+        <h2>Where the data was going</h2>
         <p>Orca Scan helps operations teams in manufacturing, healthcare and logistics keep
           track of barcode data. People used it, and then the data walked out of it. Exported,
           pasted, re-imported somewhere else to finish the job.</p>
@@ -940,7 +965,7 @@ body.oncase .casepage.on{display:block}
           not covered. Each team proposed the platforms it knew well. <strong>I am the designer,
           so I proposed Figma and Canva.</strong></p>
 
-        <h2>What was different about it</h2>
+        <h2>No spec, and nobody to hand it to</h2>
         <p>There was no spec and no ticket. There was also nobody waiting at the other end to
           hand the design to.</p>
         <p>So I designed the panel, and then I built it. That part was new. I write CSS every
@@ -954,8 +979,8 @@ body.oncase .casepage.on{display:block}
           select expects back, which variables the stylesheet reads. The plugin ships its own
           <code>variables.css</code>, because the product has one. A panel this small still
           earns a token layer.</p>
-        <p>Three features did not make it in. A panel is a small room, and deciding what stays
-          out of it is most of the design.</p>
+        <p>Three features did not make it in. Deciding which three took longer than drawing the
+          ones that stayed.</p>
 
         <figure>
           <img src="assets/plugins/figma-insert.png" alt="The Figma plugin panel beside the vector barcode it inserted." loading="lazy">
@@ -969,8 +994,7 @@ body.oncase .casepage.on{display:block}
           nobody has told the model what the codebase is for.</p>
         <p>A developer sat with me for a morning. We worked out how to ship it properly in
           vanilla JavaScript instead of starting over.</p>
-        <blockquote>Code that runs and code that belongs in a codebase are not the same
-          thing.</blockquote>
+        <p>Code that runs and code that belongs in a codebase are not the same thing.</p>
         <p>That morning is the part of this project I still think about. Since then I don't ship
           anything I can't explain out loud.</p>
 
@@ -995,7 +1019,7 @@ body.oncase .casepage.on{display:block}
             answer.</figcaption>
         </figure>
 
-        <h2>What changed</h2>
+        <h2>8,000 installs, and nothing spent to get them</h2>
         <div class="facts">
           <div><b>8K</b><span>users on Canva</span></div>
           <div><b>971</b><span>users on Figma</span></div>
@@ -1010,9 +1034,7 @@ body.oncase .casepage.on{display:block}
           needs a real barcode in it.</p>
         <p>That is worth knowing beyond this project. We had assumed the audience was designers.
           The audience is closer to whoever is about to send something to print.</p>
-        <p>Nobody was paid to find any of these users. The marketplaces are the distribution.
-          That is the argument for living inside the tool instead of asking people to come to
-          yours.</p>
+        <p>Nobody was paid to find any of these users. The marketplaces are the distribution.</p>
         <p>544 people use it in a month, out of roughly nine thousand installs. I don't read that
           as a retention problem. You need a barcode on a Tuesday and then not again for weeks.
           Monthly actives is probably the wrong measure for a tool like this, and I don't have a
@@ -1046,10 +1068,11 @@ body.oncase .casepage.on{display:block}
 <p class="eyebrow">2023 — now · Orca Scan · Design system, in Figma and in the code</p>
         <h1>Making the design system and the code agree</h1>
 
-        <p>I heard that a lot in my first year. Not as obstruction — as a real answer from
-          people who knew the codebase while I didn&rsquo;t. Design and engineering simply
-          didn&rsquo;t share a language yet, so the conversation stopped there and we moved on.</p>
-        <p>Three years later nobody says it to me, and the reason is mostly bookkeeping.</p>
+        <p>Orca Scan is barcode software for businesses. People scan with a phone, and the data
+          lands in a spreadsheet, a database or a dashboard. It runs across a web app, a mobile
+          app and a website, and I maintain the design system underneath all three.</p>
+        <p>It has 103 tokens, used 2,081 times across the 80 stylesheets I maintain. Three years
+          ago nobody here could have told you either number, and that is the actual change.</p>
 
         <h2>The first thing I did was rename some files</h2>
         <p>When I joined, the team&rsquo;s Figma work lived in one file called <em>UI</em>. Web
@@ -1099,12 +1122,11 @@ body.oncase .casepage.on{display:block}
         <p>Nobody asked me to build it. It was my first year and I couldn&rsquo;t find anything.</p>
 
         <h2>The system had an author before me</h2>
-        <p>It was built by our design lead — for years the only designer at Orca Scan, covering
-          brand, graphic, audiovisual and UX at once. It was right for the product we had then.</p>
-        <p>Then the product grew. More surfaces, more people shipping, more screens a week, and
-          the system started running behind it. That happens to every system that is actually
-          being used; it isn&rsquo;t neglect, it&rsquo;s scale. I took it over at the end of
-          2023, and the job was to make it hold at the new size.</p>
+        <p>It was built by our design lead, who was the only designer at Orca Scan for years and
+          covered brand, graphic, audiovisual and UX at once.</p>
+        <p>I took it over at the end of 2023. By then the product had three surfaces and more
+          people shipping to them every week, and the job was to make the system hold at that
+          size.</p>
 
         <h2>I built the scales from what was already there</h2>
         <p>The obvious way to define a radius scale is to invent four nice numbers. I did the
@@ -1144,8 +1166,8 @@ body.oncase .casepage.on{display:block}
         </div>
 
         <p>The mobile app is a separate codebase with the same story: 99 colours written 140
-          ways, 60 spacing values, 27 radii. Two surfaces, one system — which is the part that
-          makes this hard. A token is cheap. Keeping two codebases agreeing on it is the job.</p>
+          ways, 60 spacing values, 27 radii. Two surfaces, one system, and keeping them
+          agreeing is the part that makes this hard.</p>
 
         <figure class="ev">
           <div class="greys">
@@ -1161,19 +1183,16 @@ body.oncase .casepage.on{display:block}
         </figure>
 
         <p>And my favourite finding: <code>var(--font-family-headers)</code> and
-          <code>var( --font-family-headers)</code>, one extra space, used thirteen times. Even
-          tokens fragment when nobody is counting.</p>
+          <code>var( --font-family-headers)</code>, one extra space, used thirteen times.</p>
 
-        <h2>The colour sweep</h2>
+        <h2>The colour sweep: a few hundred hardcoded values</h2>
         <p>The first real pass was every hardcoded hex across all three surfaces &mdash; web app,
           mobile app and the website. Find it, decide which token it should have been, replace
           it. Same for the border values that had been typed in by hand.</p>
-        <p>Doing that for a few hundred values taught me the thing I now believe about
-          stylesheets in general:</p>
+        <p>Doing that for a few hundred values changed what I think a hardcoded value is.</p>
 
-        <blockquote>A hardcoded value is almost never laziness. It&rsquo;s a design decision that
-          didn&rsquo;t get made at the moment it was needed &mdash; so somebody picked something
-          to keep moving, and it stayed.</blockquote>
+        <p>It is a design decision that didn&rsquo;t get made when it was needed, so somebody
+          picked something to keep moving and it stayed.</p>
 
         <p>Which changes what the fix is. It isn&rsquo;t tidying. It&rsquo;s going back to find
           the decision that was skipped, making it, and then putting it somewhere it can be
@@ -1210,10 +1229,46 @@ body.oncase .casepage.on{display:block}
         <h2>Banners, which weren&rsquo;t a code problem</h2>
         <p>There were several banner types and no written rule about which meant what. Whether
           something was a warning or a notice depended on who built that screen.</p>
-        <p>I couldn&rsquo;t fix that in a stylesheet. I had to go and ask — support, marketing,
-          the developers, the founder — what we were actually trying to tell a customer in each
-          case, and only then write it down. <strong>That part doesn&rsquo;t look like design
-          work and it is most of the job.</strong></p>
+        <p>I couldn&rsquo;t fix that in a stylesheet. I had to go and ask support, marketing, the
+          developers and the founder what we were actually trying to tell a customer in each
+          case, and only then write it down. <strong>That part didn&rsquo;t look like design work,
+          and it was most of the job.</strong></p>
+
+        <p>What came out of it is one distinction. A banner describes a state and stays until
+          the state resolves. A toast confirms something you just did and leaves on a timer.
+          Placement, whether it can be dismissed and whether it has a timer at all follow from
+          which of the two it is.</p>
+
+        <figure class="ev">
+          <div class="cols">
+            <div><h4>Before</h4>
+              <div class="notif">
+                <div class="nb flat o-grn">Item copied via trigger<span class="t">&times;</span></div>
+                <div class="nb flat o-yel">Row copied via trigger<span class="t">&times;</span></div>
+                <div class="nb pill o-gr2">Row moved to Sheet B</div>
+                <div class="nb pill o-red">Please fix validation errors</div>
+                <div class="nb flat o-blk">Sheet has more than 50 rows<span class="ybtn">Upgrade</span></div>
+                <div class="nb chip o-yel">Duplicate barcode scanned</div>
+              </div>
+            </div>
+            <div><h4>After</h4>
+              <div class="notif">
+                <h5>Banner &middot; stays until resolved</h5>
+                <div class="nb acc warn">&#9888; You are close to your export limit</div>
+                <div class="nb acc err">&#9888; This sheet is paused<span class="btn">Upgrade</span></div>
+                <h5>Toast &middot; timed, confirms an action</h5>
+                <div class="nb acc ok">&#10003; Row deleted<span class="t">4s</span></div>
+                <div class="nb acc err">&times; Export failed<span class="t">6s &middot; hover pauses</span></div>
+                <div class="nb acc neu">&#9432; Scanner connected<span class="t">4s</span></div>
+              </div>
+            </div>
+          </div>
+          <figcaption>Rebuilt here, with the real copy swapped out. On the left, the same event
+            in two colours, two different greens for two successes, and three shapes. On the right, one anatomy for
+            all of them: a three-pixel accent border, an icon that carries the meaning, and body
+            text that stays neutral. The timing is part of the spec, not left to whoever builds
+            the screen.</figcaption>
+        </figure>
 
         <h2>Why I learned the front-end</h2>
         <p>Early on, a developer and I would spend entire days sitting together on responsive
@@ -1227,7 +1282,7 @@ body.oncase .casepage.on{display:block}
           product. The breakpoints are defined now and I want to go much further with them, but
           that is next year&rsquo;s work.</p>
 
-        <h2>Now that I&rsquo;m on both sides</h2>
+        <h2>What changed once I was writing the CSS too</h2>
         <p>Since I took on front-end as well, I can check the system in both directions: find
           variables in the code that aren&rsquo;t in the design system, and tokens in the design
           system that never made it into the code. Then close the gap with small CSS changes
@@ -1238,13 +1293,11 @@ body.oncase .casepage.on{display:block}
           We&rsquo;re building dashboards right now: two developers on the backend, me on the
           CSS. They hand off at the logic, I take it from there, and nothing gets rebuilt from a
           screenshot in between.</p>
-        <p>CSS is a specialty, and it isn&rsquo;t theirs &mdash; the same way the query layer
-          isn&rsquo;t mine. Yesterday a piece of interface work sat inside a developer&rsquo;s
-          ticket and took him a day; it would have taken me an hour or two. That isn&rsquo;t a
-          comment on him. It&rsquo;s the whole argument for putting the work where the practice
+        <p>CSS is a specialty, and it isn&rsquo;t theirs, the same way the query layer
+          isn&rsquo;t mine. That is the whole argument for putting the work where the practice
           already is.</p>
 
-        <h2>What it looks like now</h2>
+        <h2>What it looks like now, split by who owns the code</h2>
         <p>I ran the same tool again this week, and this time split it by who owns the code.
           The stylesheets I maintain and the component libraries I don&rsquo;t have become two
           different places.</p>
@@ -1280,8 +1333,7 @@ body.oncase .casepage.on{display:block}
           reached past: 25 distinct ones in my own stylesheets. Spacing was never tokenised in
           the code at all, and sits at 71 values. New icons still arrive with <code>filter</code>
           instead of <code>mask</code> sometimes.</p>
-        <p>None of that is a code problem. <strong>A token nobody knows about is the same as no
-          token.</strong> The next piece of work isn&rsquo;t a commit, it&rsquo;s sitting
+        <p>None of that is a code problem. The next piece of work isn&rsquo;t a commit, it&rsquo;s sitting
           down with the developers and walking through what exists and why. And some of the order
           is still in my head: a new person would need me to walk them through it once, which
           means the system isn&rsquo;t finished.</p>
@@ -1296,7 +1348,7 @@ body.oncase .casepage.on{display:block}
   <div class="casetop"><div class="inner"><a href="#work">&larr; All work</a><span class="who">Carmela Farias &middot; Product designer, design engineer</span></div></div>
   <div class="casebody">
 <p class="eyebrow">2025 &mdash; now &middot; a two-person jewellery venture &middot; research, design and front-end</p>
-      <h1>We make jewellery on the side. I turned it into an app</h1>
+      <h1>Replacing the spreadsheet that ran our jewellery brand</h1>
 
       <p>I like having a project of my own running next to work. This one started in December
         2025: jewellery, bronze and alpaca, made by hand, with a friend from industrial design
@@ -1312,7 +1364,7 @@ body.oncase .casepage.on{display:block}
         nowhere to put a photo, so the real conversation stayed in WhatsApp and we kept going back
         into the chat to find out what a customer had actually asked for.</p>
 
-      <h2>The most dangerous user is the one who built it</h2>
+      <h2>I had designed it for one of its two users</h2>
       <p>I was an end user of my own tool, and for me it fit. So when orders kept arriving as
         messages instead of rows, the easy reading was that the sheet wasn&rsquo;t being used. The
         accurate one was that it had been designed for one of its two users, and I was her.</p>
@@ -1320,8 +1372,8 @@ body.oncase .casepage.on{display:block}
         spreadsheet had nowhere to put it. So the picture stayed in WhatsApp, and the order it
         belonged to stayed there with it. The system only ever held the leftovers.</p>
 
-      <blockquote>A tool that fits its author is not evidence that it works. It&rsquo;s the condition
-        that makes the failure hard to see.</blockquote>
+      <p>A tool that fits its author is not evidence that it works. It is the condition that
+        makes the failure hard to see.</p>
 
       <h2>Her desk is a workbench</h2>
       <p>Before changing anything I went and watched how she actually works.</p>
@@ -1386,8 +1438,8 @@ body.oncase .casepage.on{display:block}
         <img src="assets/charco/taller.png" alt="The workshop view: five order tickets in a grid, each with a number, the customer's name, a photo and the piece." loading="lazy">
         <figcaption>This month&rsquo;s tickets. Number in the corner, the customer&rsquo;s name as
           the largest thing on the card, the photo attached to the order rather than sitting in a
-          chat. An order with more than one piece carries its own count &mdash;
-          <i>0/2 hechas</i> &mdash; so she can see what is left without opening it.</figcaption>
+          chat. An order with more than one piece carries its own
+          count, <i>0/2 hechas</i>, so she can see what is left without opening it.</figcaption>
       </figure>
 
       <h2>Two surfaces, and the split is in the data</h2>
@@ -1410,10 +1462,11 @@ body.oncase .casepage.on{display:block}
         <div><h4>Access rules</h4>
 <pre class="cs">{ <b>path</b>: <s>"finanzas"</s>, <i>read</i>: <s>"owner"</s>, <i>write</i>: <s>"owner"</s> }
 { <b>path</b>: <s>"config"</s>,   <i>read</i>: <s>"view"</s>,  <i>write</i>: <s>"owner"</s> }</pre></div>
-        <figcaption>If the UI were the only thing stopping it, it wouldn&rsquo;t be stopping it.</figcaption>
+        <figcaption>The rule sits on the database, so the interface is not the only thing holding
+          the line.</figcaption>
       </figure>
 
-      <h2>The words belong to whoever presses them</h2>
+      <h2>The buttons speak in her voice, not the system&rsquo;s</h2>
       <p>The buttons in the workshop are written in her first person, not in the system&rsquo;s
         third. The button doesn&rsquo;t say <em>Mark as missing material</em>. It says
         <strong>&ldquo;Me falta material&rdquo;</strong> &mdash; I&rsquo;m out of material.</p>
@@ -1428,9 +1481,9 @@ body.oncase .casepage.on{display:block}
           voice.</figcaption>
       </figure>
 
-      <h2>What the thing actually holds</h2>
-      <p>An order knows who it is for, which channel it arrived through &mdash; almost all of them
-        are Instagram &mdash; who took it, when it was promised, and how complex it is. Each piece
+      <h2>What an order holds</h2>
+      <p>An order knows who it is for, which channel it arrived through, who took it,
+        when it was promised, and how complex it is. Almost all of them arrive through Instagram. Each piece
         inside it carries its material, its measurements, the note, the reference photos and a
         single checkbox.</p>
 
@@ -1457,6 +1510,14 @@ body.oncase .casepage.on{display:block}
         customer we already have, it asks whether this is her or someone else with the same name,
         instead of quietly picking one.</p>
 
+      <figure class="ev">
+        <img src="assets/charco/inicio.png" alt="The home screen, with cards grouping orders that are missing data, missing a deposit, late, or owed money." loading="lazy">
+        <figcaption>Names changed. Seventeen things to resolve, grouped by what is wrong with
+          them: missing contact details, in the workshop with no deposit, delivered and still
+          owed. An order with no price or no date surfaces itself here instead of waiting to be
+          found.</figcaption>
+      </figure>
+
       <h2>Shipping it fast was the constraint</h2>
       <p>This had to exist in days, not months. Nobody is paid to build it and the business
         doesn&rsquo;t pause while it gets made. That ruled a lot out, and it clarified more: the
@@ -1471,6 +1532,13 @@ body.oncase .casepage.on{display:block}
       <p>The panel came last and is the part I didn&rsquo;t expect to want. Sales by month, the
         average ticket, which pieces get ordered most, where customers came from over six months.
         None of it was a feature request. It is the question I used to answer by scrolling.</p>
+
+      <figure class="ev">
+        <img src="assets/charco/numeros.png" alt="Two panels: where customers came from over six months, and the most ordered pieces." loading="lazy">
+        <figcaption>Two of the four panels. Instagram brings more than twice what WhatsApp does,
+          and four shapes account for most of what gets ordered. The sales figures sit on the same
+          screen.</figcaption>
+      </figure>
       <p>And the loop closes: there is a <em>Descargar Excel</em> button. The spreadsheet still
         exists. It just stopped being where the work lives and became something the tool can
         produce.</p>
